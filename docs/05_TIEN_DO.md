@@ -4,7 +4,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 
 ## Đang ở đâu
 - **Đợt hiện tại:** Đợt 1, bài mẫu lớp 1
-- **Việc tiếp theo:** CB-02 (chờ người 2 tải thử repo), duyệt CB-04, duyệt hình lớp 1 rồi làm hoạt ảnh L1-03
+- **Việc tiếp theo:** CB-02 (chờ người 2 tải thử repo), duyệt CB-04, Người 2 review lớp 1 (L1-05)
 - **Cập nhật lần cuối:** 30/12/2026
 
 ## Mốc từng bài
@@ -12,7 +12,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 
 | Đợt | Bài | Đặc tả chốt | Khối thô | Mô hình đẹp | Hoạt ảnh | Review đạt | Nội dung duyệt |
 |---|---|---|---|---|---|---|---|
-| 1 | Lớp 1 – Đường đến trường (bài mẫu) | | x | | | | |
+| 1 | Lớp 1 – Đường đến trường (bài mẫu) | | x | x | x | | |
 | 2 | Lớp 3 – Hệ Mặt Trời | | | | | | |
 | 2 | Lớp 5 – Trống đồng | | | | | | |
 | 2 | Lớp 6 – Tế bào thực vật | | | | | | |
@@ -47,7 +47,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 | 30/12/2026 | Dùng Blender 5.3 cho cả hai máy |
 | 30/12/2026 | Huy là Người 1 |
 | 30/12/2026 | Đổi bài mẫu từ lớp 4 sang lớp 1 |
-| 30/12/2026 | Vật khó dựng đẹp thì dùng model miễn phí (CC0, CC-BY). Ảnh tham khảo để trong `docs/hinh-minh-hoa/` |
+| 30/12/2026 | Vật khó dựng đẹp thì dùng model miễn phí (CC0, CC-BY). Ảnh tham khảo để trong `anh-minh-hoa/` |
 | 30/12/2026 | Làm hệ quả trước, chưa làm linh kiện |
 | 30/12/2026 | Xong mô hình 3D là ưu tiên số 1. Web chỉ làm thô để xem mô hình, sau làm lại web rồi đưa mô hình vào |
 
@@ -55,7 +55,8 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 Mỗi phiên thêm một dòng lên đầu.
 | Ngày | Người | Mã việc | Đã xong | Còn dở, lưu ý |
 |---|---|---|---|---|
-| 30/12/2026 | Huy | L1-01, L1-02 | Dựng xong hình lớp 1 theo `hinh-minh-hoa/lop1.png`, GLB nháp đạt kiểm tra `--nhap` (79.852 tam giác, 4,46 MB) | Chờ duyệt hình. Chưa có hoạt ảnh. Chữ trên cổng để web làm. Thêm 4 bánh xe vào danh sách vật thể, cần báo Người 2 |
+| 30/12/2026 | Huy | L1-03, L1-04 | Hoạt ảnh `qua_duong` dài 10,7 giây, `kiem_tra_glb.py` ĐẠT (4,86 MB), đã phát trên web thô | Chờ Người 2 review. `xuat_glb.py` bỏ pháp tuyến của shape key cho nhẹ. Ảnh tham khảo chuyển sang `anh-minh-hoa/lop-N/` |
+| 30/12/2026 | Huy | L1-01, L1-02 | Dựng xong hình lớp 1 theo `anh-minh-hoa/lop-1/lop1.png`, GLB nháp đạt kiểm tra `--nhap` (79.852 tam giác, 4,46 MB) | Chờ duyệt hình. Chưa có hoạt ảnh. Chữ trên cổng để web làm. Thêm 4 bánh xe vào danh sách vật thể, cần báo Người 2 |
 | 30/12/2026 | Claude | L3 (bản thử) | `blender/lop-3/` và `lop3.glb`: đủ vật thể, 2 hoạt ảnh, `kiem_tra_glb.py` ĐẠT. Web thô thêm bảng thông tin hành tinh, đọc từ `lop3_thong_tin.json` | Làm trước bài mẫu lớp 4 theo yêu cầu. Cần duyệt: lời giới thiệu và số liệu hành tinh; `quay_quanh` dài 20 giây (quy định khoảng 3–10) để cả 8 hành tinh về chỗ cũ, lặp không giật; dùng ảnh texture thay màu phẳng |
 | 30/12/2026 | Claude | CB-03 | `web-tho/index.html`: chọn bài, xoay, phát hoạt ảnh, xem tên vật thể, báo lỗi. Đã thử trên Chrome bằng GLB mẫu xuất từ `xuat_glb.py` | Chờ duyệt, chưa thử với mô hình thật. Cần mạng để tải three.js. Máy không có lệnh `python` thì dùng `py -m http.server 8000` |
 | 30/12/2026 | Huy | CB-04 | Bảng 30 vật liệu trong `mau.blend`, `06_PHONG_CACH.md`, ảnh mẫu `phong_cach.png` | Đã làm lại vì bản đầu giống đất sét. Chờ cả hai xem ảnh và duyệt. Rules mục 2.6 thêm độ trong suốt vì lớp 4 cần chai và nước |

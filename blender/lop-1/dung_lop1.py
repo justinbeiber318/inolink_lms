@@ -1,4 +1,4 @@
-"""Dựng cảnh lớp 1: Con đường đến trường an toàn, theo docs/hinh-minh-hoa/lop1.png.
+"""Dựng cảnh lớp 1: Con đường đến trường an toàn, theo anh-minh-hoa/lop-1/lop1.png.
 
 blender --background --factory-startup --python blender/lop-1/dung_lop1.py -- --ghi-de
 
