@@ -55,7 +55,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 Mỗi phiên thêm một dòng lên đầu.
 | Ngày | Người | Mã việc | Đã xong | Còn dở, lưu ý |
 |---|---|---|---|---|
-| 30/12/2026 | Huy | L2-01 đến L2-04 | Dựng lớp 2 theo `anh-minh-hoa/lop-2/`, đủ 5 hoạt ảnh, `kiem_tra_glb.py` ĐẠT (81.732 tam giác, 3,03 MB), đã phát trên web thô, hai xe không va chạm | Việc vốn của Người 2, Huy làm trước, nên Người 2 review thay. Thêm tên `cuu_hoa_khung`, `cuu_thuong_khung` (khung gầm, vật cha của cả xe). Chữ thập màu xanh vì chữ thập đỏ là biểu tượng được bảo hộ. Biển bệnh viện để trống cho web ghi chữ. `xuat_glb.py` nay giữ kênh đứng yên và cho mọi hoạt ảnh bắt đầu từ giây 0; `lop1.glb`, `lop3.glb` chưa xuất lại |
+| 30/12/2026 | Huy | L2-01 đến L2-04 | Dựng lớp 2 theo `anh-minh-hoa/lop-2/`, đủ 5 hoạt ảnh, `kiem_tra_glb.py` ĐẠT (94.580 tam giác, 3,39 MB), đã phát trên web thô, hai xe không va chạm | Việc vốn của Người 2, Huy làm trước, nên Người 2 review thay. Thêm tên `cuu_hoa_khung`, `cuu_thuong_khung` (khung gầm, vật cha của cả xe). Chữ thập màu xanh vì chữ thập đỏ là biểu tượng được bảo hộ. Biển bệnh viện để trống cho web ghi chữ. `xuat_glb.py` nay giữ kênh đứng yên và cho mọi hoạt ảnh bắt đầu từ giây 0; `lop1.glb`, `lop3.glb` chưa xuất lại |
 | 30/12/2026 | Claude | L3-02 | Thay hình lớp 3 bằng model Sketchfab đã chỉnh (`lay_model.py` → `tai_ve.blend` → `dung_lop3.py`), giữ 2 hoạt ảnh. `kiem_tra_glb.py` ĐẠT: 72.350 tam giác, 2,73 MB. Web thô thêm nền sao, quầng sáng, dòng ghi tác giả | Chờ duyệt hình. Thêm `vanh_dai_tieu_hanh_tinh` vào danh sách vật thể, cần báo Huy. Vành đai không có trong đặc tả, cần duyệt nội dung. Ảnh Trái Đất 2048 px (quy định 1024) để nhìn gần không bị mờ |
 | 30/12/2026 | Huy | L1-03, L1-04 | Hoạt ảnh `qua_duong` dài 10,7 giây, `kiem_tra_glb.py` ĐẠT (4,86 MB), đã phát trên web thô | Chờ Người 2 review. `xuat_glb.py` bỏ pháp tuyến của shape key cho nhẹ. Ảnh tham khảo chuyển sang `anh-minh-hoa/lop-N/` |
 | 30/12/2026 | Huy | L1-01, L1-02 | Dựng xong hình lớp 1 theo `anh-minh-hoa/lop-1/lop1.png`, GLB nháp đạt kiểm tra `--nhap` (79.852 tam giác, 4,46 MB) | Chờ duyệt hình. Chưa có hoạt ảnh. Chữ trên cổng để web làm. Thêm 4 bánh xe vào danh sách vật thể, cần báo Người 2 |
@@ -66,6 +66,7 @@ Mỗi phiên thêm một dòng lên đầu.
 | 30/12/2026 | Claude | CB-02, CB-05 (một phần) | Sửa `xuat_glb.py`, `kiem_tra_glb.py`; thêm vật thể còn thiếu cho lớp 2, 3, 7, 8, 9; đưa dự án lên git | Báo người còn lại về tên mới và nhờ tải thử repo. Lớp 4 chưa chốt cách thể hiện nước đổi độ trong |
 
 ## Để sau (khi làm lại web)
+- Chuyển động phụ trong cảnh: xem `07_CHUYEN_DONG_LAM_SAU.md`
 - Trang chọn lớp, giao diện chính thức
 - Thao tác, nhiệm vụ, kết luận của 9 bài theo đặc tả
 - Mô phỏng theo lựa chọn của người học (đổi lớp lọc, đối trọng, ngưỡng tưới…)
