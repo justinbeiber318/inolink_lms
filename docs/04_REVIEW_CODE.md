@@ -49,7 +49,7 @@ Chưa kiểm tra được: ...
 | 30/12/2026 | L1-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Cần sửa | 1: `lop1.glb` mất dáng đi của `ban_nho` |
 | 30/12/2026 | L3-05 | Huy (Claude chạy hộ, chờ Huy tự xem lại) | Đạt | 0 |
 | 30/12/2026 | L5-05 | Huy (Claude chạy hộ, chờ Huy tự xem lại) | Đạt | 0 |
-| 30/12/2026 | L6-05 | Huy (Claude chạy hộ, chờ Huy tự xem lại) | Đạt | 0 |
+| 30/12/2026 | L6-05 | Huy (Claude chạy hộ) | Cần sửa | 0 |
 
 ### L1-05 – Lớp 1, 30/12/2026
 - **[Chặn]** `web-tho/models/lop1.glb`, `ban_nho` – bạn nhỏ trượt qua đường, chân tay không cử động, cũng không quay đầu nhìn hai bên. Kênh `weights` trong GLB chỉ có 2 khung, toàn số 0, dù `lop1.blend` có đủ keyframe. Do chế độ `NLA_TRACKS` trong `tools/xuat_glb.py` không xuất được shape key. Đã thử đổi thành `export_animation_mode="ACTIONS", export_merge_animation="NLA_TRACK"`: ra đủ 258 khung; lớp 1, 2, 3 vẫn đủ tên hoạt ảnh và báo ĐẠT.
@@ -84,7 +84,13 @@ Kết luận: **Đạt**, không có lỗi Chặn hay Nên sửa.
 Chưa kiểm tra được: nhìn trên máy chiếu; chạy lại `lay_hoa_van.py` (cần file model gốc).
 
 ### L6-05 – Lớp 6, 30/12/2026
-Kết luận: **Đạt**, không có lỗi Chặn.
+Kết luận: **Cần sửa**. Không có lỗi Chặn, nhưng Huy đã tự xem trên web thô và chưa duyệt hình.
+- **[Nên sửa]** Nhìn chung mô hình (ý kiến của Huy) – hơi xấu, trông trẻ con, chưa hợp học sinh lớp 6. So với `anh-minh-hoa/lop-6/`, gợi ý sửa:
+  - Màu đang phẳng và gắt như đồ chơi nhựa. Hạ độ rực, cho xanh lá và hồng trầm hơn, mỗi bộ phận có đậm nhạt.
+  - Tế bào chất đang đục như bột nặn. Làm bóng và hơi trong như thạch.
+  - Màng tế bào là dải hồng dày. Làm mỏng, trong hơn, ôm sát mặt trong của thành.
+  - Thành tế bào trơn và cục ở 6 góc. Làm góc gọn hơn, mặt ngoài có vân hoặc gồ ghề nhẹ.
+  - Không bào nên to và trong rõ hơn, vì đây là đặc điểm chính của tế bào thực vật.
 - **[Nên sửa]** `khong_bao` và chỗ lõm trong `te_bao_chat` (`blender/lop-6/dung_lop6.py`, hàm `day_bao_quan`) – mép không bào chỗ giáp tế bào chất bị răng cưa, thấy rõ khi nhìn từ trên xuống hoặc phóng to. Lưới tế bào chất cắt ngang mặt túi trong suốt nên đường giao nhau gãy khúc.
 - **[Góp ý]** Màu không bào trên web ngả xanh ngọc, trong Blender là xanh dương. Do túi trong suốt nằm trên nền xanh lá; tăng độ đục của `mau_khong_bao` thì hai bên gần nhau hơn.
 - **[Góp ý]** Khi tháo rời, `nhan` chạm nhẹ vào một lục lạp bên trái (khoảng 3 mm, khung 72 đến 150). Mắt thường khó thấy; cho `nhan` nhấc cao hơn hoặc lệch thêm chút là hết.

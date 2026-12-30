@@ -21,7 +21,7 @@ sys.path.insert(0, str(THU_MUC.parent / "lop-1"))
 from dung_lop1 import DAT, PI, Khoi, cua_di, cua_so, la_cay, luoi_cay, mai_ngoi  # noqa: E402
 
 sys.path.insert(0, str(THU_MUC))
-from lua_khoi import tam_am_khoi, tao_lua_khoi, vat_lieu_am_khoi  # noqa: E402
+from lua_khoi import hoi_nuoc, tam_am_khoi, tao_lua_khoi, tia_nuoc, vat_lieu_am_khoi  # noqa: E402
 
 R_BANH, BANH_Y = 0.27, 0.47
 BANH_X = {"cuu_hoa": (-0.8, 0.82), "cuu_thuong": (-0.8, 0.82)}
@@ -165,6 +165,10 @@ def xe_cuu_hoa():
         k.tien("xam_nhat", [(0, 0), (0.02, 0), (0.02, 1.36), (0, 1.36)], canh=8, M=DAT((-1.18, s * 0.43, 1.54)) @ Matrix.Rotation(PI / 2, 4, "Y"))
         k.hop("den_do_sang", (0.02, 0.1, 0.12), (-1.305, s * 0.4, 0.92), 0.006)
         den_quay(k, "den_vang_sang", -1.2, s * 0.33, 1.44, 0.04, 0.07)
+    # Súng phun nước trên nóc, phía quay vào nhà cháy khi xe tới nơi
+    k.tru("xam", 0.05, 0.1, (SUNG[0], SUNG[1], 1.46), 14)
+    k.tien("vang", [(0, -0.07), (0.045, -0.07), (0.04, 0.05), (0.028, 0.16), (0.036, 0.2), (0, 0.2)], canh=14,
+           M=DAT((SUNG[0], SUNG[1], SUNG[2])) @ xoay_x(PI / 2 - 0.25))
     # Mâm xoay đỡ thang, bản lề ở (-0.95, 0, 1.66)
     k.tien("xam", [(0.27, 0), (0.27, 0.05), (0.22, 0.06), (0, 0.06)], (-0.9, 0, 1.43), 32)
     for s in (-1, 1):
@@ -335,6 +339,9 @@ def lap_xe(xe, vat, vi_tri, goc_khoi, mau_mam):
     return kq
 
 
+SUNG = (-1.02, -0.3, 1.56)             # súng phun trên nóc xe, theo toạ độ riêng của xe
+
+
 # ---------- Mặt đất ----------
 DUONG = (-1.0, 1.3)
 
@@ -457,12 +464,12 @@ def nha_chay():
     tron = [(0.181 * math.cos(2 * PI * i / 24), 0.02, 1.6 + 0.181 * math.sin(2 * PI * i / 24)) for i in range(24)]
     chu_nhat = [(0.16, -0.036, 0.57), (0.68, -0.036, 0.57), (0.68, -0.036, 0.99), (0.16, -0.036, 0.99)]
     x, y, z = LO_MAI
-    return tao_lua_khoi("khoi_nha_chay", (*NHA, 0), [
-        ((0.42, -0.07, 0.56), 0.5, 0.62, 8, 0.5, 0.015),
-        ((0.0, -0.03, 1.44), 0.3, 0.42, 6, 0.5, 0.01),
-        ((x, y - 0.1, z - 0.06), 0.4, 0.5, 7, 0.9, 0.06),
-        ((x, y + 0.1, z - 0.06), 0.36, 0.42, 6, 0.9, 0.06),
-    ], (x - 0.02, y + 0.02, z + 0.12), [tron, chu_nhat])
+    return tao_lua_khoi((*NHA, 0), {
+        "lua_cua_so": ((0.42, -0.07, 0.56), [((0.42, -0.07, 0.56), 0.5, 0.62, 8, 0.5, 0.015)], chu_nhat),
+        "lua_cua_tron": ((0.0, -0.03, 1.44), [((0.0, -0.03, 1.44), 0.3, 0.42, 6, 0.5, 0.01)], tron),
+        "lua_mai": ((x, y, z - 0.06), [((x, y - 0.1, z - 0.06), 0.4, 0.5, 7, 0.9, 0.06),
+                                       ((x, y + 0.1, z - 0.06), 0.36, 0.42, 6, 0.9, 0.06)], None),
+    }, (x - 0.02, y + 0.02, z + 0.12))
 
 
 # ---------- Người ----------
@@ -671,12 +678,80 @@ def nang_thang(khoi, dau):
     return dai
 
 
+CHUA_CHAY = 140                                      # số khung dập lửa sau khi xe dừng
+
+
+def goc_thang(i):
+    """Góc thang ở khung thứ i sau khi xe dừng."""
+    return 0, -math.radians(48) * muot(i / 24), -math.radians(48) * muot((i - 10) / 24)
+
+
+def chua_chay(khoi, khoi_lua, ten, dau, bat_dau, dai, cho_xe):
+    """Phun nước, lửa nhỏ dần kèm hơi nước, hết lửa thì khói bay lên rồi tan."""
+    xe = DAT((cho_xe[0], cho_xe[1], 0)) @ Matrix.Rotation(cho_xe[2], 4, "Z")
+    _, gy, gz = goc_thang(34)
+    mui_thang = xe @ DAT(khoi["thang"][1]) @ Matrix.Rotation(gz, 4, "Z") @ Matrix.Rotation(gy, 4, "Y") @ Vector((2.2, 0, 0.05))
+    mui_sung = xe @ (Vector(SUNG) + Vector((0, -0.2, 0.05)))
+    nha = Vector((*NHA, 0))
+    mo, tat = bat_dau + 32, bat_dau + 98             # lúc mở và khóa nước
+
+    for ten_vat, tu, den, vong, day in (("tia_nuoc_1", mui_thang, nha + Vector((LO_MAI[0], LO_MAI[1], LO_MAI[2] + 0.02)), 0.32, 0.04),
+                                        ("tia_nuoc_2", mui_sung, nha + Vector((0.42, -0.02, 0.8)), 0.16, 0.03)):
+        o = tia_nuoc(ten_vat, tu, den, vong, day)
+        co, vt = {0: [0.001] * 3, mo: [0.001] * 3}, {0: tu, tat: tu}
+        for i in range(1, 9):
+            co[mo + i] = [max(0.001, i / 8)] * 3
+        co[tat] = (1, 1, 1)
+        for i in range(1, 9):                        # khóa nước: đoạn nước cuối rơi nốt vào chỗ cháy
+            co[tat + i] = [max(0.001, 1 - i / 8)] * 3
+            vt[tat + i] = tu.lerp(den, i / 8)
+        co[dai], vt[dai] = [0.001] * 3, den
+        them_track(o, ten, dau, {"scale": co, "location": vt})
+        khoa = o.data.shape_keys
+        ad = khoa.animation_data_create()
+        for f in [0, *range(mo, tat + 9), dai]:      # cứ 4 khung nước tiến một nhịp
+            khoa.key_blocks["chay"].value = ((f - mo) % 4) / 4 if mo <= f <= tat + 8 else 0
+            khoa.key_blocks["chay"].keyframe_insert("value", frame=dau + f)
+        ac, khe = ad.action, ad.action_slot
+        ac.name = f"{ten}_{ten_vat}_nuoc"
+        track = ad.nla_tracks.new()
+        track.name = ten
+        dai_nla = track.strips.new(ten, dau, ac)
+        dai_nla.action_slot = khe
+        ad.action = None
+
+    for ten_lua, tre, lau in (("lua_cua_so", 10, 40), ("lua_cua_tron", 16, 44), ("lua_mai", 10, 54)):
+        a = mo + tre
+        them_track(khoi_lua[ten_lua], ten, dau, {"scale": {0: (1, 1, 1), a: (1, 1, 1), dai: [0.001] * 3, **{
+            a + i: [max(0.001, (1 - muot(i / lau)) * (1 + 0.1 * math.sin(i * 1.3)))] * 3 for i in range(1, lau + 1)}}})
+    for ten_hoi, goc, rong, a, seed in (("hoi_nuoc_1", (LO_MAI[0], LO_MAI[1] - 0.05, LO_MAI[2]), 0.24, mo + 14, 1),
+                                        ("hoi_nuoc_2", (0.42, -0.12, 0.72), 0.18, mo + 12, 2)):
+        o, goc = hoi_nuoc(ten_hoi, nha + Vector(goc), rong, seed), nha + Vector(goc)
+        co, vt = {0: [0.001] * 3, a: [0.001] * 3}, {0: goc, a: goc}
+        for i in range(1, 73):                       # phồng ra, bốc lên rồi tan
+            u = i / 72
+            co[a + i] = [max(0.001, muot(u / 0.3) * (1 + 0.5 * u) * (1 - muot((u - 0.55) / 0.45)))] * 3
+            vt[a + i] = goc + Vector((0.12 * u, -0.1 * u, 0.75 * u * u + 0.15 * u))
+        co[dai], vt[dai] = [0.001] * 3, vt[a + 72]
+        them_track(o, ten, dau, {"scale": co, "location": vt})
+    o, a = khoi_lua["khoi_nha_chay"], mo + 30        # khói yếu dần theo lửa, hết lửa thì bay khỏi mái và tan
+    goc, co = o.location.copy(), {0: (1, 1, 1), a: (1, 1, 1)}
+    vt = {0: goc, a: goc}
+    for i in range(1, 73):
+        u = i / 72
+        r = (1 - 0.2 * muot(u / 0.35)) * (1 - muot((u - 0.3) / 0.7))
+        co[a + i] = (max(0.001, r * (1 + 0.5 * u)), max(0.001, r * (1 + 0.5 * u)), max(0.001, r))
+        vt[a + i] = goc + Vector((0.55, 0, 1.7)) * muot((u - 0.25) / 0.75)
+    co[dai], vt[dai] = [0.001] * 3, vt[a + 72]
+    them_track(o, ten, dau, {"scale": co, "location": vt})
+
+
 def chay(xe, khoi, ten, dau, khoi_lua=None):
     (x0, y0), (xc, r, xd, le) = BAT_DAU[xe], DUONG_CHAY[xe]
     doan1, cua = xc - x0, PI * r
     tong = doan1 + cua + (xc - xd)
-    chay_het = 168 if xe == "cuu_hoa" else 180
-    dai = chay_het + (48 if khoi_lua else 16)
+    chay_het = 144 if xe == "cuu_hoa" else 180
+    dai = chay_het + (CHUA_CHAY if khoi_lua else 16)
 
     def tai(s):
         if s < doan1:
@@ -699,6 +774,9 @@ def chay(xe, khoi, ten, dau, khoi_lua=None):
         c = chay_het - f
         return tong - v * c * c / (2 * g)
     khung_hinh = [*range(chay_het + 1), dai]
+    xoay_thang = {0: (0, 0, 0), dai: (0, 0, 0)}
+    if khoi_lua:                                     # tới nơi thì nâng thang lên rồi xoay về phía nhà
+        xoay_thang = {0: (0, 0, 0), **{chay_het + i: goc_thang(i) for i in range(35)}, dai: goc_thang(34)}
     for n, (o, chuan, _) in khoi.items():
         if n == "khung":
             vt = {f: tai(quang(f)) for f in khung_hinh}
@@ -708,11 +786,10 @@ def chay(xe, khoi, ten, dau, khoi_lua=None):
             them_track(o, ten, dau, {"location": {0: chuan, dai: chuan},
                                      "rotation_euler": {f: (0, quang(f) / R_BANH, 0) for f in khung_hinh}})
         else:
-            them_track(o, ten, dau, {"location": {0: chuan, dai: chuan}, "rotation_euler": {0: (0, 0, 0), dai: (0, 0, 0)}})
-    if khoi_lua:                                     # xe tới nơi thì khói lửa nhỏ dần rồi tắt
-        a = chay_het + 4
-        them_track(khoi_lua, ten, dau, {"scale": {0: (1, 1, 1), a: (1, 1, 1),
-                                                  **{a + i: [max(0.001, 1 - muot(i / 34))] * 3 for i in range(1, 35)}, dai: [0.001] * 3}})
+            them_track(o, ten, dau, {"location": {0: chuan, dai: chuan},
+                                     "rotation_euler": xoay_thang if n == "thang" else {0: (0, 0, 0), dai: (0, 0, 0)}})
+    if khoi_lua:
+        chua_chay(khoi, khoi_lua, ten, dau, chay_het, dai, tai(tong))
     return dai
 
 

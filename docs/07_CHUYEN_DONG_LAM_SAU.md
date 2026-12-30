@@ -7,8 +7,8 @@ Những chỗ trong cảnh nên tự chuyển động cho sinh động (khói ba
 | Bài | Chỗ cần chuyển động | Vật thể | Chuyển động mong muốn | Lưu ý khi làm | Xong |
 |---|---|---|---|---|---|
 | Lớp 1 | Lá cờ trên trường | `truong_hoc` | Bay nhẹ, lặp liên tục | Cờ đang gộp trong `truong_hoc`, phải tách ra | |
-| Lớp 2 | Cột khói trên mái | `khoi_nha_chay` | Cuộn và bay lên, to dần, nhạt dần rồi tan | Khói và lửa đang chung một vật thể, nên tách ra. Hết cháy trong `cuu_hoa_chay` thì cả hai phải tắt | |
-| Lớp 2 | Lửa ở hai cửa sổ và trên mái | `khoi_nha_chay` | Lưỡi lửa lay, cao thấp liên tục | Như trên | |
+| Lớp 2 | Cột khói trên mái | `khoi_nha_chay` | Cuộn và bay lên, to dần, nhạt dần rồi tan | Khói đã tách khỏi lửa. Trong `cuu_hoa_chay` khói đã có di chuyển và scale, chuyển động mới phải ghép chung | |
+| Lớp 2 | Lửa ở hai cửa sổ và trên mái | `lua_cua_so`, `lua_cua_tron`, `lua_mai` | Lưỡi lửa lay, cao thấp liên tục | Như trên | |
 | Lớp 2 | Đèn ưu tiên của hai xe | `cuu_hoa_cabin`, `cuu_thuong_den` | Đỏ, xanh nháy luân phiên khi xe chạy | Không đổi màu vật liệu được, phải tách đèn thành vật riêng rồi thu nhỏ, phóng to | |
 | Lớp 4 | Hơi nước trên nồi | chưa có | Bay lên từ nắp, mờ dần, lặp liên tục | Phải dựng thêm vật thể hơi nước, làm giống khói lớp 2 | |
 | Lớp 4 | Nước sôi trong nồi | `bep_dun` | Sủi bọt, nắp rung nhẹ | Nắp đang gộp trong `bep_dun`, phải tách ra | |

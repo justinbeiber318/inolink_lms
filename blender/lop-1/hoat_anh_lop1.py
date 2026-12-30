@@ -6,7 +6,8 @@ Diễn biến (24 khung hình/giây):
   1-24    đèn xanh, ô tô chạy tới
   25-54   đèn vàng, ô tô giảm tốc
   55      đèn đỏ;  66: ô tô dừng hẳn trước vạch
-  70-96   bạn nhỏ nhìn hai bên
+  70      đèn đi bộ đổi từ đỏ sang xanh
+  74-97   bạn nhỏ nhìn hai bên
   98-248  bạn nhỏ đi trên vạch tới cổng trường
 """
 import math
@@ -18,6 +19,7 @@ from mathutils import Matrix, Vector
 TEN = "qua_duong"
 CUOI = 258
 VANG, DO = 25, 55                       # khung đèn đổi sang vàng, đỏ
+DI_BO = 70                              # khung đèn đi bộ bật xanh, sau khi xe đã dừng hẳn
 XE_DAU, XE_CUOI, PHANH, DUNG = -3.45, -1.42, 30, 66
 DI, SO_BUOC, KHUNG_BUOC = 98, 15, 10    # khung bắt đầu đi, số bước, số khung mỗi bước
 HE = 0.12
@@ -80,6 +82,20 @@ def den():
         sang, tat = vat[f"den_{ten}_sang"], vat[f"den_{ten}"].location
         xoa_cu(sang)
         ghi(sang, "location", {k: tat + huong * (0.008 if bat else -0.082) for k, bat in moc})
+        day_xuong_nla(sang, f"{TEN}_{sang.name}")
+
+
+def den_di_bo():
+    """Đỏ sáng lúc xe còn chạy; xe dừng hẳn thì đỏ thụt vào, xanh đẩy ra."""
+    vat = bpy.data.objects
+    hop = vat["den_di_bo"].location
+    for ten, bat_dau, ve_sau in (("do", True, False), ("xanh", False, True)):
+        sang = vat[f"den_di_bo_{ten}_sang"]
+        xoa_cu(sang)
+        huong = Vector((0.2, -0.98, 0)).normalized()
+        giua = Vector((hop.x, hop.y, sang.location.z))
+        ghi(sang, "location", {k: giua + huong * (0.106 if bat else 0.03) for k, bat in
+                               ((1, bat_dau), (DI_BO - 1, bat_dau), (DI_BO, ve_sau), (CUOI, ve_sau))})
         day_xuong_nla(sang, f"{TEN}_{sang.name}")
 
 
@@ -199,7 +215,7 @@ def ban_nho():
         for ten, gt in trong_so.items():
             kenh[ten][f] = gt
     vi_tri[CUOI] = vi_tri[het]
-    for f, trai, phai in ((70, 0, 0), (75, 1, 0), (80, 1, 0), (84, 0, 0), (88, 0, 1), (92, 0, 1), (97, 0, 0)):
+    for f, trai, phai in ((74, 0, 0), (78, 1, 0), (82, 1, 0), (85, 0, 0), (88, 0, 1), (92, 0, 1), (97, 0, 0)):
         kenh["nhin_trai"][f], kenh["nhin_phai"][f] = trai, phai
     ghi(be, "location", vi_tri)
     day_xuong_nla(be, f"{TEN}_ban_nho")
@@ -221,6 +237,7 @@ def lam_hoat_anh():
     for ac in [ac for ac in bpy.data.actions if ac.name.startswith(TEN)]:
         bpy.data.actions.remove(ac)       # bỏ hoạt ảnh của lần chạy trước
     den()
+    den_di_bo()
     o_to()
     ban_nho()
     canh.frame_set(1)

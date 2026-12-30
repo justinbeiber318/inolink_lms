@@ -8,8 +8,8 @@ Phần ghi **(mô phỏng)** dùng quy tắc đơn giản để minh họa; trê
 
 ## Lớp 1 – Con đường đến trường an toàn
 - **Cần đạt:** nói được ý nghĩa đèn tín hiệu; nhận ra biển báo cho người đi bộ; biết qua đường an toàn.
-- **Cảnh:** đoạn đường, vạch qua đường, cột đèn 3 màu cho xe, một ô tô, bạn nhỏ, trường học, một biển báo.
-- **Hoạt ảnh:** `qua_duong`: đèn xe chuyển xanh → vàng → đỏ, ô tô dừng, bạn nhỏ đi qua vạch tới trường.
+- **Cảnh:** đoạn đường, vạch qua đường, cột đèn 3 màu cho xe, đèn đi bộ hình người đỏ và xanh, một ô tô, bạn nhỏ, trường học, một biển báo.
+- **Hoạt ảnh:** `qua_duong`: đèn xe chuyển xanh → vàng → đỏ, ô tô dừng, đèn đi bộ đổi từ đỏ sang xanh, bạn nhỏ nhìn hai bên rồi đi qua vạch tới trường.
 - **Thao tác:** bấm đổi đèn; bấm "Qua đường".
 - **Hệ quả:** đèn xe **đỏ** → ô tô dừng, bạn nhỏ qua đường. Đèn xanh hoặc vàng → bạn nhỏ đứng yên trên vỉa hè và nhắc "Chờ xe dừng hẳn nhé". Không diễn cảnh tai nạn.
 - **Nhiệm vụ:** đưa bạn nhỏ tới trường an toàn.
@@ -18,7 +18,7 @@ Phần ghi **(mô phỏng)** dùng quy tắc đơn giản để minh họa; trê
 ## Lớp 2 – Xe cứu hỏa và xe cứu thương
 - **Cần đạt:** gọi tên xe gắn với nghề; đếm số bánh; lắp xe đủ bộ phận.
 - **Cảnh:** hai xe ở dạng khối lớn; bệnh viện, ngôi nhà có khói.
-- **Hoạt ảnh:** `ghep_cuu_hoa`, `ghep_cuu_thuong`: các khối bay vào ghép thành xe. `nang_thang`: thang nâng lên. `cuu_hoa_chay`, `cuu_thuong_chay`: xe chạy tới đúng nơi, bánh quay.
+- **Hoạt ảnh:** `ghep_cuu_hoa`, `ghep_cuu_thuong`: các khối bay vào ghép thành xe. `nang_thang`: thang nâng lên. `cuu_hoa_chay`, `cuu_thuong_chay`: xe chạy tới đúng nơi, bánh quay. Xe cứu hỏa tới nơi thì nâng thang, phun nước dập lửa, hết lửa thì khói tan.
 - **Thao tác:** chọn xe; chạm từng khối để ghép; kéo thanh nâng thang.
 - **Hệ quả:** ghép đủ thì xe chạy được; tới đúng nơi thì hoàn thành, sai nơi thì gợi ý lại.
 - **Nhiệm vụ:** ghép và đưa một xe tới đúng nơi làm việc.

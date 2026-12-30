@@ -1,11 +1,11 @@
 {
   "_gioi_han": {"tam_giac": 100000, "dung_luong_mb": 5},
   "lop1": {
-    "vat_the": ["mat_duong", "vach_qua_duong", "cot_den", "den_do", "den_vang", "den_xanh", "o_to", "o_to_banh_truoc_trai", "o_to_banh_truoc_phai", "o_to_banh_sau_trai", "o_to_banh_sau_phai", "ban_nho", "truong_hoc", "bien_bao", "den_do_sang", "den_vang_sang", "den_xanh_sang"],
+    "vat_the": ["mat_duong", "vach_qua_duong", "cot_den", "den_do", "den_vang", "den_xanh", "o_to", "o_to_banh_truoc_trai", "o_to_banh_truoc_phai", "o_to_banh_sau_trai", "o_to_banh_sau_phai", "ban_nho", "truong_hoc", "bien_bao", "den_do_sang", "den_vang_sang", "den_xanh_sang", "den_di_bo", "den_di_bo_do_sang", "den_di_bo_xanh_sang"],
     "hoat_anh": ["qua_duong"]
   },
   "lop2": {
-    "vat_the": ["cuu_hoa_khung", "cuu_hoa_than", "cuu_hoa_cabin", "thang", "cuu_hoa_banh_1", "cuu_hoa_banh_2", "cuu_hoa_banh_3", "cuu_hoa_banh_4", "cuu_thuong_khung", "cuu_thuong_than", "cuu_thuong_cabin", "cuu_thuong_cua_sau", "cuu_thuong_den", "cuu_thuong_banh_1", "cuu_thuong_banh_2", "cuu_thuong_banh_3", "cuu_thuong_banh_4", "benh_vien", "nha_chay", "khoi_nha_chay"],
+    "vat_the": ["cuu_hoa_khung", "cuu_hoa_than", "cuu_hoa_cabin", "thang", "cuu_hoa_banh_1", "cuu_hoa_banh_2", "cuu_hoa_banh_3", "cuu_hoa_banh_4", "cuu_thuong_khung", "cuu_thuong_than", "cuu_thuong_cabin", "cuu_thuong_cua_sau", "cuu_thuong_den", "cuu_thuong_banh_1", "cuu_thuong_banh_2", "cuu_thuong_banh_3", "cuu_thuong_banh_4", "benh_vien", "nha_chay", "khoi_nha_chay", "lua_cua_so", "lua_cua_tron", "lua_mai", "tia_nuoc_1", "tia_nuoc_2", "hoi_nuoc_1", "hoi_nuoc_2"],
     "hoat_anh": ["ghep_cuu_hoa", "nang_thang", "cuu_hoa_chay", "ghep_cuu_thuong", "cuu_thuong_chay"]
   },
   "lop3": {

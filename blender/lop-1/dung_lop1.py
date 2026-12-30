@@ -184,6 +184,46 @@ def den_giao_thong():
             o.xong(goc + H @ Vector((0, lui, z)))
 
 
+# Hình người trong đèn đi bộ: đầu (x, z, r) và các đoạn thân, tay, chân (x1, z1, x2, z2, nửa bề rộng)
+NGUOI = {"do": ((0, 0.098, 0.027), ((0, 0.045, 0, -0.01, 0.03), (-0.042, 0.05, -0.046, -0.02, 0.011), (0.042, 0.05, 0.046, -0.02, 0.011),
+                                    (-0.016, -0.02, -0.018, -0.115, 0.014), (0.016, -0.02, 0.018, -0.115, 0.014))),
+         "xanh": ((0.008, 0.098, 0.027), ((0.004, 0.045, -0.002, -0.01, 0.025), (0.0, 0.052, -0.055, 0.0, 0.011), (0.006, 0.052, 0.06, 0.008, 0.011),
+                                          (-0.004, -0.018, -0.058, -0.112, 0.014), (0.002, -0.018, 0.03, -0.062, 0.014), (0.03, -0.062, 0.058, -0.112, 0.013)))}
+
+
+def hinh_nguoi(k, mau, kieu, M):
+    """Hình người phẳng nổi 1,2 cm, mặt trước là -Y."""
+    (x, z, r), doan = NGUOI[kieu]
+    truoc = Matrix.Rotation(PI / 2, 4, "X")
+    k.tien(mau, [(0, 0), (r, 0), (r, 0.012), (0, 0.012)], canh=16, M=M @ DAT((x, 0, z)) @ truoc)
+    for i, (x1, z1, x2, z2, w) in enumerate(doan):
+        d = Vector((x2 - x1, z2 - z1)).normalized()
+        a = math.atan2(d.y, d.x)
+        vien = [(x2 + w * math.cos(a + t), z2 + w * math.sin(a + t)) for t in (-PI / 2, -PI / 4, 0, PI / 4, PI / 2)] + \
+               [(x1 + w * math.cos(a + t), z1 + w * math.sin(a + t)) for t in (PI / 2, 3 * PI / 4, PI, 5 * PI / 4, 3 * PI / 2)]
+        k.dun(mau, vien, 0.012 + 0.001 * i, M @ DAT((0, -0.006, 0)))   # dày lệch nhau chút để không trùng mặt
+
+
+def den_di_bo():
+    """Đèn cho người đi bộ, gắn vào cột đèn, quay về phía bạn nhỏ đứng chờ. Hình sáng thụt vào hộp khi tắt."""
+    goc, H = Vector((0.34, 1.42, HE + 1.2)), huong(0.2, -0.98)
+    k = Khoi("den_di_bo")
+    for z in (-0.2, 0.2):                            # hai tay đỡ ôm vào cột
+        k.hop("xam", (0.42, 0.05, 0.05), (-0.2, 0.06, z), 0.008)
+        k.tru("xam", 0.07, 0.07, (-0.39, 0.08, z - 0.035), 16)
+    k.hop("den", (0.38, 0.2, 0.74), (0, 0, 0), 0.04, H, 3)
+    k.hop("vang", (0.42, 0.02, 0.78), (0, 0.06, 0), 0.008, H)
+    for ten, z in (("do", 0.17), ("xanh", -0.17)):
+        k.hop("den", (0.36, 0.13, 0.02), (0, -0.15, z + 0.165), 0.005, H)   # mái che nắng
+        for s in (-1, 1):
+            k.hop("den", (0.02, 0.09, 0.3), (s * 0.17, -0.13, z + 0.01), 0.005, H)
+        hinh_nguoi(k, f"den_{ten}_tat", ten, H @ DAT((0, -0.1, z)))
+        o = Khoi(f"den_di_bo_{ten}_sang")
+        hinh_nguoi(o, f"den_{ten}_sang", ten, H)
+        o.xong(goc + H @ Vector((0, -0.106 if ten == "do" else -0.03, z)))
+    k.xong(goc)
+
+
 def bien_bao():
     """Biển chỉ dẫn vị trí người đi bộ sang ngang: nền xanh, tam giác trắng, hình người đen."""
     k, M = Khoi("bien_bao"), huong(0.45, -0.89)
@@ -511,6 +551,7 @@ def model_tai_ve():
 def dung():
     duong_va_he()
     den_giao_thong()
+    den_di_bo()
     bien_bao()
     hang_rao()
     cong_truong()

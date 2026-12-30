@@ -201,41 +201,119 @@ def _cot_khoi(rd, chan):
     return dinh, list(zip(loi, cao)), [tuple(p.vertices) for p in kq.polygons]
 
 
-def tao_lua_khoi(ten, cho, dam_lua, chan_khoi, o_kinh):
-    """dam_lua: [(tâm chân lửa, rộng, cao, số lưỡi, độ dẹt, độ sâu)]. o_kinh: [các điểm viền ô kính rực lửa]."""
-    rd = random.Random(8)
-    luoi = [l for d in dam_lua for l in _dam_lua(rd, *d)]
-    dinh, uv, mat, vl = [], [], [], []
-    for l in luoi:
-        d, u, m = _luoi_lua(*l)
-        mat += [tuple(len(dinh) + i for i in f) for f in m]
-        vl += [0] * len(m)
-        dinh += d
-        uv += u
-    for vien in o_kinh:                              # trong cửa sổ rực sáng, lửa tắt thì thấy lại kính
-        z1, z2 = min(p[2] for p in vien), max(p[2] for p in vien)
-        mat.append(tuple(range(len(dinh), len(dinh) + len(vien))))
-        vl.append(0)
-        uv += [(0.5, 0.25 + 0.45 * (p[2] - z1) / (z2 - z1)) for p in vien]
-        dinh += [Vector(p) for p in vien]
-    d, u, m = _cot_khoi(rd, Vector(chan_khoi))
-    mat += [tuple(len(dinh) + i for i in f) for f in m]
-    vl += [1] * len(m)
-    dinh += d
-    uv += u
-
+def _tao_vat(ten, goc, dinh, uv, mat, vl):
     me = bpy.data.meshes.new(ten)
     me.from_pydata(dinh, [], mat)
-    me.materials.append(vat_lieu_lua())
-    me.materials.append(vat_lieu_khoi())
-    me.polygons.foreach_set("material_index", vl)
+    me.materials.append(vl)
     lop = me.uv_layers.new(name="UVMap")
     for lp in me.loops:
         lop.uv[lp.index].vector = uv[lp.vertex_index]
     me.shade_smooth()
     me.update()
     o = bpy.data.objects.new(ten, me)
-    o.location = cho
+    o.location = goc
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
+def tao_lua_khoi(cho, dam_lua, chan_khoi):
+    """Mỗi đám cháy là một vật, gốc ở chân lửa, để lúc bị dập thì tắt tại chỗ. Khói cũng là vật riêng.
+
+    dam_lua: {tên: (gốc, [(tâm chân lửa, rộng, cao, số lưỡi, độ dẹt, độ sâu)], viền ô kính rực lửa hoặc None)}.
+    Toạ độ tính theo nhà, cho: vị trí nhà.
+    """
+    rd = random.Random(8)
+    cho, vl, kq = Vector(cho), vat_lieu_lua(), {}
+    for ten, (goc, dam, vien) in dam_lua.items():
+        goc, dinh, uv, mat = Vector(goc), [], [], []
+        for d in dam:
+            for l in _dam_lua(rd, *d):
+                p, u, m = _luoi_lua(*l)
+                mat += [tuple(len(dinh) + i for i in f) for f in m]
+                dinh += p
+                uv += u
+        if vien:                                     # trong cửa sổ rực sáng, lửa tắt thì thấy lại kính
+            z1, z2 = min(p[2] for p in vien), max(p[2] for p in vien)
+            mat.append(tuple(range(len(dinh), len(dinh) + len(vien))))
+            uv += [(0.5, 0.25 + 0.45 * (p[2] - z1) / (z2 - z1)) for p in vien]
+            dinh += [Vector(p) for p in vien]
+        kq[ten] = _tao_vat(ten, cho + goc, [p - goc for p in dinh], uv, mat, vl)
+    chan = Vector(chan_khoi)
+    d, u, m = _cot_khoi(rd, chan)
+    kq["khoi_nha_chay"] = _tao_vat("khoi_nha_chay", cho + chan, [p - chan for p in d], u, m, vat_lieu_khoi())
+    return kq
+
+
+# ---------- Nước chữa cháy ----------
+def tia_nuoc(ten, dau, dich, vong, day):
+    """Tia nước cong từ đầu phun tới chỗ cháy, gốc ở đầu phun.
+
+    Lõi là ống nước thuôn, quanh lõi là các vệt nước. Shape key `chay` đẩy mỗi vệt tới đúng chỗ vệt kế trước,
+    nên cho nó chạy 0 -> 1 lặp lại thì trông như nước đang chảy.
+    """
+    dau, dich, rd = Vector(dau), Vector(dich), random.Random(len(ten))
+    BUOC, HANG = 14, 3
+
+    def cho(s, r=0.0, a=0.0):
+        s = max(0.0, min(1.0, s))
+        p = (dich - dau) * s + Vector((0, 0, vong * 4 * s * (1 - s)))
+        h = ((dich - dau) + Vector((0, 0, vong * 4 * (1 - 2 * s)))).normalized()
+        b1 = h.cross(Vector((0, 0, 1))).normalized()
+        return p + (b1 * math.cos(a) + h.cross(b1) * math.sin(a)) * r
+    d0, d1, mat = [], [], []
+    N, C = 16, 8
+    for i in range(N + 1):
+        s = i / N
+        for c in range(C):
+            p = cho(s, day * (0.55 + 0.75 * s), 2 * PI * c / C)
+            d0.append(p)
+            d1.append(p)
+    mat += [(i * C + c, i * C + (c + 1) % C, (i + 1) * C + (c + 1) % C, (i + 1) * C + c) for i in range(N) for c in range(C)]
+    mat += [tuple(range(C))[::-1], tuple(range(N * C, N * C + C))]
+    for hang in range(HANG):
+        for k in range(-1, BUOC):
+            lech = hang / HANG
+            nen = len(d0)
+            for kq, them in ((d0, 0), (d1, 1)):
+                for i, w in enumerate((0.15, 1, 0.8, 0.1)):
+                    s = (k + lech + them + i * 0.24) / BUOC
+                    r = day * (0.75 + 2.1 * max(0, min(1, s)))
+                    a = 2 * PI * hang / HANG + 2.2 * s
+                    to = day * 0.42 * w * (1 if 0 < s < 1 else 0.02)
+                    tam, canh = cho(s, r, a), cho(s, r + to, a)
+                    ngang = (cho(s + 0.01) - cho(s - 0.01)).normalized().cross(canh - tam)
+                    huong = canh - tam
+                    kq += [tam + huong, tam + ngang, tam - huong, tam - ngang]
+            mat += [(nen + i * 4 + c, nen + i * 4 + (c + 1) % 4, nen + i * 4 + 4 + (c + 1) % 4, nen + i * 4 + 4 + c)
+                    for i in range(3) for c in range(4)]
+    me = bpy.data.meshes.new(ten)
+    me.from_pydata([Vector(p) for p in d0], [], mat)
+    me.materials.append(bpy.data.materials["mau_tia_nuoc"])
+    me.shade_smooth()
+    o = bpy.data.objects.new(ten, me)
+    o.location = dau
+    bpy.context.scene.collection.objects.link(o)
+    o.shape_key_add(name="Basis", from_mix=False)
+    khoa = o.shape_key_add(name="chay", from_mix=False)
+    for v, p in zip(khoa.data, d1):
+        v.co = p
+    return o
+
+
+def hoi_nuoc(ten, goc, rong, seed):
+    """Cụm hơi nước trắng bốc lên chỗ nước gặp lửa."""
+    rd, bm = random.Random(seed), bmesh.new()
+    for i in range(6):
+        a, r = 2.4 * i, rong * (0.25 + 0.75 * i / 5)
+        bmesh.ops.create_icosphere(bm, subdivisions=2, radius=rong * rd.uniform(0.42, 0.62),
+                                   matrix=Matrix.Translation((r * math.cos(a) * 0.8, r * math.sin(a) * 0.5, rong * rd.uniform(0.2, 1.3))))
+    me = bpy.data.meshes.new(ten)
+    bm.to_mesh(me)
+    bm.free()
+    me.materials.append(bpy.data.materials["mau_trang"])
+    me.shade_smooth()
+    o = bpy.data.objects.new(ten, me)
+    o.location = goc
     bpy.context.scene.collection.objects.link(o)
     return o
 
