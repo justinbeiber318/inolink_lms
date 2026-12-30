@@ -47,6 +47,8 @@ Chưa kiểm tra được: ...
 | Ngày | Mã việc | Người duyệt | Kết luận | Lỗi chặn |
 |---|---|---|---|---|
 | 30/12/2026 | L1-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Cần sửa | 1: `lop1.glb` mất dáng đi của `ban_nho` |
+| 30/12/2026 | L3-05 | Huy (Claude chạy hộ, chờ Huy tự xem lại) | Đạt | 0 |
+| 30/12/2026 | L5-05 | Huy (Claude chạy hộ, chờ Huy tự xem lại) | Đạt | 0 |
 
 ### L1-05 – Lớp 1, 30/12/2026
 - **[Chặn]** `web-tho/models/lop1.glb`, `ban_nho` – bạn nhỏ trượt qua đường, chân tay không cử động, cũng không quay đầu nhìn hai bên. Kênh `weights` trong GLB chỉ có 2 khung, toàn số 0, dù `lop1.blend` có đủ keyframe. Do chế độ `NLA_TRACKS` trong `tools/xuat_glb.py` không xuất được shape key. Đã thử đổi thành `export_animation_mode="ACTIONS", export_merge_animation="NLA_TRACK"`: ra đủ 258 khung; lớp 1, 2, 3 vẫn đủ tên hoạt ảnh và báo ĐẠT.
@@ -59,3 +61,23 @@ Chưa kiểm tra được: ...
 
 Đã kiểm tra: đủ vật thể, `kiem_tra_glb.py` ĐẠT, nhìn đủ bốn phía và từ trên xuống không thấy thủng hay nhấp nháy, console không có lỗi của trang, đèn đổi xanh → vàng → đỏ, xe dừng trước vạch, bạn nhỏ chỉ đi khi đèn đỏ, lặp lại vẫn đúng từ đầu, `dung_lop1.py` chạy lại được, không có linh kiện hay mạch điện.
 Chưa kiểm tra được: nhìn trên máy chiếu; so màu trực tiếp với Blender; chạy lại `hoat_anh_lop1.py`.
+
+### L3-05 – Lớp 3, 30/12/2026
+Kết luận: **Đạt**, không có lỗi Chặn.
+- **[Nên sửa]** `blender/lop-3/dung_lop3.py:35`, `VONG_MAT_TRANG = 18` – Mặt Trăng quay một vòng quanh Trái Đất chỉ mất 1,1 giây, chấm lại nhỏ nên nhìn toàn cảnh khó nhận ra chiều quay, trong khi đặc tả cần thấy chiều này. Giảm còn khoảng 12 vòng thì vẫn lặp khít.
+- **[Nên sửa]** `blender/lop-3/anh/trai_dat.jpg` – ảnh 2048 × 1024 px, quá mức 1024 px ở `06_PHONG_CACH.md` mục 7. Thu nhỏ, hoặc hai người thống nhất cho Trái Đất là ngoại lệ (file mới 2,73 MB, còn dư chỗ).
+- **[Góp ý]** `quay_quanh` dài 20 giây, hướng dẫn trong skill là 3–10 giây. Lí do hợp lí (mọi hành tinh về đúng chỗ cũ để lặp không giật), nên giữ được, chỉ cần cả hai đồng ý.
+- **[Góp ý]** `diem_danh_dau` bán kính 1,6 cm, ở góc toàn cảnh gần như không thấy, phải bấm nút Trái Đất để lại gần. Làm to hơn sẽ dễ thấy trên máy chiếu.
+- **Cần người phụ trách nội dung duyệt:** `vanh_dai_tieu_hanh_tinh` không có trong đặc tả; lời và số liệu trong `lop3_thong_tin.json`.
+
+Đã kiểm tra: `kiem_tra_glb.py` ĐẠT; đủ vật thể; đúng thứ tự 8 hành tinh; Trái Đất tự quay, các quỹ đạo và Mặt Trăng đều ngược chiều kim đồng hồ khi nhìn từ cực Bắc; trục Trái Đất giữ nguyên hướng; điểm đánh dấu đi từ ngày sang đêm rồi về ngày; các thiên thể không chạm nhau suốt 20 giây; khung cuối trùng khung đầu; phát lượt hai vẫn đúng; nhìn từ trên, dưới và nhiều phía không thủng; web có dòng "Kích thước và khoảng cách không theo tỉ lệ thật" và tên tác giả; console không có lỗi đỏ; `dung_lop3.py` chạy lại ra hoạt ảnh giống hệt; giấy phép model trên Sketchfab đúng là CC-BY.
+Chưa kiểm tra được: nhìn trên máy chiếu; chạy lại `lay_model.py` (cần file model gốc); đối chiếu từng số liệu với trang NASA.
+
+### L5-05 – Lớp 5, 30/12/2026
+Kết luận: **Đạt**, không có lỗi Chặn hay Nên sửa.
+- **[Góp ý]** Dải người múa trên `than_trong`: mép phải của mỗi cặp thứ hai có một nét dọc thẳng như bị cắt ngang hình, chỉ thấy khi phóng to. Sửa vùng cắt dải `nguoi` trong `lay_hoa_van.py` nếu có dịp.
+- **[Góp ý]** Web thô có thẻ giới thiệu (lớp 5) và bảng thông tin (lớp 3), nằm ngoài 5 thứ ở Rules mục 3.2. Không cần gỡ, nhưng đừng làm thêm; nội dung đã để ở file JSON riêng nên web chính thức dùng lại được.
+- **Cần người phụ trách nội dung duyệt:** lời trong `lop5_gioi_thieu.json`, nguồn hiện là Wikipedia.
+
+Đã kiểm tra: `kiem_tra_glb.py` ĐẠT; đủ 9 vật thể; ngôi sao 12 cánh; ngôi sao và 3 vành luôn cùng tâm, chỉ đổi độ cao, không xuyên nhau, về đúng chỗ cũ; `truc_giua` chỉ hiện khi tách vành; phát lượt hai vẫn đúng; nhìn trên, dưới, các phía không thủng; màu trên web giống khi render trong Blender; có ghi chú "không phải bản sao của một chiếc trống cụ thể" và tên tác giả; console không có lỗi đỏ; `dung_lop5.py` chạy lại ra file GLB giống hệt từng byte; giấy phép model trên Sketchfab đúng là CC-BY.
+Chưa kiểm tra được: nhìn trên máy chiếu; chạy lại `lay_hoa_van.py` (cần file model gốc).

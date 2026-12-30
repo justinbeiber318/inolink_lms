@@ -14,7 +14,7 @@
 ## Đã chỉnh sửa gì
 Giấy phép CC-BY yêu cầu ghi tên tác giả và nói rõ đã chỉnh sửa. Bản đã chỉnh nằm trong `tai_ve.blend` ở thư mục của từng lớp.
 - **Bạn nhỏ:** hạ hai tay, thêm ba lô, nén ảnh màu. Lớp 2 chỉ lấy phần đầu, giảm số mặt, bỏ cổ áo, đặt lên `linh_cuu_hoa` và `nhan_vien_y_te`. Lớp 4 cũng chỉ lấy phần đầu, người và đồng phục tự dựng.
-- **Ô tô:** đổi màu sơn, bỏ mặt bóng đổ, gộp thân xe, tách 4 bánh, nén ảnh màu.
+- **Ô tô:** đổi màu sơn, xóa chữ trên biển số, bỏ mặt bóng đổ, gộp thân xe, tách 4 bánh, nén ảnh màu.
 - **Xe lớp 7:** sơn xanh có sọc trắng, kính tối màu, bỏ nội thất, gầm, biển số và logo, gộp thân xe, đặt lại tâm 4 bánh, thu nhỏ ảnh.
 - **Hệ Mặt Trời:** đổi kích thước và khoảng cách, xếp lại đúng thứ tự Sao Thiên Vương và Sao Hải Vương, trả màu cho Sao Thiên Vương, thay ảnh Sao Kim và Sao Hỏa, thay vành Sao Thổ, hạ tia lửa Mặt Trời, làm sáng ảnh Trái Đất, Mặt Trăng, Sao Thủy, rải lại vành đai, bỏ Sao Diêm Vương, nén ảnh. Tự thêm hoạt ảnh.
 - **Trống đồng:** chỉ lấy hoa văn (chim, hươu, thuyền, người múa, răng cưa, vòng tròn), chuyển thành ảnh màu và ảnh nổi, xếp lại theo từng vành. Hình trống, quai, ngôi sao 12 cánh, màu và hoạt ảnh tự dựng. Ảnh đã chuyển nằm trong `blender/lop-5/anh/`.
