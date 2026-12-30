@@ -53,6 +53,7 @@ Chưa kiểm tra được: ...
 | 30/12/2026 | L2-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
 | 30/12/2026 | L8-05 | Huy (Claude chạy hộ, chờ Huy tự xem lại) | Đạt | 0 |
 | 30/12/2026 | L6-06 (bản dựng lại) | Huy (Claude chạy hộ, chờ Huy tự xem hình) | Đạt | 0 |
+| 30/12/2026 | L8-06 (xem lại) | Huy (Claude chạy hộ, chờ Huy tự xem lại) | Đạt | 0 |
 | 30/12/2026 | L3-06 (xem lại) | Huy (Claude chạy hộ, chờ Huy tự xem lại) | Đạt | 0 |
 | 30/12/2026 | L6-06 (xem lại) | Huy (Claude chạy hộ, chờ Huy tự xem hình) | Đạt | 0 |
 | 30/12/2026 | L4-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
@@ -155,6 +156,8 @@ Kết luận: **Đạt**, không có lỗi Chặn.
 - **Lưu ý khi làm web chính thức:** vạch 0 của thước nằm ngay trước khung máy, không phải ở trục quay hay chỗ nhả đạn. Tầm bắn hiện trên web phải tính từ vạch 0 này.
 
 **Đã sửa 30/12/2026 (L8-06, Người 2), chờ Huy xem lại:** lỗi Nên sửa. Thước còn 22 vạch thay vì 25, cả thước nằm gọn trên lối cát (đầu phải x = 4,43 m). Khoảng cách vạch và vạch 0 giữ nguyên, vạch đỏ thứ 20 vẫn thẳng hàng với bia. Ba Góp ý (tay đòn khựng, dây ném thẳng đơ, đạn ra ngoài khung trong chốc lát) giữ nguyên.
+
+**Xem lại 30/12/2026 (Huy, Claude chạy hộ): Đạt, hết lỗi Nên sửa.** Thước nằm gọn trên lối cát ở mọi góc nhìn (x từ -0,63 tới 4,43 m), vạch đỏ thứ 20 vẫn thẳng hàng với bia. `kiem_tra_glb.py` ĐẠT (23.331 tam giác, 1,01 MB); hoạt ảnh `ban` như cũ, đạn trúng bia ở khung 157; `dung_lop8.py` chạy lại ra file GLB giống hệt từng byte; console không có lỗi đỏ. Ba Góp ý chưa sửa, không ảnh hưởng việc chốt. Lưu ý khi làm web chính thức: thước chỉ còn tới vạch 22, bắn xa hơn thì không có vạch để đọc.
 
 Đã kiểm tra: `kiem_tra_glb.py` ĐẠT; đủ 8 vật thể, đối chiếu ảnh minh họa; trục quay nằm giữa tay đòn, tâm quay của tay đòn, thùng và dây đều đúng chỗ; đối trọng rơi thì đầu dài vung lên, đạn bay theo đường cong, trúng tâm bia ở khung 157, bật ra rồi lăn dừng; thùng không chạm khung, đạn không xuyên tay đòn hay bia; phát lượt hai vẫn đúng; nhìn trên, dưới, trước, sau không thủng; console không có lỗi đỏ; `dung_lop8.py` chạy lại ra file GLB giống hệt từng byte; đích là bia, không có hình người hay con vật; không có linh kiện, không có đường dẫn máy cá nhân.
 Chưa kiểm tra được: nhìn trên máy chiếu; so màu trực tiếp với Blender.
