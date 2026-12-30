@@ -34,7 +34,7 @@ Nếu gấp: làm trước lớp 4, 6, 7, 8.
 ```
 
 ## Công nghệ
-- **Blender:** cả hai dùng cùng một phiên bản. Phiên bản đang dùng: `__________` (điền ở việc CB-01).
+- **Blender:** cả hai dùng cùng một phiên bản. Phiên bản đang dùng: **5.3** (chốt 30/12/2026).
 - **Định dạng bàn giao:** GLB (glTF 2.0), mang theo cả hình, vật liệu và hoạt ảnh.
 - **Web thô:** một file HTML dùng three.js, không cần framework.
 
@@ -46,6 +46,7 @@ stem-3d/
 ├── docs/                     tổng quan, đặc tả, rule, review, tiến độ
 ├── .claude/skills/           3 skill cho Claude
 ├── tools/                    xuất GLB, kiểm tra GLB, danh sách vật thể và hoạt ảnh
+├── blender/mau/mau.blend     file mẫu, mở ra rồi Save As cho từng bài
 ├── blender/lop-4/lop4.blend  file gốc, mỗi lớp một thư mục (giữ lâu dài)
 └── web-tho/
     ├── index.html            trang xem thô (sẽ bỏ khi làm web mới)
@@ -54,7 +55,7 @@ stem-3d/
 
 ## Hai vai trò
 Cả hai cùng dựng Blender, mỗi người phụ trách trọn bài và review bài của người kia.
-- **Người 1:** lớp 4 (bài mẫu), 3, 1, 9, 7.
+- **Người 1 (Huy):** lớp 4 (bài mẫu), 3, 1, 9, 7.
 - **Người 2:** web thô, lớp 5, 6, 2, 8.
 
 ## Xong giai đoạn 1 khi
