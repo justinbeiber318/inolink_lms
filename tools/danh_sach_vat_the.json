@@ -17,7 +17,7 @@
     "hoat_anh": ["do_nuoc"]
   },
   "lop5": {
-    "vat_the": ["mat_trong", "than_trong", "chan_trong", "quai_trong", "ngoi_sao", "vanh_1", "vanh_2", "vanh_3"],
+    "vat_the": ["mat_trong", "than_trong", "chan_trong", "quai_trong", "ngoi_sao", "vanh_1", "vanh_2", "vanh_3", "truc_giua"],
     "hoat_anh": ["tach_vanh"]
   },
   "lop6": {

@@ -20,6 +20,7 @@ DOAN = 144                 # số cạnh quanh trống, chia hết cho 12 cánh 
 SO_CANH = 12
 MAT_Z = 2.80               # mặt trống, chỗ các vành nằm lên
 DAY_VANH = 0.05
+TRUC_CAO, AN = 1.95, 0.001   # trục giữa khi vươn hết, và tỉ lệ lúc ẩn
 GI_XANH = (0.17, 0.42, 0.33)   # màu gỉ đồng, giá trị tuyến tính
 KHUNG_DAU, NANG, GIU, HA, HET = 1, 13, 85, 145, 229
 
@@ -312,37 +313,69 @@ def quai_trong(vl):
     return o
 
 
+def truc_giua():
+    """Trục đi qua tâm mọi vành. Lúc nghỉ thu dẹt dưới ngôi sao, khi tách vành thì vươn lên."""
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=16, radius1=0.022, radius2=0.022, depth=TRUC_CAO)
+    for v in bm.verts:
+        v.co.z += TRUC_CAO / 2                      # gốc ở chân trục
+    me = bpy.data.meshes.new("truc_giua")
+    bm.to_mesh(me)
+    bm.free()
+    me.shade_smooth()
+    me.set_sharp_from_angle(angle=0.9)
+    me.materials.append(bpy.data.materials["mau_den_vang_sang"])
+    o = bpy.data.objects.new("truc_giua", me)
+    o.location = (0, 0, MAT_Z + 0.002)
+    o.scale.z = AN
+    bpy.context.scene.collection.objects.link(o)
+    return o
+
+
 # ---------- Hoạt ảnh ----------
 def muot(t):
     t = max(0.0, min(1.0, t))
     return t * t * t * (t * (6 * t - 15) + 10)
 
 
-def tach_vanh(cac_vat):
+def do_nhac(f, tre):
+    """0 là nằm yên, 1 là nhấc hết."""
+    return muot((f - NANG - tre) / (GIU - NANG - 15)) - muot((f - HA - (15 - tre)) / (HET - HA - 23))
+
+
+def day_xuong_nla(o):
+    ad = o.animation_data
+    ac, khe = ad.action, ad.action_slot
+    ac.name = "tach_vanh_" + o.name
+    for lop in ac.layers:
+        for dai in lop.strips:
+            for tui in dai.channelbags:
+                for fc in tui.fcurves:
+                    for k in fc.keyframe_points:
+                        k.interpolation = "LINEAR"
+    track = ad.nla_tracks.new()
+    track.name = "tach_vanh"
+    dai = track.strips.new("tach_vanh", KHUNG_DAU, ac)
+    dai.action_slot = khe
+    ad.action = None
+
+
+def tach_vanh(cac_vat, truc):
     """Các vành nhấc lên theo trục giữa, dừng cho nhìn rồi về chỗ. Chỉ đổi độ cao nên luôn cùng tâm."""
+    # Trục vươn cùng nhịp với ngôi sao
+    for f in range(KHUNG_DAU, HET + 1):
+        truc.scale.z = max(AN, do_nhac(f, 0))
+        truc.keyframe_insert("scale", frame=f)
+    truc.scale.z = AN
+    day_xuong_nla(truc)
     for i, (o, cao) in enumerate(cac_vat):
         x, y, z = o.location
         tre = 5 * i                                 # vành trong lên trước, về sau cùng
         for f in range(KHUNG_DAU, HET + 1):
-            len_ = muot((f - NANG - tre) / (GIU - NANG - 15))
-            xuong = muot((f - HA - (15 - tre)) / (HET - HA - 23))
-            o.location = (x, y, z + cao * (len_ - xuong))
+            o.location = (x, y, z + cao * do_nhac(f, tre))
             o.keyframe_insert("location", frame=f)
         o.location = (x, y, z)
-        ad = o.animation_data
-        ac, khe = ad.action, ad.action_slot
-        ac.name = "tach_vanh_" + o.name
-        for lop in ac.layers:
-            for dai in lop.strips:
-                for tui in dai.channelbags:
-                    for fc in tui.fcurves:
-                        for k in fc.keyframe_points:
-                            k.interpolation = "LINEAR"
-        track = ad.nla_tracks.new()
-        track.name = "tach_vanh"
-        dai = track.strips.new("tach_vanh", KHUNG_DAU, ac)
-        dai.action_slot = khe
-        ad.action = None
+        day_xuong_nla(o)
 
 
 def main():
@@ -358,7 +391,7 @@ def main():
     v1 = vanh("vanh_1", mat, 0.66, 1.16, [(0.695, 0.785, "vong_tron", 5, False), (0.81, 1.09, "chim", 4, False)])
     v2 = vanh("vanh_2", mat, 1.20, 1.52, [(1.225, 1.345, "rang_cua", 6, True), (1.375, 1.495, "rang_cua", 7, False)])
     v3 = vanh("vanh_3", mat, 1.56, 1.90, [(1.59, 1.715, "vong_tron", 8, False), (1.745, 1.87, "vong_tron", 9, False)])
-    tach_vanh([(sao, 1.44), (v1, 1.08), (v2, 0.72), (v3, 0.36)])
+    tach_vanh([(sao, 1.44), (v1, 1.08), (v2, 0.72), (v3, 0.36)], truc_giua())
 
     canh.frame_end = HET
     canh.frame_set(KHUNG_DAU)
