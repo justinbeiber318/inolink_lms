@@ -196,12 +196,15 @@ def bia(tam):
 
 
 def vach_do(x0, x_bia):
-    """Thước gỗ dưới đất: 25 vạch, vạch dài mỗi 5. Vạch số 20 thẳng hàng với bia."""
+    """Thước gỗ dưới đất: 22 vạch, vạch dài mỗi 5. Vạch số 20 thẳng hàng với bia.
+
+    Dài hơn nữa thì đầu thước thò ra ngoài lối cát."""
     k = Khoi("vach_do")
     o = (x_bia - x0) / 20
-    dai, y, r = o * 25 + 0.3, -1.95, 0.5
-    k.hop("go_sang", (dai, r, 0.07), (x0 + o * 12.5, y, 0.035), 0.012)
-    for i in range(26):
+    so = 22
+    dai, y, r = o * so + 0.16, -1.9, 0.5
+    k.hop("go_sang", (dai, r, 0.07), (x0 + o * so / 2, y, 0.035), 0.012)
+    for i in range(so + 1):
         lon = i % 5 == 0
         h = 0.26 if lon else 0.13
         k.hop("den", (0.03 if lon else 0.016, h, 0.006), (x0 + o * i, y + r / 2 - 0.03 - h / 2, 0.0725), 0)
