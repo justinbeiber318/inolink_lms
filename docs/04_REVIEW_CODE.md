@@ -95,7 +95,7 @@ Kết luận: **Đạt**, không có lỗi Chặn.
 
 **Xem lại 30/12/2026 (L2-06, Người 2): Đạt**, không còn lỗi Chặn hay Nên sửa.
 - Lỗi thang tuột khỏi chốt đã hết: `mam_xoay` và `thang` xoay ngang cùng góc, bản lề giữ nguyên chỗ trong cả `ghep_cuu_hoa`, `nang_thang`, `cuu_hoa_chay`. Má đỡ không còn chạm súng phun.
-- Bốn Góp ý của L2-05 vẫn còn, sửa hay không tùy hai người. Góc nhìn mặc định trên web là phần của Người 2.
+- Bốn Góp ý của L2-05 vẫn còn, sửa hay không tùy hai người. Riêng góc nhìn mặc định trên web, Người 2 **đã sửa 30/12/2026**: nhìn chếch từ trên, hai xe không còn che nhau.
 
 Đã kiểm tra: `kiem_tra_glb.py` ĐẠT (98.404 tam giác, 3,54 MB); hai xe không chạm nhau, không chạm nhà, cây, người trong cả 5 hoạt ảnh; phát lượt hai `cuu_hoa_chay`, `nang_thang`, `ghep_cuu_hoa` vẫn đúng từ đầu; `dung_lop2.py` chạy lại ra hình và hoạt ảnh giống hệt, xuất lại ra đúng file GLB đang dùng.
 Chưa kiểm tra được: nhìn trên máy chiếu.

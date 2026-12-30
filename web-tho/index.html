@@ -76,8 +76,8 @@ const NGUON = {
   5: "Hoa văn lấy từ mô hình Trống đồng Đông Sơn của ndnguyen3d (Sketchfab), CC BY 4.0, đã chỉnh sửa. Hoa văn đã đơn giản hóa, không phải bản sao của một chiếc trống cụ thể",
   7: "Xe: Ace '11 - Low Poly model của Daniel Zhabotinsky (Sketchfab), CC BY, đã chỉnh sửa",
 };
-// Góc nhìn riêng. them: chừa thêm chỗ phía trên (mét) cho vật bay lên; doc: độ chếch từ trên xuống
-const GOC_NHIN = { 5: { them: 1.4, doc: 0.8 }, 6: { them: 3.4, doc: 0.75 } };
+// Góc nhìn riêng. ngang: lệch sang phải (âm là sang trái); them: chừa thêm chỗ phía trên (mét) cho vật bay lên; doc: độ chếch từ trên xuống
+const GOC_NHIN = { 2: { ngang: -0.1, doc: 1.1 }, 5: { them: 1.4, doc: 0.8 }, 6: { them: 3.4, doc: 0.75 } };
 const nguon = document.getElementById("nguon");
 const khung = document.getElementById("khung");
 const chon = document.getElementById("chon");
@@ -394,7 +394,7 @@ function themNut(cho, chu, lam) {
   cho.append(b, " ");
 }
 
-function datCamera({ them = 0, doc = 0.5 } = {}) {
+function datCamera({ ngang = 0.5, them = 0, doc = 0.5 } = {}) {
   theo = null;
   const giua = new THREE.Box3().setFromObject(gltf.scene).getCenter(new THREE.Vector3());
   giua.y += them / 2;
@@ -410,7 +410,7 @@ function datCamera({ them = 0, doc = 0.5 } = {}) {
   const nuaGoc = THREE.MathUtils.degToRad(cam.fov / 2);
   const xa = r / Math.sin(Math.min(nuaGoc, Math.atan(Math.tan(nuaGoc) * cam.aspect)));
   // Mặt trước mô hình là -Y trong Blender, sang GLB thành +Z
-  cam.position.set(0.5, doc, 1).setLength(thongTin ? xa * 0.8 : xa).add(giua);
+  cam.position.set(ngang, doc, 1).setLength(thongTin ? xa * 0.8 : xa).add(giua);
   cam.near = r / 1000;
   cam.far = r * 100;
   cam.updateProjectionMatrix();
