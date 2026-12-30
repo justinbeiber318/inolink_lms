@@ -135,5 +135,7 @@ Kết luận: **Đạt**, không có lỗi Chặn.
 - **[Góp ý]** Lúc văng, viên đạn ra tới x = -5,38 m, quá khung 10 × 10 m khoảng 0,4 m trong chốc lát. Không ảnh hưởng khi xem.
 - **Lưu ý khi làm web chính thức:** vạch 0 của thước nằm ngay trước khung máy, không phải ở trục quay hay chỗ nhả đạn. Tầm bắn hiện trên web phải tính từ vạch 0 này.
 
+**Đã sửa 30/12/2026 (L8-06, Người 2), chờ Huy xem lại:** lỗi Nên sửa. Thước còn 22 vạch thay vì 25, cả thước nằm gọn trên lối cát (đầu phải x = 4,43 m). Khoảng cách vạch và vạch 0 giữ nguyên, vạch đỏ thứ 20 vẫn thẳng hàng với bia. Ba Góp ý (tay đòn khựng, dây ném thẳng đơ, đạn ra ngoài khung trong chốc lát) giữ nguyên.
+
 Đã kiểm tra: `kiem_tra_glb.py` ĐẠT; đủ 8 vật thể, đối chiếu ảnh minh họa; trục quay nằm giữa tay đòn, tâm quay của tay đòn, thùng và dây đều đúng chỗ; đối trọng rơi thì đầu dài vung lên, đạn bay theo đường cong, trúng tâm bia ở khung 157, bật ra rồi lăn dừng; thùng không chạm khung, đạn không xuyên tay đòn hay bia; phát lượt hai vẫn đúng; nhìn trên, dưới, trước, sau không thủng; console không có lỗi đỏ; `dung_lop8.py` chạy lại ra file GLB giống hệt từng byte; đích là bia, không có hình người hay con vật; không có linh kiện, không có đường dẫn máy cá nhân.
 Chưa kiểm tra được: nhìn trên máy chiếu; so màu trực tiếp với Blender.
