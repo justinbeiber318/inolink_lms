@@ -4,7 +4,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 
 ## Đang ở đâu
 - **Đợt hiện tại:** Đợt 1, bài mẫu lớp 1
-- **Việc tiếp theo:** CB-02 (chờ người 2 tải thử repo), duyệt CB-04, Người 2 review lớp 1 (L1-05), review lớp 2 (L2-05), review lớp 4 (L4-05), review lớp 7 (L7-05), Người 2 xem bản nháp lớp 5
+- **Việc tiếp theo:** CB-02 (chờ người 2 tải thử repo), duyệt CB-04, Người 2 review lớp 1 (L1-05), review lớp 2 (L2-05), review lớp 4 (L4-05), review lớp 7 (L7-05), review lớp 9 (L9-05), Người 2 xem bản nháp lớp 5
 - **Cập nhật lần cuối:** 30/12/2026
 
 ## Mốc từng bài
@@ -18,7 +18,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 | 2 | Lớp 6 – Tế bào thực vật | | | | | | |
 | 3 | Lớp 4 – Bình lọc nước | | x | x | x | | |
 | 3 | Lớp 2 – Xe cứu hỏa, cứu thương | | x | x | x | | |
-| 3 | Lớp 9 – Vườn rau IoT | | | | | | |
+| 3 | Lớp 9 – Vườn rau IoT | | x | x | x | | |
 | 4 | Lớp 7 – Xe tránh vật cản | | x | x | x | | |
 | 4 | Lớp 8 – Trebuchet | | | | | | |
 
@@ -56,6 +56,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 Mỗi phiên thêm một dòng lên đầu.
 | Ngày | Người | Mã việc | Đã xong | Còn dở, lưu ý |
 |---|---|---|---|---|
+| 30/12/2026 | Huy | L9-01 đến L9-04 | Dựng lớp 9 theo đặc tả, hoạt ảnh `tuoi_nuoc` dài 9,2 giây, `kiem_tra_glb.py` ĐẠT (64.130 tam giác, 3,30 MB), đã phát trên web thô | Chờ Người 2 review. **Chưa có ảnh minh họa** nên bố cục do người dựng tự chọn, có ảnh thì chỉnh lại. Thêm tên `san_vuon`; `tia_nuoc` tách thành `tia_nuoc_1` đến `_3`, mỗi đầu phun một vật. Đất sẫm dần nhờ `dat_uot` trồi lên khỏi `dat_kho` (shape key `kho`: 1 là khô, 0 là ướt hết). Bể vơi bằng scale Z của `nuoc_trong_be`. Màn hình `bang_so_lieu` để trống ba dòng cho web ghi số. Rau rũ chưa đổi sang màu vàng vì GLB không đổi được màu |
 | 30/12/2026 | Huy | L7-01 đến L7-04 | Dựng lớp 7 theo `anh-minh-hoa/lop-7/`, hoạt ảnh `chay_ne_vat_can` dài 12,7 giây, `kiem_tra_glb.py` ĐẠT (27.238 tam giác, 1,51 MB), đã phát trên web thô, xe không chạm vật cản nào | Chờ Người 2 review. Thêm 3 tên: `mat_ban`, `vung_song_gap_vat`, `vet_duong`. Màu vật liệu không đổi được trong GLB nên dùng hai vùng sóng: xanh khi dò, cam khi gặp vật, đổi bằng scale. Hoạt ảnh dài hơn mức 3–10 giây vì xe tránh đủ 3 chỗ. Web kéo vật cản thì phải tự tính lại đường xe, hoạt ảnh chỉ đúng với vị trí ban đầu |
 | 30/12/2026 | Huy | Lớp 5 (**bản nháp**, giao Người 2) | Bài của Người 2, dựng nhầm từ máy Huy. Người 2 toàn quyền dùng, sửa hoặc làm lại; Excel để "Chưa làm". Bản nháp dựng theo `anh-minh-hoa/lop-5/`, hoạt ảnh `tach_vanh` dài 7 giây, `kiem_tra_glb.py` ĐẠT (73.600 tam giác, 4,11 MB), đã phát trên web thô | Thêm tên `truc_giua` (trục vàng, chỉ hiện khi tách vành). Vành 1 chim lạc, vành 2 răng cưa, vành 3 vòng tròn tiếp tuyến; cần người phụ trách nội dung duyệt hoa văn. Mới có sao 12 cánh, bản 14 cánh như ảnh mẫu chưa dựng. Đường bán kính, đường kính để web vẽ |
 | 30/12/2026 | Huy | L4-01 đến L4-04 | Dựng lớp 4 theo `anh-minh-hoa/lop-4/`, hoạt ảnh `do_nuoc` dài 9,8 giây, `kiem_tra_glb.py` ĐẠT (75.828 tam giác, 3,41 MB), đã phát trên web thô | Chờ Người 2 review. Thêm 3 tên: `nuoc_tren_soi`, `nuoc_tham`, `dong_nuoc_sach`. Nước đổi độ trong bằng màu vệt thấm: nâu ở sỏi, nhạt dần tới bông. Mỗi lớp vật liệu là một vật riêng, gốc ở đáy lớp; riêng bông có dáng theo cổ chai nên đổi chỗ thì phải dựng thêm dáng. **Lưu ý khi xuất:** một vật vừa có hoạt ảnh scale vừa có shape key thì lên web bị mất phần shape key, muốn ẩn hãy dùng thêm một shape key thu về một điểm |
