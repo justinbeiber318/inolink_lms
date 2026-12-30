@@ -47,14 +47,14 @@ Chưa kiểm tra được: ...
 | Ngày | Mã việc | Người duyệt | Kết luận | Lỗi chặn |
 |---|---|---|---|---|
 | 30/12/2026 | L1-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Cần sửa | 1: `lop1.glb` mất dáng đi của `ban_nho` |
-| 30/12/2026 | L3-05 | Huy (Claude chạy hộ, chờ Huy tự xem lại) | Đạt | 0 |
+| 30/12/2026 | L3-05 | Huy (Claude chạy hộ, Huy đã chốt) | Đạt | 0 |
 | 30/12/2026 | L5-05 | Huy (Claude chạy hộ, Huy đã chốt) | Đạt | 0 |
 | 30/12/2026 | L6-05 | Huy (Claude chạy hộ) | Cần sửa | 0 |
 | 30/12/2026 | L2-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
 | 30/12/2026 | L8-05 | Huy (Claude chạy hộ, Huy đã chốt) | Đạt | 0 |
 | 30/12/2026 | L6-06 (bản dựng lại) | Huy (Claude chạy hộ, chờ Huy tự xem hình) | Đạt | 0 |
 | 30/12/2026 | L8-06 (xem lại) | Huy (Claude chạy hộ, Huy đã chốt) | Đạt | 0 |
-| 30/12/2026 | L3-06 (xem lại) | Huy (Claude chạy hộ, chờ Huy tự xem lại) | Đạt | 0 |
+| 30/12/2026 | L3-06 (xem lại) | Huy (Claude chạy hộ, Huy đã chốt) | Đạt | 0 |
 | 30/12/2026 | L6-06 (xem lại) | Huy (Claude chạy hộ, chờ Huy tự xem hình) | Đạt | 0 |
 
 ### L1-05 – Lớp 1, 30/12/2026
