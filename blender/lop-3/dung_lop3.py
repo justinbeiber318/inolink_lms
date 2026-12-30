@@ -2,8 +2,10 @@
 
 blender blender/mau/mau.blend --background --python blender/lop-3/dung_lop3.py
 
-Kích thước và khoảng cách không theo tỉ lệ thật. Ảnh bề mặt: xem docs/NGUON_TAI_NGUYEN.md.
+Hình các thiên thể lấy từ tai_ve.blend, do lay_model.py tạo từ model tải về.
+Kích thước và khoảng cách không theo tỉ lệ thật. Nguồn model và ảnh: xem docs/NGUON_TAI_NGUYEN.md.
 """
+import random
 from math import cos, pi, radians, sin
 from pathlib import Path
 
@@ -20,17 +22,19 @@ DAI_TU_QUAY = 192     # 8 giây
 # tên: (bán kính, bán kính quỹ đạo, góc ban đầu, số vòng trong quay_quanh, độ nghiêng trục)
 # Số vòng là số nguyên, càng xa Mặt Trời càng chậm; không theo tỉ lệ thật.
 HANH_TINH = {
-    "sao_thuy": (0.07, 0.88, -50, 8, 0),
-    "sao_kim": (0.12, 1.20, 200, 7, 0),
-    "trai_dat": (0.15, 1.75, -75, 6, 23.4),
-    "sao_hoa": (0.09, 2.30, 15, 5, 25.2),
-    "sao_moc": (0.30, 2.85, 145, 4, 3.1),
-    "sao_tho": (0.24, 3.60, -30, 3, 26.7),
-    "sao_thien_vuong": (0.17, 4.25, 70, 2, 97.8),
-    "sao_hai_vuong": (0.16, 4.70, -125, 1, 28.3),
+    "sao_thuy": (0.08, 0.92, -50, 8, 0),
+    "sao_kim": (0.14, 1.25, 200, 7, 0),
+    "trai_dat": (0.19, 1.80, -75, 6, 23.4),
+    "sao_hoa": (0.12, 2.36, 15, 5, 25.2),
+    "sao_moc": (0.32, 3.22, 145, 4, 3.1),
+    "sao_tho": (0.22, 3.93, -30, 3, 26.7),
+    "sao_thien_vuong": (0.16, 4.48, 70, 2, 97.8),
+    "sao_hai_vuong": (0.16, 4.81, -125, 1, 28.3),
 }
-BK_MAT_TROI = 0.62
-BK_MAT_TRANG, QD_MAT_TRANG, VONG_MAT_TRANG, GOC_MAT_TRANG = 0.045, 0.28, 18, 20
+BK_MAT_TROI = 0.66
+BK_MAT_TRANG, QD_MAT_TRANG, VONG_MAT_TRANG, GOC_MAT_TRANG = 0.055, 0.30, 18, 20
+# Vành đai lặp lại 4 lần quanh vòng tròn, nên quay 4,5 vòng là hình trùng khít để lặp hoạt ảnh
+BK_VANH_DAI, RONG_VANH_DAI, SO_DA, LAP_DA, VONG_VANH_DAI = 2.68, 0.13, 40, 4, 4.5
 VI_DO, KINH_DO = 21.0, 105.8  # điểm đánh dấu đặt ở Việt Nam
 
 
@@ -57,28 +61,35 @@ def vat_lieu_anh(ten, file_anh, phat_sang=False, trong_suot=False):
     return vl
 
 
-def them_cau(bm, r, doan=32, vong=16):
-    """Quả cầu có UV kiểu bản đồ: u tăng về phía Đông, v tăng về phía Bắc."""
-    uv = bm.loops.layers.uv.verify()
-    nam, bac = bm.verts.new((0, 0, -r)), bm.verts.new((0, 0, r))
-    luoi = [[bm.verts.new((r * sin(pi * j / vong) * cos(2 * pi * i / doan),
-                           r * sin(pi * j / vong) * sin(2 * pi * i / doan),
-                           -r * cos(pi * j / vong))) for i in range(doan)]
-            for j in range(1, vong)]
-
-    def mat(dinh, toa_do):
-        f = bm.faces.new(dinh)
+def them_cau(bm, r, doan=16, vong=8):
+    bmesh.ops.create_uvsphere(bm, u_segments=doan, v_segments=vong, radius=r)
+    for f in bm.faces:
         f.smooth = True
-        for lop, (u, v) in zip(f.loops, toa_do):
-            lop[uv].uv = (u / doan, v / vong)
 
-    for i in range(doan):
-        k = (i + 1) % doan
-        mat((nam, luoi[0][k], luoi[0][i]), ((i + .5, 0), (i + 1, 1), (i, 1)))
-        mat((bac, luoi[-1][i], luoi[-1][k]), ((i + .5, vong), (i, vong - 1), (i + 1, vong - 1)))
-        for j in range(vong - 2):
-            mat((luoi[j][i], luoi[j][k], luoi[j + 1][k], luoi[j + 1][i]),
-                ((i, j + 1), (i + 1, j + 1), (i + 1, j + 2), (i, j + 2)))
+
+def them_thien_the(bm, ten, r):
+    """Quả cầu bán kính 1 từ tai_ve.blend, cực Bắc +Z, kinh tuyến gốc +X."""
+    bm.from_mesh(bpy.data.meshes[ten])
+    bm.transform(Matrix.Scale(r, 4))
+
+
+def them_vanh_dai(bm):
+    """Đá rải quanh vành: rải một phần tư vòng rồi lặp lại."""
+    rd = random.Random(3)
+    for k in range(SO_DA):
+        me = bpy.data.meshes[f"da_{k % 8 + 1}"]
+        r = BK_VANH_DAI + rd.uniform(-RONG_VANH_DAI, RONG_VANH_DAI)
+        goc = 2 * pi / LAP_DA * (k + rd.uniform(0, 1)) / SO_DA
+        co = rd.uniform(0.012, 0.038)
+        hinh = (Matrix.Translation((r, 0, rd.uniform(-0.05, 0.05)))
+                @ Matrix.Rotation(rd.uniform(0, 2 * pi), 4, Vector([rd.uniform(-1, 1) for _ in range(3)]))
+                @ Matrix.Diagonal((co, co * rd.uniform(0.55, 0.9), co * rd.uniform(0.5, 0.8), 1)))
+        for lap in range(LAP_DA):
+            truoc = len(bm.verts)
+            bm.from_mesh(me)
+            bm.verts.ensure_lookup_table()
+            bmesh.ops.transform(bm, matrix=Matrix.Rotation(goc + 2 * pi * lap / LAP_DA, 4, "Z") @ hinh,
+                                verts=bm.verts[truoc:])
 
 
 def them_vanh(bm, trong, ngoai, doan=64):
@@ -92,6 +103,17 @@ def them_vanh(bm, trong, ngoai, doan=64):
         f.material_index = 1
         for lop, toa_do in zip(f.loops, ((0, .5), (1, .5), (1, .5), (0, .5))):
             lop[uv].uv = toa_do
+
+
+def vat_lieu_quy_dao():
+    """Đường quỹ đạo tự sáng màu cam như model gốc, để thấy rõ trên nền trời tối."""
+    vl = bpy.data.materials.new("quy_dao_sang")
+    vl.use_nodes = True
+    n = next(n for n in vl.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+    n.inputs["Base Color"].default_value = (0, 0, 0, 1)
+    n.inputs["Emission Color"].default_value = (0.55, 0.16, 0.04, 1)
+    n.inputs["Emission Strength"].default_value = 1
+    return vl
 
 
 def them_ong_tron(bm, r, day, doan=128, canh=6):
@@ -150,13 +172,17 @@ def main():
     mau = bpy.data.materials
     vat = {}
 
+    with bpy.data.libraries.load(str(THU_MUC / "tai_ve.blend")) as (nguon, dich):
+        dich.meshes = nguon.meshes
+    tai_ve = list(dich.meshes)
+
     bm = bmesh.new()
-    them_cau(bm, BK_MAT_TROI, 48, 24)
+    them_thien_the(bm, "mat_troi", BK_MAT_TROI)
     tao_vat("mat_troi", bm, [vat_lieu_anh("be_mat_mat_troi", "mat_troi.jpg", phat_sang=True)], tam)
 
     for ten, (r, qd, goc, _, nghieng) in HANH_TINH.items():
         bm = bmesh.new()
-        them_cau(bm, r)
+        them_thien_the(bm, ten, r)
         vl = [vat_lieu_anh("be_mat_" + ten, ten + ".jpg")]
         if ten == "sao_tho":
             them_vanh(bm, r * 1.24, r * 1.75)
@@ -169,18 +195,18 @@ def main():
     r_td, qd_td, goc_td, vong_td, nghieng_td = HANH_TINH["trai_dat"]
     trai_dat.rotation_mode = "ZYX"  # tự quay quanh Z trước, rồi mới nghiêng theo X
     # Lúc đầu điểm đánh dấu quay về Mặt Trời, tức là ban ngày
-    xoay_dau = radians(goc_td - KINH_DO)
+    xoay_dau = radians(goc_td + 180 - KINH_DO)
     trai_dat.rotation_euler = (radians(nghieng_td), 0, xoay_dau)
 
     bm = bmesh.new()
-    them_cau(bm, BK_MAT_TRANG)
+    them_thien_the(bm, "mat_trang", BK_MAT_TRANG)
     vat["mat_trang"] = mat_trang = tao_vat(
         "mat_trang", bm, [vat_lieu_anh("be_mat_mat_trang", "mat_trang.jpg")],
         trai_dat.location + tren_quy_dao(QD_MAT_TRANG, radians(GOC_MAT_TRANG)))
 
     bm = bmesh.new()
-    them_cau(bm, 0.016, 16, 8)
-    vi_do, kinh_do = radians(VI_DO), radians(KINH_DO + 180)  # mép trái ảnh là kinh độ -180
+    them_cau(bm, 0.016)
+    vi_do, kinh_do = radians(VI_DO), radians(KINH_DO)
     dau = tao_vat("diem_danh_dau", bm, [mau["mau_do"]], r_td * Vector((
         cos(vi_do) * cos(kinh_do), cos(vi_do) * sin(kinh_do), sin(vi_do))))
     dau.parent = trai_dat
@@ -188,7 +214,14 @@ def main():
     bm = bmesh.new()
     for _, qd, *_ in HANH_TINH.values():
         them_ong_tron(bm, qd, 0.004)
-    tao_vat("quy_dao", bm, [mau["mau_xam_nhat"]], tam)
+    tao_vat("quy_dao", bm, [vat_lieu_quy_dao()], tam)
+
+    bm = bmesh.new()
+    them_vanh_dai(bm)
+    vat["vanh_dai_tieu_hanh_tinh"] = vanh_dai = tao_vat(
+        "vanh_dai_tieu_hanh_tinh", bm, [mau["mau_xam_nhat"]], tam)
+    for me in tai_ve:
+        bpy.data.meshes.remove(me)
 
     # tu_quay: ngược chiều kim đồng hồ khi nhìn từ cực Bắc, tức là góc Z tăng
     for khung, them in ((0, 0), (DAI_TU_QUAY, 2 * pi)):
@@ -203,12 +236,14 @@ def main():
         for ten, (_, qd, goc, vong, _) in HANH_TINH.items():
             vat[ten].location = tam + tren_quy_dao(qd, radians(goc) + vong * t)
             vat[ten].keyframe_insert("location", frame=KHUNG_DAU + khung)
+        vanh_dai.rotation_euler.z = VONG_VANH_DAI * t
+        vanh_dai.keyframe_insert("rotation_euler", frame=KHUNG_DAU + khung)
         mat_trang.location = trai_dat.location + tren_quy_dao(
             QD_MAT_TRANG, radians(GOC_MAT_TRANG) + VONG_MAT_TRANG * t)
         mat_trang.rotation_euler.z = VONG_MAT_TRANG * t  # luôn quay một mặt về Trái Đất
         mat_trang.keyframe_insert("location", frame=KHUNG_DAU + khung)
         mat_trang.keyframe_insert("rotation_euler", frame=KHUNG_DAU + khung)
-    mat_trang.rotation_euler.z = 0
+    mat_trang.rotation_euler.z = vanh_dai.rotation_euler.z = 0
     for o in vat.values():
         day_xuong_nla(o, "quay_quanh")
 
