@@ -12,6 +12,7 @@ Diễn biến (24 khung hình/giây):
 import math
 
 import bpy
+import numpy as np
 from mathutils import Matrix, Vector
 
 TEN = "qua_duong"
@@ -100,6 +101,7 @@ def o_to():
     day_xuong_nla(xe, f"{TEN}_o_to")
     for banh in xe.children:
         xoa_cu(banh)
+        banh.rotation_mode = "XYZ"        # đang là Quaternion thì Blender bỏ qua keyframe rotation_euler
         r = banh.dimensions.z / 2
         ghi(banh, "rotation_euler", {f: (0, quang_duong(f) / r, 0) for f in khung})
         day_xuong_nla(banh, f"{TEN}_{banh.name}")
@@ -173,15 +175,28 @@ def ban_nho():
         dau_ben = 1 if k % 2 == 0 else -1
         p = dau_ben * (2 * u - 1)
         nhac = math.sin(math.pi * u)
+        if s < 0.5 or s > SO_BUOC - 0.5:  # nửa bước lấy đà và nửa bước dừng: từ đứng thẳng nhấc lên rồi đặt xuống
+            nhac = 0.6 * math.sin(2 * math.pi * min(s, SO_BUOC - s))
         return p, nhac if dau_ben > 0 else 0.0, nhac if dau_ben < 0 else 0.0
+
+    # Điểm thấp nhất của từng dáng, để bàn chân luôn vừa chạm đất, không lún
+    cao = {}
+    for k in khoa.key_blocks:
+        co = np.empty(len(k.data) * 3, np.float32)
+        k.data.foreach_get("co", co)
+        cao[k.name] = co[2::3].copy()
+    dung = cao["dung"]
+
+    def thap_nhat(trong_so):
+        return float((dung + sum(w * (cao[ten] - dung) for ten, w in trong_so.items() if w)).min() - dung.min())
 
     vi_tri, kenh = {1: (x, y0, HE)}, {k.name: {1: 0.0} for k in khoa.key_blocks[1:]}
     for f in range(DI, het + 1):
-        p, np, nt = pha(f)
+        p, co_phai, co_trai = pha(f)
         y = y0 + SAI_CHAN * (f - DI) / KHUNG_BUOC
-        # Hạ người khi hai chân dang rộng để chân trụ vẫn chạm đất
-        vi_tri[f] = (x, y, do_cao((f - DI) / KHUNG_BUOC, y0) - HONG * (1 - math.cos(GOC_CHAN)) * abs(p))
-        for ten, gt in (("buoc_phai", max(0, p)), ("buoc_trai", max(0, -p)), ("nhac_phai", np), ("nhac_trai", nt)):
+        trong_so = {"buoc_phai": max(0, p), "buoc_trai": max(0, -p), "nhac_phai": co_phai, "nhac_trai": co_trai}
+        vi_tri[f] = (x, y, do_cao((f - DI) / KHUNG_BUOC, y0) - thap_nhat(trong_so))
+        for ten, gt in trong_so.items():
             kenh[ten][f] = gt
     vi_tri[CUOI] = vi_tri[het]
     for f, trai, phai in ((70, 0, 0), (75, 1, 0), (80, 1, 0), (84, 0, 0), (88, 0, 1), (92, 0, 1), (97, 0, 0)):
@@ -189,6 +204,7 @@ def ban_nho():
     ghi(be, "location", vi_tri)
     day_xuong_nla(be, f"{TEN}_ban_nho")
     for ten, gt in kenh.items():
+        gt.setdefault(DI - 1, 0.0)        # đứng yên tới lúc bắt đầu đi, không thì chân co dần khi đang chờ
         gt.setdefault(CUOI, 0.0)
         khoi = khoa.key_blocks[ten]
         for f, v in sorted(gt.items()):

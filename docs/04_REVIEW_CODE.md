@@ -55,5 +55,7 @@ Chưa kiểm tra được: ...
 - **[Nên sửa]** Web thô chưa hiện tên tác giả hai model CC-BY của lớp 1 (Rules mục 4.4). Phần web, Người 2 làm. **Đã sửa 30/12/2026**, thêm cho cả lớp 2.
 - **[Góp ý]** `tools/kiem_tra_glb.py` vẫn báo ĐẠT khi kênh hoạt ảnh đứng yên. Nên cảnh báo khi kênh shape key toàn số 0.
 
+**Đã sửa 30/12/2026 (L1-06, Huy), chờ Người 2 xem lại:** cả lỗi Chặn, hai lỗi Nên sửa của `hoat_anh_lop1.py` và Góp ý. Đã chạy lại `hoat_anh_lop1.py` được.
+
 Đã kiểm tra: đủ vật thể, `kiem_tra_glb.py` ĐẠT, nhìn đủ bốn phía và từ trên xuống không thấy thủng hay nhấp nháy, console không có lỗi của trang, đèn đổi xanh → vàng → đỏ, xe dừng trước vạch, bạn nhỏ chỉ đi khi đèn đỏ, lặp lại vẫn đúng từ đầu, `dung_lop1.py` chạy lại được, không có linh kiện hay mạch điện.
 Chưa kiểm tra được: nhìn trên máy chiếu; so màu trực tiếp với Blender; chạy lại `hoat_anh_lop1.py`.
