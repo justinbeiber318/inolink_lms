@@ -4,7 +4,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 
 ## Đang ở đâu
 - **Đợt hiện tại:** Đợt 1, bài mẫu lớp 1
-- **Việc tiếp theo:** Người 2 xem lại lớp 1 đã sửa (L1-06), cả hai duyệt bài mẫu (L1-07), duyệt CB-04, chốt CB-05, Người 2 xem lại kết quả review lớp 2 (L2-05) rồi chốt, Huy sửa giá đỡ thang lớp 2 (L2-06), Người 2 review lớp 4 (L4-05), lớp 7 (L7-05) và lớp 9 (L9-05), Huy xem lại kết quả review lớp 5 (L5-05), lớp 8 (L8-05) rồi chốt, Người 2 sửa thước lớp 8 (L8-06), Huy xem lại lớp 3 đã sửa (L3-06) và hình mới của lớp 6 (L6-06)
+- **Việc tiếp theo:** Người 2 xem lại lớp 1 đã sửa (L1-06), cả hai duyệt bài mẫu (L1-07), duyệt CB-04, chốt CB-05, Người 2 xem lại kết quả review lớp 2 (L2-05) rồi chốt, Huy sửa giá đỡ thang lớp 2 (L2-06), Người 2 review lớp 4 (L4-05), lớp 7 (L7-05) và lớp 9 (L9-05), Huy xem lại kết quả review lớp 5 (L5-05), lớp 8 (L8-05) rồi chốt, Người 2 sửa thước lớp 8 (L8-06), Huy tự xem lớp 3 đã sửa (L3-06) rồi chốt (Claude đã xem lại, Đạt), Huy xem hình lớp 6 dựng lại (L6-06)
 - **Cập nhật lần cuối:** 30/12/2026
 
 ## Mốc từng bài
@@ -56,6 +56,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 Mỗi phiên thêm một dòng lên đầu.
 | Ngày | Người | Mã việc | Đã xong | Còn dở, lưu ý |
 |---|---|---|---|---|
+| 30/12/2026 | Người 2 | L6-06 | Dựng lại lớp 6 từ đầu theo kiểu mô hình giải phẫu vì bản trước vẫn giống đồ chơi (chi tiết trong `04_REVIEW_CODE.md`). Tên vật thể và `thao_roi` giữ nguyên. `kiem_tra_glb.py` ĐẠT, 97.984 tam giác, 4,82 MB; đã xem trên web thô, bấm đủ 6 thành phần | Huy xem lại hình. Sát trần cả tam giác lẫn 5 MB, đừng thêm chi tiết. Ảnh vân trong `blender/lop-6/anh/` do script tự vẽ, không tải về. Tế bào chất dùng Transmission, web chính thức cần giữ |
 | 30/12/2026 | Người 2 | L2-05 | Review lớp 2: Đạt, không có lỗi Chặn, 1 lỗi Nên sửa. Chi tiết trong `04_REVIEW_CODE.md`. Excel: đổi người ở L2-05 (Người 2) và L2-06 (Người 1) cho khớp thực tế | Người 2 tự mở web thô xem lại rồi chốt. Huy sửa giá đỡ thang không xoay theo thang (L2-06). Tách vật mới thì phải thêm tên vào `danh_sach_vat_the.json`; lớp 2 đang sát trần 100.000 tam giác |
 | 30/12/2026 | Người 2 | L3-06, L6-06 | **Lớp 3:** Mặt Trăng quay 12 vòng thay vì 18, ảnh Trái Đất còn 1024 px. ĐẠT, 72.350 tam giác, 2,53 MB. **Lớp 6:** làm lại hình theo góp ý của Huy (chi tiết trong `04_REVIEW_CODE.md`), tên vật thể và hoạt ảnh giữ nguyên. ĐẠT, 98.172 tam giác, 3,09 MB. Đã xem cả hai trên web thô | Huy xem lại cả hai bài. Lớp 6 sát trần 100.000 tam giác, đừng thêm chi tiết. Màu lớp 6 nằm ở từng đỉnh (`Color Attribute` tên `mau`), tế bào chất dùng Transmission: web chính thức cần giữ hai thứ này. Đổi mã màu `mau_te_bao_chat`, `mau_khong_bao` (chỉ lớp 6 dùng) và tạo lại `mau.blend` |
 | 30/12/2026 | Huy | Lớp 1, lớp 2 (sửa theo ý Huy), L6-05 | **Lớp 1:** thêm đèn đi bộ (`den_di_bo`, `den_di_bo_do_sang`, `den_di_bo_xanh_sang`), xe dừng hẳn thì đổi sang xanh, bạn nhỏ mới đi. ĐẠT, 81.516 tam giác, 4,96 MB. **Lớp 2:** cuối `cuu_hoa_chay` xe nâng thang, phun nước, lửa nhỏ dần, hơi nước bốc lên rồi khói mới tan. ĐẠT, 98.404 tam giác, 3,53 MB. Đã xem cả hai trên web thô. Đặc tả hai bài đã cập nhật theo | Người 2 khi review lớp 1, 2 thì xem bản này. **Danh sách vật thể có tên mới:** lớp 1 thêm 3, lớp 2 thêm 7 (lửa tách khỏi `khoi_nha_chay`). `cuu_hoa_chay` dài 11,8 giây, hơn mức 3–10 giây. Lớp 1 sát trần 5 MB, lớp 2 sát trần 100.000 tam giác, đừng thêm chi tiết. **Lớp 6:** Huy chưa duyệt hình vì trông trẻ con, Người 2 sửa theo gợi ý trong `04_REVIEW_CODE.md` |
@@ -80,6 +81,8 @@ Mỗi phiên thêm một dòng lên đầu.
 | 30/12/2026 | Huy | CB-01 | Chốt Blender 5.3, tạo `blender/mau/mau.blend` | Người 2 cần cài Blender 5.3. Bài mới: mở file mẫu rồi Save As |
 | 30/12/2026 | Claude | CB-02, CB-05 (một phần) | Sửa `xuat_glb.py`, `kiem_tra_glb.py`; thêm vật thể còn thiếu cho lớp 2, 3, 7, 8, 9; đưa dự án lên git | Báo người còn lại về tên mới và nhờ tải thử repo. Lớp 4 chưa chốt cách thể hiện nước đổi độ trong |
 | 30/12/2026 | Huy | L8-05 | Review lớp 8: Đạt, không có lỗi Chặn. Chi tiết trong `04_REVIEW_CODE.md` | Huy tự mở web thô xem lại rồi chốt. Người 2 sửa đầu thước thò ra ngoài bãi (L8-06); tay đòn khựng và dây đơ sau khi nhả đạn thì tùy |
+| 30/12/2026 | Huy | L3-06, L6-06 (xem lại) | Xem lại lớp 3 và lớp 6 sau khi Người 2 sửa: cả hai Đạt, các lỗi Nên sửa đã xử lí. Chi tiết trong `04_REVIEW_CODE.md` | Huy tự xem trên web thô, nhất là hình lớp 6, rồi chốt. Hai người thống nhất cho lớp 6 dùng Transmission (ngoài Rules mục 2.6) |
+| 30/12/2026 | Huy | Web thô, lớp 3 | Theo ý Huy: bấm hành tinh (hoặc nút Toàn cảnh) thì camera bay sang trong 1,2–2,4 giây thay vì nhảy thẳng tới; camera không chui vào trong thiên thể nữa. Đã thử đủ 90 cặp hành tinh, cả lúc đứng yên lẫn lúc phát `quay_quanh` | Chỉ sửa `web-tho/index.html` (`batDauBay`, `bayTiep`, `bamTheo`, `tranhVat`), mô hình không đổi. Web chính thức nên giữ kiểu chuyển cảnh này |
 
 ## Để sau (khi làm lại web)
 - Chuyển động phụ trong cảnh: xem `07_CHUYEN_DONG_LAM_SAU.md`
