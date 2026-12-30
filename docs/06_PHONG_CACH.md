@@ -11,7 +11,7 @@ Kiểu **mô hình sa bàn**: hình gọn, cạnh sắc, đủ chi tiết để 
 4. **Khác chất liệu:** chọn vật liệu theo chất thật. Sơn bóng, kính, kim loại đặt cạnh cỏ, gỗ, đất nhám.
 5. **Tán lá:** nhiều lá nhỏ phủ quanh khối tròn, 2 tông màu, như cây trong `blender/lop-1/lop1.blend`. Đá thì để mặt phẳng (Shade Flat). Các vật còn lại làm mượt theo góc 30–35°.
 6. **Vật tròn:** 48 cạnh cho vật chính, 10–24 cạnh cho vật nhỏ.
-7. Màu phẳng, không dùng ảnh texture, trừ model tải về và khi bài thật sự cần (ví dụ hoa văn trống đồng, vân bề mặt tế bào lớp 6). Ảnh để JPEG, tối đa 1024 px, chi tiết phụ 512 px. Lớp 6 dùng màu riêng, khai báo ở đầu `dung_lop6.py`.
+7. Màu phẳng, không dùng ảnh texture, trừ model tải về và khi bài thật sự cần (ví dụ hoa văn trống đồng, vân bề mặt tế bào lớp 6). Ảnh để JPEG, tối đa 1024 px, chi tiết phụ 512 px. Lớp 6 dùng màu riêng, khai báo ở đầu `dung_lop6.py`. Ngoại lệ lớp 3: ảnh Trái Đất, Sao Hỏa, Sao Mộc 2048 px vì camera bay lại sát.
 8. Vật chứa trong suốt có thành dày thật, nước nằm lọt bên trong, không trùng mặt với thành.
 
 **Tránh kiểu đất sét:** mọi vật cùng độ nhám, cạnh bo to tròn, khối trơn không chi tiết, ánh sáng phẳng không có bóng.
