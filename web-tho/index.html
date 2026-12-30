@@ -131,6 +131,8 @@ const xoay = new OrbitControls(cam, ve.domElement);
 let gltf = null, mixer = null, luotNap = 0;
 let gioiThieu = null, thongTin = null, theo = null; // theo: vật mà camera đang bám
 const viTriCu = new THREE.Vector3(), viTriMoi = new THREE.Vector3();
+let bay = null; // đang bay: camera di từ chỗ cũ sang vật mới thay vì nhảy thẳng tới
+let canTranh = []; // [vật, bán kính] của các thiên thể, để camera không chui vào trong
 
 function goBai() {
   nut.replaceChildren();
@@ -138,6 +140,7 @@ function goBai() {
   bang.hidden = true;
   nguon.textContent = "";
   thongTin = theo = null;
+  dungBay();
   if (!gltf) return;
   mixer.stopAllAction();
   mixer.uncacheRoot(gltf.scene);
@@ -209,8 +212,19 @@ async function napBai(so) {
     themNut(nutVat, gioiThieu.nut, () => { if (bang.hidden) hienGioiThieu(); else bang.hidden = true; });
     if (khung.clientWidth >= 1000) hienGioiThieu(); // màn hình hẹp thì thẻ che mô hình, để người xem tự bấm
   }
+  canTranh = [];
   if (!thongTin) return;
-  themNut(nutVat, "Toàn cảnh", () => { bang.hidden = true; datCamera(); });
+  for (const ten of Object.keys(thongTin.vat_the)) {
+    const vat = gltf.scene.getObjectByName(ten), co = new THREE.Box3().setFromObject(vat).getSize(new THREE.Vector3());
+    canTranh.push([vat, Math.min(co.x, co.y, co.z) / 2]);
+  }
+  canTranh.sort((a, b) => a[1] - b[1]); // tránh vật to sau cùng, vì khe Trái Đất – Mặt Trăng rất hẹp
+  themNut(nutVat, "Toàn cảnh", () => {
+    bang.hidden = true;
+    const p = cam.position.clone(), n = xoay.target.clone();
+    datCamera();
+    batDauBay(p, n);
+  });
   for (const [ten, tin] of Object.entries(thongTin.vat_the)) themNut(nutVat, tin.ten, () => xemThongTin(ten));
 }
 
@@ -262,9 +276,54 @@ function xemThongTin(ten) {
     huong.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), g).setY(0.35).setLength(r * 3.5));
   huong.copy(goc.find(h => !new THREE.Raycaster(viTriCu, h.clone().normalize(), 0, h.length() * 1.2)
     .intersectObject(gltf.scene).some(c => tenVat(c.object) !== ten && thongTin.vat_the[tenVat(c.object)])) ?? goc[0]);
+  const p = cam.position.clone(), n = xoay.target.clone();
   cam.position.copy(viTriCu).add(huong);
   xoay.target.copy(viTriCu);
+  batDauBay(p, n);
+}
+
+// Gọi khi camera đã đặt ở chỗ đến: đưa camera về chỗ cũ (p, đang nhìn n) rồi bay dần tới
+function batDauBay(p, n) {
+  const xa = p.distanceTo(cam.position);
+  bay = { p, n, lech: cam.position.clone().sub(xoay.target), dich: xoay.target.clone(),
+    giay: THREE.MathUtils.clamp(1.2 + xa * 0.15, 1.2, 2.4), cao: xa * 0.3, qua: 0 };
+  xoay.enabled = false; // khóa xoay tay trong lúc bay
+  bayTiep(0);
+}
+
+function bayTiep(giay) {
+  bay.qua = Math.min(1, bay.qua + giay / bay.giay);
+  const k = THREE.MathUtils.smootherstep(bay.qua, 0, 1);
+  if (theo) theo.getWorldPosition(bay.dich); // hành tinh vẫn đang chạy nên chỗ đến đổi theo
+  cam.position.lerpVectors(bay.p, viTriMoi.copy(bay.dich).add(bay.lech), k);
+  cam.position.y += bay.cao * Math.sin(Math.PI * k); // bay vồng lên để không xuyên qua Mặt Trời
+  tranhVat();
+  xoay.target.lerpVectors(bay.n, bay.dich, k);
   xoay.update();
+  viTriCu.copy(bay.dich);
+  if (bay.qua === 1) dungBay();
+}
+
+function bamTheo() {
+  theo.getWorldPosition(viTriMoi);
+  cam.position.add(viTriMoi).sub(viTriCu);
+  xoay.target.add(viTriMoi).sub(viTriCu);
+  viTriCu.copy(viTriMoi);
+  tranhVat();
+  xoay.update();
+}
+
+// Camera sắp chui vào thiên thể nào thì đẩy ra ngoài bề mặt của nó
+function tranhVat() {
+  for (const [vat, r] of canTranh) {
+    const lech = cam.position.clone().sub(vat.getWorldPosition(viTriMoi));
+    if (lech.length() < r * 1.2) cam.position.copy(viTriMoi).add(lech.setLength(r * 1.2));
+  }
+}
+
+function dungBay() {
+  bay = null;
+  xoay.enabled = true;
 }
 
 function themNut(cho, chu, lam) {
@@ -332,13 +391,10 @@ new ResizeObserver(() => {
 const dongHo = new THREE.Timer();
 ve.setAnimationLoop(t => {
   dongHo.update(t);
-  mixer?.update(dongHo.getDelta());
-  if (theo) {
-    theo.getWorldPosition(viTriMoi);
-    cam.position.add(viTriMoi).sub(viTriCu);
-    xoay.target.add(viTriMoi).sub(viTriCu);
-    viTriCu.copy(viTriMoi);
-  }
+  const giay = dongHo.getDelta();
+  mixer?.update(giay);
+  if (bay) bayTiep(giay);
+  else if (theo) bamTheo();
   ve.render(canh, cam);
 });
 

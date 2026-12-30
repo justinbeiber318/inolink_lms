@@ -80,6 +80,7 @@ Mỗi phiên thêm một dòng lên đầu.
 | 30/12/2026 | Claude | CB-02, CB-05 (một phần) | Sửa `xuat_glb.py`, `kiem_tra_glb.py`; thêm vật thể còn thiếu cho lớp 2, 3, 7, 8, 9; đưa dự án lên git | Báo người còn lại về tên mới và nhờ tải thử repo. Lớp 4 chưa chốt cách thể hiện nước đổi độ trong |
 | 30/12/2026 | Huy | L8-05 | Review lớp 8: Đạt, không có lỗi Chặn. Chi tiết trong `04_REVIEW_CODE.md` | Huy tự mở web thô xem lại rồi chốt. Người 2 sửa đầu thước thò ra ngoài bãi (L8-06); tay đòn khựng và dây đơ sau khi nhả đạn thì tùy |
 | 30/12/2026 | Huy | L3-06, L6-06 (xem lại) | Xem lại lớp 3 và lớp 6 sau khi Người 2 sửa: cả hai Đạt, các lỗi Nên sửa đã xử lí. Chi tiết trong `04_REVIEW_CODE.md` | Huy tự xem trên web thô, nhất là hình lớp 6, rồi chốt. Hai người thống nhất cho lớp 6 dùng Transmission (ngoài Rules mục 2.6) |
+| 30/12/2026 | Huy | Web thô, lớp 3 | Theo ý Huy: bấm hành tinh (hoặc nút Toàn cảnh) thì camera bay sang trong 1,2–2,4 giây thay vì nhảy thẳng tới; camera không chui vào trong thiên thể nữa. Đã thử đủ 90 cặp hành tinh, cả lúc đứng yên lẫn lúc phát `quay_quanh` | Chỉ sửa `web-tho/index.html` (`batDauBay`, `bayTiep`, `bamTheo`, `tranhVat`), mô hình không đổi. Web chính thức nên giữ kiểu chuyển cảnh này |
 
 ## Để sau (khi làm lại web)
 - Chuyển động phụ trong cảnh: xem `07_CHUYEN_DONG_LAM_SAU.md`
