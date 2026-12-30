@@ -46,6 +46,7 @@ stem-3d/
 ├── docs/                     tổng quan, đặc tả, rule, review, tiến độ
 ├── .claude/skills/           3 skill cho Claude
 ├── tools/                    xuất GLB, kiểm tra GLB, danh sách vật thể và hoạt ảnh
+├── anh-minh-hoa/lop-N/       ảnh tham khảo của từng bài, thả ảnh vào đây
 ├── blender/mau/mau.blend     file mẫu, mở ra rồi Save As cho từng bài
 ├── blender/lop-4/lop4.blend  file gốc, mỗi lớp một thư mục (giữ lâu dài)
 └── web-tho/

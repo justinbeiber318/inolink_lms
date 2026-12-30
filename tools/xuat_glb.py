@@ -65,6 +65,7 @@ def main():
         export_cameras=False,
         export_lights=False,
         export_animations=True,
+        export_morph_normal=False,  # pháp tuyến của shape key rất nặng, bóng đổ hầu như không khác
         # Các NLA track trùng tên ở nhiều vật thể được gộp thành một hoạt ảnh
         export_animation_mode="NLA_TRACKS",
     )
