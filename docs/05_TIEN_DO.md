@@ -55,6 +55,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 Mỗi phiên thêm một dòng lên đầu.
 | Ngày | Người | Mã việc | Đã xong | Còn dở, lưu ý |
 |---|---|---|---|---|
+| 30/12/2026 | Claude | L3-02 | Thay hình lớp 3 bằng model Sketchfab đã chỉnh (`lay_model.py` → `tai_ve.blend` → `dung_lop3.py`), giữ 2 hoạt ảnh. `kiem_tra_glb.py` ĐẠT: 72.350 tam giác, 2,73 MB. Web thô thêm nền sao, quầng sáng, dòng ghi tác giả | Chờ duyệt hình. Thêm `vanh_dai_tieu_hanh_tinh` vào danh sách vật thể, cần báo Huy. Vành đai không có trong đặc tả, cần duyệt nội dung. Ảnh Trái Đất 2048 px (quy định 1024) để nhìn gần không bị mờ |
 | 30/12/2026 | Huy | L1-03, L1-04 | Hoạt ảnh `qua_duong` dài 10,7 giây, `kiem_tra_glb.py` ĐẠT (4,86 MB), đã phát trên web thô | Chờ Người 2 review. `xuat_glb.py` bỏ pháp tuyến của shape key cho nhẹ. Ảnh tham khảo chuyển sang `anh-minh-hoa/lop-N/` |
 | 30/12/2026 | Huy | L1-01, L1-02 | Dựng xong hình lớp 1 theo `anh-minh-hoa/lop-1/lop1.png`, GLB nháp đạt kiểm tra `--nhap` (79.852 tam giác, 4,46 MB) | Chờ duyệt hình. Chưa có hoạt ảnh. Chữ trên cổng để web làm. Thêm 4 bánh xe vào danh sách vật thể, cần báo Người 2 |
 | 30/12/2026 | Claude | L3 (bản thử) | `blender/lop-3/` và `lop3.glb`: đủ vật thể, 2 hoạt ảnh, `kiem_tra_glb.py` ĐẠT. Web thô thêm bảng thông tin hành tinh, đọc từ `lop3_thong_tin.json` | Làm trước bài mẫu lớp 4 theo yêu cầu. Cần duyệt: lời giới thiệu và số liệu hành tinh; `quay_quanh` dài 20 giây (quy định khoảng 3–10) để cả 8 hành tinh về chỗ cũ, lặp không giật; dùng ảnh texture thay màu phẳng |
