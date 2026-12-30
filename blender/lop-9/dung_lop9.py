@@ -1,9 +1,10 @@
-"""Dựng cảnh lớp 9: Vườn rau IoT, theo mục Lớp 9 trong docs/02_DAC_TA_9_BAI.md (chưa có ảnh minh họa).
+"""Dựng cảnh lớp 9: Vườn rau IoT, theo ảnh trong anh-minh-hoa/lop-9/.
 
 blender --background --factory-startup --python blender/lop-9/dung_lop9.py -- --ghi-de
 
 Script dựng cả hình lẫn hoạt ảnh. Không chạy lại nếu đã chỉnh tay lop9.blend.
-Mặt sân ở Z = 0. Bể nước bên trái, luống rau ở giữa, bảng số liệu bên phải.
+Mặt sân ở Z = 0. Bốn luống xếp chéo 45 độ quanh tâm C, ống tưới chạy giữa.
+Trong khu luống dùng toạ độ (a, b): a dọc theo ống, về phía sau bên phải; b vuông góc, về phía sau bên trái.
 """
 import math
 import random
@@ -17,18 +18,22 @@ from mathutils import Matrix, Vector, noise
 
 THU_MUC = Path(__file__).resolve().parent
 sys.path[:0] = [str(THU_MUC.parent / "lop-1"), str(THU_MUC.parent / "lop-2")]
-from dung_lop1 import DAT, PI, Khoi  # noqa: E402
+from dung_lop1 import DAT, PI, Khoi, la_cay, luoi_cay  # noqa: E402
 from dung_lop2 import xoay_x  # noqa: E402
 from lua_khoi import _anh, _dai, _them_kenh, _vat_lieu  # noqa: E402
 
-LUONG = Vector((0.45, -0.25, 0))                     # tâm luống
-DX, DY = 2.4, 1.4                                    # nửa dài, nửa rộng phần đất
-HANG = 0.74                                          # hai hàng rau ở y = ±HANG
-Z_DAT = 0.5
-BE = Vector((-3.45, 0.35, 0))
-BE_DAY, BE_R, BE_CAO = 0.95, 0.72, 1.75
-Z_VOI = 1.22                                         # độ cao đầu phun
-VOI_X = (-1.4, 0.0, 1.4)
+C = Vector((0.3, -0.75, 0))
+XOAY = Matrix.Rotation(PI / 4, 4, "Z")
+G = DAT(C) @ XOAY
+LA, LB = 1.13, 0.74                                  # nửa dài, nửa rộng phần đất mỗi luống
+LUONG = {"xa_lach": (-1.33, 1.13), "ca_rot": (1.33, 1.13), "bap_cai": (-1.33, -1.13), "cai": (1.33, -1.13)}
+Z_DAT = 0.42
+Z_ONG = 0.2
+VOI = [(-1.6, 1.0), (-0.55, 1.45), (0.55, 1.45), (1.6, 1.0)]   # vị trí dọc ống, tầm phun
+Z_VOI = 1.0
+BE = Vector((-3.25, 2.3, 0))
+BE_R, BE_DAY, BE_CAO = 0.86, 0.2, 1.75
+BOM = Vector((-1.55, 2.25, 0))
 
 
 def ong(k, mau, a, b, r, canh=16):
@@ -37,59 +42,185 @@ def ong(k, mau, a, b, r, canh=16):
            canh=canh, M=DAT(a) @ (b - a).to_track_quat("Z", "Y").to_matrix().to_4x4())
 
 
-def vanh(k, mau, R, r, z, canh=48):
-    k.tien(mau, [(R + r * math.cos(PI * i / 4), z + r * math.sin(PI * i / 4)) for i in range(9)], canh=canh)
+def ong_gap(k, mau, diem, r, canh=16):
+    """Ống gấp khúc, mỗi góc bo tròn."""
+    P = [Vector(p) for p in diem]
+    ds = [P[0]]
+    for a, b, c in zip(P, P[1:], P[2:]):
+        bo = min(0.16, (b - a).length * 0.45, (c - b).length * 0.45)
+        p, q = b + (a - b).normalized() * bo, b + (c - b).normalized() * bo
+        ds += [p * (1 - t) ** 2 + b * 2 * t * (1 - t) + q * t * t for t in np.linspace(0, 1, 7)]
+    ds.append(P[-1])
+    bm, vong = bmesh.new(), []
+    b1 = (ds[1] - ds[0]).orthogonal().normalized()
+    for i, p in enumerate(ds):
+        h = (ds[min(i + 1, len(ds) - 1)] - ds[max(i - 1, 0)]).normalized()
+        b1 = (b1 - h * b1.dot(h)).normalized()
+        b2 = h.cross(b1)
+        vong.append([bm.verts.new(p + (b1 * math.cos(2 * PI * j / canh) + b2 * math.sin(2 * PI * j / canh)) * r) for j in range(canh)])
+    for u, v in zip(vong, vong[1:]):
+        for j in range(canh):
+            bm.faces.new((u[j], u[(j + 1) % canh], v[(j + 1) % canh], v[j]))
+    bm.faces.new(vong[0][::-1])
+    bm.faces.new(vong[-1])
+    k.them(bm, mau)
 
 
-def cao_dat(x, y):
-    """Mặt đất trong luống: hai vồng theo hàng rau, gồ ghề nhẹ."""
-    return Z_DAT + 0.07 * math.exp(-((abs(y) - HANG) / 0.34) ** 2) + 0.03 * noise.noise(Vector((x * 2.3, y * 2.3, 1))) + 0.012 * noise.noise(Vector((x * 8, y * 8, 5)))
+def vanh(k, mau, R, r, z, canh=48, M=None):
+    k.tien(mau, [(R + r * math.cos(PI * i / 4), z + r * math.sin(PI * i / 4)) for i in range(9)], canh=canh, M=M)
+
+
+def cao_dat(a, b):
+    """Độ gồ ghề của mặt đất trong luống."""
+    return 0.035 * noise.noise(Vector((a * 2.3, b * 2.3, 1))) + 0.014 * noise.noise(Vector((a * 8, b * 8, 5)))
 
 
 # ---------- Sân vườn ----------
+LOI_DI = [(-5.1, -3.9), (-4.2, -3.5), (-3.55, -2.7), (-3.35, -1.6), (-3.3, -0.5), (-2.9, 0.4), (-2.3, 1.0)]
+
+
 def san_vuon():
     rd = random.Random(3)
     k = Khoi("san_vuon")
-    k.hop("co", (9.4, 6.6, 0.1), (0, 0, -0.05), 0.03, doan=2)
-    k.hop("dat", (9.4, 6.6, 0.22), (0, 0, -0.21), 0.03)
-    for i in range(9):                               # lối đi lát đá phía trước
-        k.tien("xam", [(0, 0), (0.42, 0), (0.42, 0.02), (0.38, 0.035), (0, 0.035)], canh=9,
-               M=DAT((-4.0 + i, -2.5 + 0.12 * math.sin(i * 1.7), 0)) @ Matrix.Rotation(rd.uniform(0, 6), 4, "Z") @ Matrix.Diagonal((1, rd.uniform(0.72, 0.9), 1, 1)))
-    n = 24                                           # hàng rào gỗ trắng phía sau
-    for i in range(n):
-        x = -4.45 + 8.9 * i / (n - 1)
-        k.dun("trang", [(x - 0.09, 0.05), (x + 0.09, 0.05), (x + 0.09, 0.92), (x, 1.04), (x - 0.09, 0.92)], 0.04, DAT((0, 2.95, 0)))
-    for z in (0.32, 0.74):
-        k.hop("trang", (9.1, 0.045, 0.09), (0, 2.99, z), 0.008)
+    k.hop("co", (9.9, 9.4, 0.1), (0, 0, -0.05), 0.03, doan=2)
+    k.hop("dat", (9.9, 9.4, 0.22), (0, 0, -0.21), 0.03)
+    # Lối đi đất, mép uốn nhẹ
+    P = [Vector((*p, 0)) for p in LOI_DI]
+    ds = []
+    for i in range(len(P) - 1):
+        a, b, c, d = P[max(i - 1, 0)], P[i], P[i + 1], P[min(i + 2, len(P) - 1)]
+        for t in np.linspace(0, 1, 8, endpoint=False):
+            ds.append(0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3))
+    bm, hai = bmesh.new(), []
+    for i, p in enumerate(ds):
+        h = (ds[min(i + 1, len(ds) - 1)] - ds[max(i - 1, 0)]).normalized()
+        n = Vector((-h.y, h.x, 0))
+        w = 0.42 * min(1, (len(ds) - i) / 8) + 0.05 * math.sin(i * 1.3)
+        hai.append([bm.verts.new((max(-4.94, q.x), q.y, 0.012)) for q in (p + n * w, p - n * (w + 0.03 * math.sin(i * 2.1)))])
+    for a, b in zip(hai, hai[1:]):
+        bm.faces.new((a[0], a[1], b[1], b[0]))
+    k.them(bm, "go_nhat")
+    k.bm.faces.ensure_lookup_table()
+    bmesh.ops.reverse_faces(k.bm, faces=[f for f in k.bm.faces[-len(ds) + 1:] if f.normal.z < 0])
+    for i in range(22):                              # sỏi trên lối đi
+        p, c = rd.choice(ds[4:-4]), rd.uniform(0.02, 0.045)
+        k.tien("gach_he", [(0, 0), (c, 0), (c * 0.7, c * 0.45), (0, c * 0.5)], (p.x + rd.uniform(-0.3, 0.3), p.y + rd.uniform(-0.3, 0.3), 0.012), 7)
 
     def trong():
         while True:
-            x, y = rd.uniform(-4.5, 4.5), rd.uniform(-3.1, 2.75)
-            if abs(x - LUONG.x) > DX + 0.3 or abs(y - LUONG.y) > DY + 0.3:
-                if (x - BE.x) ** 2 + (y - BE.y) ** 2 > 1.2 and abs(y + 2.5) > 0.5 and not (x < -1.8 and abs(y - BE.y) < 0.7):
+            x, y = rd.uniform(-4.7, 4.7), rd.uniform(-4.5, 3.9)
+            q = G.inverted() @ Vector((x, y, 0))
+            if abs(q.x) > 2.65 or abs(q.y) > 2.1:
+                if min((Vector((x, y, 0)) - p).length for p in ds) > 0.55 and (Vector((x, y, 0)) - BE).length > 1.35 and not (abs(x - BOM.x) < 0.9 and 0.6 < y < 2.8):
                     return x, y
-    for i in range(70):                              # khóm cỏ
+    for i in range(80):                              # khóm cỏ
         x, y = trong()
         for j in range(5):
             a, c = rd.uniform(0, 6.3), rd.uniform(0.09, 0.19)
             M = DAT((x + 0.03 * math.cos(a), y + 0.03 * math.sin(a), 0)) @ Matrix.Rotation(a, 4, "Z") @ Matrix.Rotation(rd.uniform(0.15, 0.5), 4, "Y")
             k.tien("la_sang" if j % 2 else "la_dam", [(0.013, 0), (0.01, c * 0.6), (0, c)], canh=4, M=M)
-    for i in range(26):                              # hoa nhỏ sát hàng rào
-        x, y = rd.uniform(-4.4, 4.4), rd.uniform(2.3, 2.8)
-        c = rd.uniform(0.16, 0.3)
-        k.tien("la_dam", [(0.01, 0), (0.008, c)], (x, y, 0), 5)
-        M = DAT((x, y, c)) @ xoay_x(0.5)
-        for j in range(6):
-            a = j * PI / 3
-            k.tien(("hong", "vang", "trang", "tim")[i % 4], [(0, -0.008), (0.03, 0), (0, 0.01)], canh=8, M=M @ DAT((0.038 * math.cos(a), 0.038 * math.sin(a), 0)))
-        k.tien("cam", [(0.024, 0), (0.018, 0.02), (0, 0.025)], canh=10, M=M)
+    for i in range(16):                              # hoa dại
+        x, y = trong()
+        hoa(k, (x, y, 0), rd.uniform(0.14, 0.22), ("trang", "vang")[i % 2], 0.036, rd)
     k.xong()
+
+    k = Khoi("hang_rao")
+
+    def doan_rao(p, q, dau=True):
+        p, q = Vector((*p, 0)), Vector((*q, 0))
+        L, goc = (q - p).length, math.atan2((q - p).y, (q - p).x)
+        M = DAT(p) @ Matrix.Rotation(goc, 4, "Z")
+        n = max(2, round(L / 0.33))
+        for i in range(n + 1):
+            x, h = L * i / n, rd.uniform(0.74, 0.86)
+            cot = i in (0, n) and dau
+            w = 0.085 if cot else 0.07
+            h += 0.14 if cot else 0
+            nghieng = M @ DAT((x, 0, 0)) @ Matrix.Rotation(rd.uniform(-0.03, 0.03), 4, "Y")
+            k.dun("go" if cot or i % 3 else "go_sang", [(-w, 0), (w, 0), (w, h), (0, h + 0.09), (-w, h)], 0.1 if cot else 0.045, nghieng)
+        for z in (0.26, 0.6):
+            k.hop("go", (L, 0.05, 0.085), (L / 2, 0.045, z), 0.008, M)
+    doan_rao((-4.75, 4.45), (4.75, 4.45))
+    doan_rao((-4.75, -1.2), (-4.75, 4.45))
+    doan_rao((4.75, 4.45), (4.75, -3.0))
+    doan_rao((-3.3, -4.5), (-1.9, -4.5))
+    doan_rao((1.9, -4.5), (3.5, -4.5))
+    k.xong()
+
+    luoi = luoi_cay(random.Random(11)).xong(muot=25)
+    me = luoi.data
+    bpy.data.objects.remove(luoi)
+    for i, (x, y, tl, goc) in enumerate(((-4.15, 3.75, 1.15, 0), (1.95, 3.75, 1.3, 2.2)), 1):
+        o = bpy.data.objects.new(f"cay_{i}", me.copy())
+        o.data.name = o.name
+        o.data.transform(Matrix.Rotation(goc, 4, "Z") @ Matrix.Scale(tl, 4))
+        o.location = (x, y, 0)
+        bpy.context.scene.collection.objects.link(o)
+    bpy.data.meshes.remove(me)
+
+    k = Khoi("bon_hoa")
+    for x, y, w, d, loai in ((0.55, 4.0, 1.5, 0.5, 0), (4.1, 0.95, 0.75, 1.7, 1), (4.0, -2.35, 0.9, 1.0, 1)):
+        for b in (-1, 1):                            # viền gạch
+            for L, t in ((w, 0), (d, 1)):
+                n = round(L / 0.2)
+                for i in range(n):
+                    u = -L / 2 + L * (i + 0.5) / n
+                    vt = (x + u, y + b * d / 2, 0.06) if not t else (x + b * w / 2, y + u, 0.06)
+                    k.hop("ngoi", (L / n - 0.012, 0.1, 0.12) if not t else (0.1, L / n - 0.012, 0.12), vt, 0.012)
+        k.hop("nau", (w - 0.06, d - 0.06, 0.09), (x, y, 0.045), 0)
+        if not loai:
+            la_cay(k, [((x - w / 2 + 0.17 + i * 0.23, y + 0.05 * (-1) ** i, 0.2), 0.14) for i in range(6)], rd, 150, 0.06)
+            for i in range(16):
+                hoa(k, (x + rd.uniform(-w / 2 + 0.1, w / 2 - 0.1), y + rd.uniform(-d / 2 + 0.05, 0.1), 0.12), rd.uniform(0.16, 0.26), ("cam", "hong", "vang", "do")[i % 4], 0.05, rd)
+        else:
+            nh = [(-0.2, 0.55), (0.18, 0.2), (-0.15, -0.2), (0.17, -0.58)] if d > 1.2 else [(-0.22, 0.22), (0.2, 0.05), (-0.12, -0.28)]
+            for i, (dx, dy) in enumerate(nh):
+                huong_duong(k, (x + dx, y + dy, 0.08), rd.uniform(0.85, 1.2), rd)
+            for i in range(9):
+                hoa(k, (x + rd.uniform(-w / 2 + 0.08, w / 2 - 0.08), y + rd.uniform(-d / 2 + 0.08, d / 2 - 0.08), 0.08), rd.uniform(0.12, 0.2), ("vang", "cam")[i % 2], 0.04, rd)
+    k.xong()
+
+
+def canh_la(k, mau, M, dai, rong, cong=0.25):
+    """Lá mỏng hai mặt, gốc ở gốc toạ độ, vươn theo +X."""
+    bm, vong = bmesh.new(), []
+    for i in range(4):
+        u = i / 3
+        w = rong * math.sin(PI * (0.08 + 0.92 * u) ** 0.8) / 2
+        z = cong * dai * (u - 1.3 * u * u)
+        vong.append([bm.verts.new((u * dai, e * w, z - abs(e) * 0.15 * w + t)) for e, t in ((-1, 0), (0, 0.004), (1, 0), (0, -0.004))])
+    for a, b in zip(vong, vong[1:]):
+        for j in range(4):
+            bm.faces.new((a[j], a[(j + 1) % 4], b[(j + 1) % 4], b[j]))
+    k.them(bm, mau, M)
+
+
+def hoa(k, vt, cao, mau, r, rd):
+    k.tien("la_dam", [(0.009, 0), (0.007, cao)], vt, 5)
+    M = DAT(Vector(vt) + Vector((0, 0, cao))) @ xoay_x(rd.uniform(0.3, 0.7))
+    for j in range(6):
+        k.tien(mau, [(0, -0.007), (r * 0.8, 0), (0, 0.009)], canh=5, M=M @ DAT((r * math.cos(j * PI / 3), r * math.sin(j * PI / 3), 0)))
+    k.tien("cam" if mau != "cam" else "nau", [(r * 0.6, 0), (r * 0.45, 0.016), (0, 0.02)], canh=9, M=M)
+
+
+def huong_duong(k, vt, cao, rd):
+    vt = Vector(vt)
+    k.tien("la_dam", [(0.024, 0), (0.018, cao)], vt, 8)
+    for i in range(5):
+        M = DAT(vt + Vector((0, 0, cao * (0.2 + 0.13 * i)))) @ Matrix.Rotation(i * 2.4 + rd.uniform(0, 1), 4, "Z") @ Matrix.Rotation(-0.35, 4, "Y")
+        canh_la(k, "la_sang" if i % 2 else "la_dam", M, 0.27, 0.17)
+    M = DAT(vt + Vector((0, -0.02, cao))) @ Matrix.Rotation(rd.uniform(-0.5, 0.2), 4, "Z") @ xoay_x(1.15)
+    for v in (0, 1):
+        for j in range(14):
+            canh_la(k, "vang", M @ Matrix.Rotation(2 * PI * (j + v / 2) / 14, 4, "Z") @ DAT((0.085, 0, 0.008 * v)) @ Matrix.Rotation(-0.15 - 0.15 * v, 4, "Y"), 0.13, 0.06, 0.1)
+    k.tien("nau", [(0, -0.01), (0.1, 0), (0.105, 0.02), (0.085, 0.04), (0, 0.045)], canh=22, M=M)
+    k.tien("cam", [(0.1, 0.022), (0.106, 0.03), (0.092, 0.04)], canh=22, M=M)
 
 
 # ---------- Luống đất ----------
 def anh_dat(ten, moc, nut):
     """Ảnh mặt đất. nut > 0 thì có vết nứt chân chim."""
-    H, W = 320, 512
+    H, W = 240, 384
     rd = np.random.default_rng(9)
     y, x = np.mgrid[0:H, 0:W]
     hat = rd.normal(0, 1, (H, W))
@@ -98,7 +229,7 @@ def anh_dat(ten, moc, nut):
         tho = (tho + np.roll(tho, 2, 0) + np.roll(tho, -2, 0) + np.roll(tho, 2, 1) + np.roll(tho, -2, 1)) / 5
     v = 0.5 + 0.10 * hat + 0.45 * tho
     if nut:
-        o = 30
+        o = 22
         P = np.array([((j + rd.uniform(0.1, 0.9)) * o, (i + rd.uniform(0.1, 0.9)) * o) for i in range(-1, H // o + 2) for j in range(-1, W // o + 2)])
         meo = 3 * np.sin(y / 9) + 2 * np.sin(x / 5), 3 * np.sin(x / 8) + 2 * np.sin(y / 4)
         d = np.sort(np.stack([np.hypot(x + meo[0] - a, y + meo[1] - b) for a, b in P]), 0)[:2]
@@ -107,69 +238,76 @@ def anh_dat(ten, moc, nut):
 
 
 def mat_dat(ten, vl, day):
-    """Tấm mặt đất nhấp nhô. day(x, y) là phần nhô thêm."""
-    nx, ny = 76, 44
-    xs, ys = np.linspace(-DX, DX, nx), np.linspace(-DY, DY, ny)
+    """Mặt đất của cả bốn luống trong một vật. day(a, b) là phần nhô thêm."""
+    nx, ny, dinh, mat, uv = 35, 24, [], [], []
+    for ca, cb in LUONG.values():
+        goc = len(dinh)
+        for b in np.linspace(cb - LB, cb + LB, ny):
+            for a in np.linspace(ca - LA, ca + LA, nx):
+                p = XOAY @ Vector((a, b, cao_dat(a, b) + day(a, b)))
+                dinh.append(p)
+                uv.append(((a + 2.6) / 5.2, (b + 2.6) / 5.2 * 1.6))
+        mat += [(goc + j * nx + i, goc + j * nx + i + 1, goc + (j + 1) * nx + i + 1, goc + (j + 1) * nx + i) for j in range(ny - 1) for i in range(nx - 1)]
     me = bpy.data.meshes.new(ten)
-    me.from_pydata([(x, y, cao_dat(x, y) + day(x, y) - Z_DAT) for y in ys for x in xs], [],
-                   [(j * nx + i, j * nx + i + 1, (j + 1) * nx + i + 1, (j + 1) * nx + i) for j in range(ny - 1) for i in range(nx - 1)])
+    me.from_pydata(dinh, [], mat)
+    next(n for n in vl.node_tree.nodes if n.type == "TEX_IMAGE").extension = "REPEAT"
     me.materials.append(vl)
     me.shade_smooth()
     lop = me.uv_layers.new(name="UVMap")
     for lp in me.loops:
-        c = me.vertices[lp.vertex_index].co
-        lop.uv[lp.index].vector = ((c.x + DX) / (2 * DX), (c.y + DY) / (2 * DY))
+        lop.uv[lp.index].vector = uv[lp.vertex_index]
     o = bpy.data.objects.new(ten, me)
-    o.location = LUONG + Vector((0, 0, Z_DAT))
+    o.location = C + Vector((0, 0, Z_DAT))
     bpy.context.scene.collection.objects.link(o)
     return o
 
 
 def luong():
     k = Khoi("luong_dat")
-    k.hop("nau", (2 * DX, 2 * DY, 0.28), (0, 0, 0.14), 0)
-    for i in range(3):                               # ván thành luống
-        z = 0.1 + i * 0.195
-        for b in (-1, 1):
-            k.hop("go", (2 * DX + 0.18, 0.09, 0.185), (0, b * (DY + 0.045), z), 0.012)
-            k.hop("go", (0.09, 2 * DY, 0.185), (b * (DX + 0.045), 0, z), 0.012)
-    for x in (-1, 1):
-        for y in (-1, 1):
-            k.hop("go_sang", (0.17, 0.17, 0.68), (x * (DX + 0.06), y * (DY + 0.06), 0.34), 0.018, doan=2)
-    for x in (-0.8, 0.8):
-        for y in (-1, 1):
-            k.hop("go_sang", (0.12, 0.05, 0.58), (x, y * (DY + 0.11), 0.29), 0.01)
-    k.xong(LUONG)
+    for ca, cb in LUONG.values():
+        M = XOAY @ DAT((ca, cb, 0))
+        k.hop("nau", (2 * LA, 2 * LB, 0.24), (0, 0, 0.12), 0, M)
+        for i in range(3):                           # ván thành luống
+            z = 0.085 + i * 0.163
+            for b in (-1, 1):
+                k.hop("go", (2 * LA + 0.13, 0.065, 0.155), (0, b * (LB + 0.032), z), 0.01, M)
+                k.hop("go", (0.065, 2 * LB, 0.155), (b * (LA + 0.032), 0, z), 0.01, M)
+        for x in (-1, 1):
+            for y in (-1, 1):
+                k.hop("go_sang", (0.12, 0.12, 0.53), (x * (LA + 0.04), y * (LB + 0.04), 0.265), 0.014, M, 2)
+    k.xong(C)
 
-    kho = anh_dat("dat_kho", [(-0.3, "5A3F28"), (0.1, "84633F"), (0.5, "A27E55"), (0.95, "BA966A")], 0.75)
+    kho = anh_dat("dat_kho", [(-0.3, "4A3320"), (0.1, "84633F"), (0.5, "A27E55"), (0.95, "BA966A")], 0.75)
     uot = anh_dat("dat_uot", [(0, "24150C"), (0.5, "3D2616"), (1, "553722")], 0)
     next(n for n in uot.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Roughness"].default_value = 0.55
-    mat_dat("dat_kho", kho, lambda x, y: 0)
+    mat_dat("dat_kho", kho, lambda a, b: 0)
 
     # Đất ướt nằm chìm dưới đất khô rồi trồi lên dần: gần vòi thấm trước, lan rộng ra
     NHO = 0.009
-    o = mat_dat("dat_uot", uot, lambda x, y: NHO)
+    o = mat_dat("dat_uot", uot, lambda a, b: NHO)
     o.shape_key_add(name="goc")
     kb = o.shape_key_add(name="kho")
+    nguoc = XOAY.inverted()
     for d, v in zip(kb.data, o.data.vertices):
-        x, y = v.co.x, v.co.y
-        xa = min(math.hypot(x - a, y) for a in VOI_X) / 1.65
-        c = max(0.06, min(0.95, 1 - 0.95 * xa + 0.22 * noise.noise(Vector((x * 2.7, y * 2.7, 8)))))
-        d.co = (x, y, v.co.z - NHO - NHO * (1 - c) / c - 0.001)
+        q = nguoc @ v.co
+        xa = min(math.hypot(q.x - a, q.y) for a, _ in VOI) / 2.0
+        c = max(0.06, min(0.95, 1.1 - 1.05 * xa + 0.22 * noise.noise(Vector((q.x * 2.7, q.y * 2.7, 8)))))
+        d.co = (v.co.x, v.co.y, v.co.z - NHO - NHO * (1 - c) / c - 0.001)
     kb.value = 1
     return o
 
 
 # ---------- Rau ----------
 def vat_lieu_la():
-    """Ba dải lá trong một ảnh: xà lách xanh, xà lách tím, cải thìa. Dọc ảnh là từ gốc tới ngọn lá."""
+    """Bốn dải lá trong một ảnh: xà lách, bắp cải, cải, lá non. Dọc ảnh là từ gốc tới ngọn lá."""
     v, u = np.mgrid[0:128, 0:64] / np.array([127, 63]).reshape(2, 1, 1)
     e = abs(2 * u - 1)
     gan = np.clip(1 - e / (0.13 * (1.15 - v)), 0, 1) + 0.45 * np.clip(1 - abs(((v * 7 - e * 1.6) % 1) - 0.5) / 0.1, 0, 1) * (1 - e) * (v > 0.12)
     dai = []
     for moc, sang in (([(0, "E9F2C4"), (0.25, "A9D45C"), (0.6, "63B02F"), (1, "4C9A26")], "D8EFA0"),
-                      ([(0, "DDE8B0"), (0.25, "97B352"), (0.55, "7E3A5C"), (1, "5F1F48")], "C98FA6"),
-                      ([(0, "FAFBF2"), (0.4, "EFF5DE"), (0.5, "5FA53A"), (1, "2F7D2C")], "CFE8B4")):
+                      ([(0, "EEF6D2"), (0.3, "B9DE85"), (0.65, "86C153"), (1, "5FA43A")], "E6F5C4"),
+                      ([(0, "D9EDB4"), (0.28, "8CC257"), (0.42, "3F8F30"), (1, "2C7528")], "A5D27A"),
+                      ([(0, "8FC24A"), (0.5, "5DAA35"), (1, "4A9A2C")], "A9D777")):
         nen = _dai(v + 0.10 * e * (v > 0.2), moc)
         g = np.array([int(sang[i:i + 2], 16) / 255 for i in (0, 2, 4)])
         dai.append(nen + (g - nen) * np.clip(0.5 * gan, 0, 0.7)[..., None])
@@ -179,24 +317,34 @@ def vat_lieu_la():
     return vl
 
 
-DOC, NGANG = 9, 5                                    # số hàng đỉnh dọc, ngang mỗi lá
+DOC, NGANG = 8, 5                                    # số hàng đỉnh dọc, ngang mỗi lá
+# Mỗi loại: dải màu, bề rộng gợn mép, độ lõm lòng lá, các vòng lá (số lá, nghiêng, cong, dài, rộng, độ rũ tối đa)
+LOAI = {
+    "xa_lach": (0, 0.021, 0.3, [(8, 1.05, 0.42, 0.33, 0.28, 1), (7, 0.72, 0.36, 0.32, 0.26, 1), (6, 0.42, 0.25, 0.27, 0.22, 1), (4, 0.18, 0.1, 0.21, 0.17, 0.9)]),
+    "bap_cai": (1, 0.009, 0.3, [(7, 1.2, 0.3, 0.36, 0.36, 1), (6, 1.0, -0.6, 0.33, 0.34, 0.8), (6, 1.05, -1.7, 0.36, 0.33, 0.58), (5, 0.85, -2.2, 0.35, 0.32, 0.4)]),
+    "cai": (2, 0.005, 0.22, [(5, 0.55, 0.32, 0.5, 0.2, 1), (4, 0.24, 0.22, 0.52, 0.19, 1)]),
+    "non": (3, 0.003, 0.2, [(4, 0.75, 0.4, 0.17, 0.07, 1), (3, 0.3, 0.2, 0.2, 0.065, 1)]),
+    "ca_rot": (3, 0.0, 0.1, [(6, 0.6, 0.5, 0.42, 0.17, 1), (5, 0.22, 0.35, 0.46, 0.16, 1)]),
+}
 
 
 def la(c, heo):
-    """Đỉnh của một lá; heo: 0 tươi, 1 rũ."""
-    a0, cong = c["ngieng"], c["cong"]
-    r, z, diem = 0.015, 0.0, []
+    """Đỉnh của một lá trong toạ độ (a, b, z); heo: 0 tươi, 1 rũ."""
+    heo *= c["ru"]
+    r, z, diem = c["tam"], c["day"], []
     for i in range(DOC):
         u = i / (DOC - 1)
-        tuoi = a0 + cong * u
-        ru = min(2.75, a0 + 0.35 + 2.6 * u ** 0.8 + c["lech"])
+        tuoi = c["ngieng"] + c["cong"] * u
+        ru = min(2.75, c["ngieng"] + 0.35 + 2.6 * u ** 0.8 + c["lech"])
         g = tuoi + (ru - tuoi) * heo
         if i:
             r += math.sin(g) * c["dai"] / (DOC - 1)
             z += math.cos(g) * c["dai"] / (DOC - 1)
-        if c["cai"]:
-            w = 0.34 + 0.66 * max(0, min(1, (u - 0.36) / 0.2))
-            w *= math.sqrt(max(0.0, 1 - max(0, (u - 0.62) / 0.38) ** 2.4)) * 0.97 + 0.03
+        if c["loai"] == "cai":
+            w = 0.16 + 0.84 * max(0, min(1, (u - 0.24) / 0.25))
+            w *= math.sqrt(max(0.0, 1 - max(0, (u - 0.55) / 0.45) ** 2.2)) * 0.97 + 0.03
+        elif c["loai"] == "ca_rot":                  # lá cà rốt xẻ răng
+            w = 0.1 if u < 0.25 else (1.25 - 0.95 * u) * (1 if i % 2 else 0.35)
         else:
             w = (0.22 + 0.78 * math.sin(min(1, u * 1.25) * PI / 2)) * math.sqrt(max(0.0, 1 - max(0, (u - 0.6) / 0.4) ** 2.6)) * 0.97 + 0.03
         w *= c["rong"] * (1 - 0.35 * heo)
@@ -207,204 +355,297 @@ def la(c, heo):
             p = Vector((r, e * w / 2, z)) + n * day + t * (c["nhan"] * 0.5 * abs(e) * math.cos(u * 13 + c["pha"]))
             p = Matrix.Rotation(c["huong"], 3, "Z") @ p
             p.x, p.y = p.x + c["x"], p.y + c["y"]
-            p.z = max(0.018 + 0.02 * c["lech"], p.z) + cao_dat(p.x, p.y) - Z_DAT
+            p.z = max(0.018 + 0.02 * c["lech"], p.z) + cao_dat(p.x, p.y)
             diem.append(p)
     return diem
 
 
+def cho_trong():
+    """(loại, a, b) của từng cây."""
+    ds = []
+    (a, b) = LUONG["xa_lach"]
+    ds += [("xa_lach", a + x, b + 0.33) for x in (-0.72, 0, 0.72)]
+    ds += [("non", a + x, b - 0.34 + 0.05 * (-1) ** i) for i, x in enumerate((-0.35, 0.03, 0.42, 0.8))]
+    (a, b) = LUONG["ca_rot"]
+    ds += [("ca_rot", a + x, b + 0.36) for x in (-0.78, -0.26, 0.26, 0.78)]
+    ds += [("non", a + x, b - 0.34 + 0.05 * (-1) ** i) for i, x in enumerate((-0.8, -0.4, 0, 0.4, 0.8))]
+    (a, b) = LUONG["bap_cai"]
+    ds += [("bap_cai", a + x, b + y) for y in (-0.36, 0.36) for x in (-0.74, 0, 0.74)]
+    (a, b) = LUONG["cai"]
+    ds += [("cai", a + x, b + y) for y in (-0.38, 0.38) for x in (-0.84, -0.42, 0, 0.42, 0.84)]
+    return ds
+
+
 def rau():
     rd = random.Random(21)
-    cac_la, loai_la = [], []
-    for hang in range(2):
-        for cot in range(5):
-            loai = ((0, 2, 1, 0, 2), (1, 0, 2, 1, 0))[hang][cot]
-            x, y, to = -1.9 + cot * 0.95, (hang * 2 - 1) * HANG, rd.uniform(1.12, 1.3)
-            if loai == 2:
-                vong = [(8, 0.62, 0.40, 0.56, 0.24), (6, 0.36, 0.25, 0.52, 0.21), (4, 0.16, 0.12, 0.42, 0.16)]
-            else:
-                vong = [(8, 1.12, 0.42, 0.43, 0.36), (7, 0.78, 0.36, 0.40, 0.33), (6, 0.45, 0.25, 0.34, 0.28), (4, 0.18, 0.1, 0.27, 0.22)]
-            for v, (n, ngieng, cong, dai, rong) in enumerate(vong):
-                for i in range(n):
-                    cac_la.append(dict(x=x, y=y, cai=loai == 2, huong=2 * PI * (i + 0.5 * v) / n + rd.uniform(-0.12, 0.12) + x,
-                                       ngieng=ngieng + rd.uniform(-0.07, 0.07), cong=cong, dai=dai * to * rd.uniform(0.92, 1.06),
-                                       rong=rong * to, long=0.22 if loai == 2 else 0.3, nhan=0.005 if loai == 2 else 0.021,
-                                       pha=rd.uniform(0, 6), lech=rd.uniform(0, 0.3), tre=rd.uniform(0, 0.3)))
-                    loai_la.append(loai)
-    me = bpy.data.meshes.new("cay_rau")
+    cac_la = []
+    for loai, x, y in cho_trong():
+        _, nhan, long, vong = LOAI[loai]
+        to = rd.uniform(0.95, 1.12)
+        tre, quay = rd.uniform(0, 0.15), rd.uniform(0, 6)
+        for v, (n, ngieng, cong, dai, rong, ru) in enumerate(vong):
+            for i in range(n):
+                cac_la.append(dict(loai=loai, x=x, y=y, huong=2 * PI * (i + 0.5 * v) / n + rd.uniform(-0.12, 0.12) + quay,
+                                   ngieng=ngieng + rd.uniform(-0.07, 0.07), cong=cong, dai=dai * to * rd.uniform(0.92, 1.06), rong=rong * to,
+                                   long=long, nhan=nhan, ru=ru, tam=0.035 if loai == "ca_rot" else 0.015, day=0.07 if loai == "ca_rot" else 0,
+                                   pha=rd.uniform(0, 6), lech=rd.uniform(0, 0.3), tre=tre + rd.uniform(0, 0.15)))
     b = DOC * NGANG
-    me.from_pydata([p for c in cac_la for p in la(c, 0)], [],
-                   [(q * b + i * NGANG + j, q * b + i * NGANG + j + 1, q * b + (i + 1) * NGANG + j + 1, q * b + (i + 1) * NGANG + j)
-                    for q in range(len(cac_la)) for i in range(DOC - 1) for j in range(NGANG - 1)])
+
+    def luoi(t):
+        d = []
+        for c in cac_la:
+            u = 1 if t is None else max(0, min(1, (t - c["tre"]) / 0.7))
+            d += la(c, 1 - u * u * (3 - 2 * u))
+        return [XOAY @ p for p in d]
+    dinh = luoi(None)
+    mat = [(q * b + i * NGANG + j, q * b + i * NGANG + j + 1, q * b + (i + 1) * NGANG + j + 1, q * b + (i + 1) * NGANG + j)
+           for q in range(len(cac_la)) for i in range(DOC - 1) for j in range(NGANG - 1)]
+    n_la, them = len(mat), []                        # củ cà rốt nhô khỏi mặt đất, không đổi dáng
+    for loai, x, y in cho_trong():
+        if loai != "ca_rot":
+            continue
+        goc = len(dinh) + len(them)
+        for r, z in ((0.07, -0.04), (0.078, 0.02), (0.066, 0.065), (0.03, 0.085)):
+            them += [XOAY @ Vector((x + r * math.cos(2 * PI * j / 14), y + r * math.sin(2 * PI * j / 14), z + cao_dat(x, y))) for j in range(14)]
+        mat += [(goc + i * 14 + j, goc + i * 14 + (j + 1) % 14, goc + (i + 1) * 14 + (j + 1) % 14, goc + (i + 1) * 14 + j) for i in range(3) for j in range(14)]
+        mat.append(tuple(goc + 42 + j for j in range(14)))
+    me = bpy.data.meshes.new("cay_rau")
+    me.from_pydata(dinh + them, [], mat)
     me.materials.append(vat_lieu_la())
+    me.materials.append(bpy.data.materials["mau_cam"])
     me.shade_smooth()
     lop = me.uv_layers.new(name="UVMap")
-    for lp in me.loops:
-        q, d = divmod(lp.vertex_index, b)
-        i, j = divmod(d, NGANG)
-        lop.uv[lp.index].vector = ((loai_la[q] + 0.03 + 0.94 * j / (NGANG - 1)) / 3, i / (DOC - 1))
+    for i, p in enumerate(me.polygons):
+        p.material_index = int(i >= n_la)
+        if i < n_la:
+            for li, vi in zip(p.loop_indices, p.vertices):
+                q, d = divmod(vi, b)
+                i2, j = divmod(d, NGANG)
+                lop.uv[li].vector = ((LOAI[cac_la[q]["loai"]][0] + 0.03 + 0.94 * j / (NGANG - 1)) / 4, i2 / (DOC - 1))
     o = bpy.data.objects.new("cay_rau", me)
-    o.location = LUONG + Vector((0, 0, Z_DAT))
+    o.location = C + Vector((0, 0, Z_DAT))
     bpy.context.scene.collection.objects.link(o)
     # Các dáng từ rũ (0) tới gần tươi; mỗi lá vươn lên sớm muộn khác nhau
     o.shape_key_add(name="goc")
     for t in (0, 0.2, 0.4, 0.6, 0.8):
         kb = o.shape_key_add(name=f"ru_{int(t * 10)}")
-        dinh = []
-        for c in cac_la:
-            u = max(0, min(1, (t - c["tre"]) / 0.7))
-            dinh += la(c, 1 - u * u * (3 - 2 * u))
-        kb.data.foreach_set("co", [s for p in dinh for s in p])
+        kb.data.foreach_set("co", [s for p in luoi(t) + them for s in p])
         kb.value = 1 if t == 0 else 0
     return o
 
 
-# ---------- Bể nước, ống, vòi, khối điều khiển ----------
+# ---------- Bể nước, máy bơm, ống, vòi ----------
 def be_nuoc():
     k = Khoi("be_nuoc")
-    for x in (-1, 1):                                # chân bể
-        for y in (-1, 1):
-            k.hop("xam", (0.1, 0.1, BE_DAY - 0.1), (x * 0.52, y * 0.52, (BE_DAY - 0.1) / 2), 0.012)
-            k.hop("den", (0.16, 0.16, 0.04), (x * 0.52, y * 0.52, 0.02), 0.008)
-        k.hop("xam", (0.05, 1.04, 0.07), (x * 0.52, 0, 0.38), 0.008)
-        k.hop("xam", (1.04, 0.05, 0.07), (0, x * 0.52, 0.38), 0.008)
-    k.hop("xam", (1.3, 1.3, 0.09), (0, 0, BE_DAY - 0.055), 0.015)
-    z, D = BE_DAY, 0.03
-    R = BE_R
-    k.tien("nhua_trong", [(0, z), (R + D, z), (R + D, z + BE_CAO), (R, z + BE_CAO), (R, z + 0.03), (0, z + 0.03)], canh=56)
-    for h in (0.03, BE_CAO * 0.5, BE_CAO):
-        vanh(k, "vien_kinh", R + D, 0.022, z + h, 56)
-    k.tien("xanh_duong", [(R + 0.07, z + BE_CAO), (R + 0.07, z + BE_CAO + 0.07), (R - 0.1, z + BE_CAO + 0.15), (0.22, z + BE_CAO + 0.2),
-                          (0.22, z + BE_CAO + 0.27), (0.19, z + BE_CAO + 0.29), (0, z + BE_CAO + 0.29)], canh=56)
-    k.tien("xanh_duong", [(0, z + BE_CAO - 0.005), (R + 0.07, z + BE_CAO)], canh=56)
-    for i in range(9):                               # vạch mức nước, số để web ghi
-        a0, dai = -1.28, 0.26 if i % 2 == 0 else 0.15
-        h = z + 0.12 + i * (BE_CAO - 0.24) / 8
-        for j in range(3):
-            a = a0 + dai * (j + 0.5) / 3 / (R + D)
-            k.hop("trang", (dai / 3 + 0.004, 0.012, 0.022), (0, 0, 0), 0,
-                  DAT(((R + D + 0.004) * math.cos(a), (R + D + 0.004) * math.sin(a), h)) @ Matrix.Rotation(a + PI / 2, 4, "Z"))
+    k.hop("gach_he", (2.15, 2.05, BE_DAY - 0.06), (0, 0, (BE_DAY - 0.06) / 2), 0.03, doan=2)
+    k.hop("xam_nhat", (1.95, 1.85, 0.08), (0, 0, BE_DAY - 0.04), 0.02, doan=2)
+    z, R, H = BE_DAY, BE_R, BE_CAO
+    k.tien("nhua_xanh", [(0, z), (R - 0.04, z), (R, z + 0.05), (R, z + H), (R - 0.05, z + H + 0.13), (R - 0.2, z + H + 0.24), (0.34, z + H + 0.31)], canh=56)
+    for h in (0.06, 0.55, 1.1, H - 0.02):            # gân thân bồn
+        vanh(k, "nhua_xanh", R + 0.004, 0.022, z + h, 56)
+    k.tien("xanh_duong", [(0.36, z + H + 0.29), (0.36, z + H + 0.37), (0.4, z + H + 0.38), (0.4, z + H + 0.47), (0.36, z + H + 0.5), (0, z + H + 0.51)], canh=40)
+    # Thước đo mức nước trước thân bồn, số để web ghi
+    goc = 0.42
+    T = Matrix.Rotation(goc, 4, "Z") @ DAT((0, -R - 0.045, 0))
+    h1, h2 = z + 0.14, z + 1.6
+    k.hop("trang", (0.2, 0.05, h2 - h1 + 0.12), (0, 0, (h1 + h2) / 2), 0.022, T, 3)
+    k.hop("xanh_nhat", (0.07, 0.02, h2 - h1), (-0.035, -0.025, (h1 + h2) / 2), 0.008, T, 2)
+    for i in range(11):
+        k.hop("xam", (0.07 if i % 5 == 0 else 0.045, 0.008, 0.012), (0.052, -0.026, h1 + (h2 - h1) * i / 10), 0, T)
+    ong_gap(k, "xam", [(-R + 0.12, 0.05, z + H + 0.14), (-R + 0.12, 0.05, z + H + 0.32), (-R - 0.16, 0.05, z + H + 0.32), (-R - 0.16, 0.05, 0.08), (-1.35, 0.05, 0.08)], 0.045)
     k.xong(BE)
     n = Khoi("nuoc_trong_be")
-    n.tien("nuoc_trong", [(0, 0), (R - 0.012, 0), (R - 0.012, 1), (0, 1)], canh=56)
-    n.bm.verts.ensure_lookup_table()
-    for v in n.bm.verts:
-        v.co.z *= BE_CAO * 0.9
-    return n.xong(BE + Vector((0, 0, BE_DAY + 0.034)))
+    r = R - 0.025
+    n.tien("nuoc_trong", [(0, 0), (r, 0), (r, 1.5), (0, 1.5)], canh=56)
+    return n.xong(BE + Vector((0, 0, BE_DAY + 0.03)))
 
 
-HOP = Vector((-2.42, -0.25, 0))                      # khối điều khiển, đứng trên đường ống
+def may_bom():
+    k = Khoi("may_bom")
+    k.hop("gach_he", (1.15, 0.6, 0.1), (0, 0, 0.05), 0.02, doan=2)
+    k.hop("xam", (0.85, 0.34, 0.05), (0, 0, 0.125), 0.01)
+    X = DAT((-0.38, 0, 0.36)) @ Matrix.Rotation(PI / 2, 4, "Y")
+    k.tien("xanh_duong", [(0, 0), (0.15, 0), (0.185, 0.03), (0.185, 0.42), (0.16, 0.44), (0, 0.44)], canh=36, M=X)
+    for i in range(14):                              # gân tản nhiệt
+        a = 2 * PI * i / 14
+        k.hop("xanh_duong", (0.035, 0.014, 0.34), (0.19, 0, 0.225), 0.003, X @ Matrix.Rotation(a, 4, "Z"))
+    for x in (-0.28, -0.05):
+        k.hop("xam", (0.06, 0.26, 0.1), (x, 0, 0.18), 0.008)
+    k.hop("xam_than", (0.22, 0.18, 0.12), (-0.16, 0, 0.58), 0.02, doan=2)
+    k.tien("xam_nhat", [(0, 0.44), (0.12, 0.44), (0.2, 0.5), (0.2, 0.64), (0.14, 0.7), (0.085, 0.7), (0.085, 0.84), (0, 0.84)], canh=36, M=X)
+    k.tien("xam_nhat", [(0.08, 0.5), (0.08, 0.66), (0.1, 0.66), (0.1, 0.71), (0, 0.71)], (0.19, 0, 0), 24)
+    k.hop("xam_nhat", (0.14, 0.22, 0.1), (0.19, 0, 0.18), 0.01)
+    k.xong(BOM)
 
 
 def voi_tuoi():
+    """Ống chính nằm giữa bốn luống, nối từ máy bơm qua khe giữa hai luống sau."""
     k = Khoi("voi_tuoi")
-    yb = LUONG.y
-    z = 0.62                                         # ống đi trên mặt đất giữa hai hàng rau
-    r = 0.045
-    duong = [(BE.x + 0.3, yb, BE_DAY - 0.1), (BE.x + 0.3, yb, 0.3), (HOP.x, yb, 0.3)]
-    ong(k, "xanh_nhat", (BE.x + 0.3, BE.y - 0.3, BE_DAY - 0.14), (BE.x + 0.3, yb, BE_DAY - 0.14), r)
-    ong(k, "xanh_nhat", (BE.x + 0.3, BE.y - 0.3, BE_DAY + 0.02), (BE.x + 0.3, BE.y - 0.3, BE_DAY - 0.14), r)
-    ong(k, "xanh_nhat", (BE.x + 0.3, yb, BE_DAY - 0.14), duong[1], r)
-    ong(k, "xanh_nhat", duong[1], duong[2], r)
-    x1 = LUONG.x - DX - 0.17
-    ong(k, "xanh_nhat", (HOP.x, yb, z + 0.1), (LUONG.x + VOI_X[-1], yb, z + 0.1), r)
-    for x in (BE.x + 0.3,):
-        for p in ((x, yb, BE_DAY - 0.14), (x, yb, 0.3)):
-            k.tien("xanh_duong", [(0, -0.07), (0.066, -0.06), (0.066, 0.06), (0, 0.07)], p, 20)
-    k.tien("xanh_duong", [(0.068, -0.05), (0.068, 0.05), (0.045, 0.05), (0.045, -0.05), (0.068, -0.05)], canh=20,
-           M=DAT((x1 - 0.02, yb, z + 0.1)) @ Matrix.Rotation(PI / 2, 4, "Y"))
-    for x in VOI_X:
-        x += LUONG.x
-        k.tien("xanh_duong", [(0, -0.075), (0.068, -0.06), (0.068, 0.06), (0.05, 0.075), (0, 0.075)], (x, yb, z + 0.1), 20)
-        ong(k, "xanh_nhat", (x, yb, z + 0.1), (x, yb, Z_VOI - 0.1), 0.032)
-        k.tien("den", [(0.034, -0.12), (0.055, -0.1), (0.055, -0.03), (0.085, 0), (0.085, 0.03), (0.05, 0.06), (0, 0.07)], (x, yb, Z_VOI), 24)
-        k.tien("cam", [(0.088, 0.004), (0.092, 0.015), (0.088, 0.026)], (x, yb, Z_VOI), 24)
-    for x in (-2.05, -0.7, 0.7):                     # cọc đỡ ống
-        k.hop("go_sang", (0.06, 0.13, 0.32), (LUONG.x + x, yb, 0.58), 0.01)
-    k.xong()
 
-    h = Khoi("khoi_dieu_khien")
-    h.hop("xam", (0.5, 0.5, 0.08), (0, 0, 0.04), 0.012)
-    h.hop("trang", (0.42, 0.42, 0.86), (0, 0, 0.51), 0.05, doan=3)
-    h.hop("xanh_la", (0.43, 0.43, 0.07), (0, 0, 0.8), 0.02, doan=2)
-    M = DAT((0, -0.21, 0)) @ xoay_x(PI / 2)
-    h.tien("xam", [(0.085, 0), (0.085, 0.012), (0.066, 0.016), (0.066, 0)], canh=28, M=DAT((0, 0, 0.6)) @ M)
-    h.tien("den_xanh_sang", [(0.064, 0), (0.06, 0.014), (0.03, 0.024), (0, 0.026)], canh=28, M=DAT((0, 0, 0.6)) @ M)
-    for i in range(4):                               # khe thoáng
-        h.hop("xam", (0.22, 0.01, 0.018), (0, -0.21, 0.2 + i * 0.05), 0)
-    h.xong(HOP)
+    def g(a, b, z=Z_ONG):
+        return G @ Vector((a, b, z))
+    r = 0.05
+    ong(k, "xam", g(-2.85, 0), g(2.6, 0), r)
+    for a in (-2.88, 2.62):
+        k.tien("den", [(0, -0.07), (0.066, -0.06), (0.066, 0.06), (0, 0.07)], canh=20, M=G @ DAT((a, 0, Z_ONG)) @ Matrix.Rotation(PI / 2, 4, "Y"))
+    p = BOM
+    ong_gap(k, "xam", [p + Vector((0.19, 0, 0.7)), p + Vector((0.19, 0, 0.86)), p + Vector((0.72, 0, 0.86)), p + Vector((0.72, 0, 0.09)),
+                       (*g(0, 2.35, 0).xy, 0.09), (*g(0, 0.4, 0).xy, 0.09), g(0, 0.16, 0.09), g(0, 0)], r)
+    ong_gap(k, "xam", [BE + Vector((BE_R - 0.05, -0.05, 0.42)), (BE.x + BE_R + 0.2, p.y, 0.42), (p.x - 0.35, p.y, 0.36)], 0.06)
+    k.tien("den", [(0, -0.08), (0.09, -0.07), (0.09, 0.07), (0, 0.08)], canh=20, M=DAT(BE + Vector((BE_R + 0.03, -0.05, 0.42))) @ Matrix.Rotation(PI / 2, 4, "Y"))
+    for a, _ in VOI:
+        x, y, _ = g(a, 0)
+        k.tien("xam_than", [(0, -0.075), (0.075, -0.06), (0.075, 0.06), (0.05, 0.08), (0, 0.08)], (x, y, Z_ONG), 20)
+        ong(k, "xam", (x, y, Z_ONG), (x, y, Z_VOI - 0.1), 0.034)
+        k.tien("xam_than", [(0.05, 0.42), (0.056, 0.43), (0.056, 0.5), (0.05, 0.51)], (x, y, 0), 18)
+        k.tien("xam_than", [(0.036, -0.2), (0.058, -0.17), (0.058, -0.05), (0.095, -0.01), (0.095, 0.025), (0.06, 0.035), (0.05, 0.06), (0, 0.065)], (x, y, Z_VOI), 24)
+        k.tien("xam_nhat", [(0.097, -0.004), (0.101, 0.007), (0.097, 0.018)], (x, y, Z_VOI), 24)
+    for a in (-2.4, -1.05, 1.05, 2.2):               # đế kê ống
+        k.hop("gach_he", (0.1, 0.18, 0.15), (a, 0, 0.075), 0.012, G)
+    k.xong()
 
 
 def tia_nuoc():
     """Mỗi đầu phun một vật, gốc ở đầu phun. Tia uốn xoắn nên khi xoay trông như nước văng ra và rơi xuống."""
     ds = []
-    for so, xv in enumerate(VOI_X, 1):
+    for so, (a_voi, tam) in enumerate(VOI, 1):
         rd = random.Random(so)
         k = Khoi(f"tia_nuoc_{so}")
+        chieu = 1 if so % 2 else -1
 
         def quy_dao(s, a0, xa):
-            r = 0.09 + xa * s
-            a = a0 - (1.15 if so % 2 else -1.15) * s
-            return Vector((r * math.cos(a), r * math.sin(a), 0.015 + 0.75 * s - (0.75 + Z_VOI - 0.56) * s * s))
-        for t in range(16):
-            a0, xa = 2 * PI * t / 16, (0.86, 0.66, 0.92, 0.5)[t % 4] * rd.uniform(0.96, 1.04)
-            n = 9
+            r = 0.1 + (xa - 0.1) * s
+            a = a0 - 0.9 * chieu * s
+            return Vector((r * math.cos(a), r * math.sin(a), 0.01 + 0.95 * s - (0.95 + Z_VOI - Z_DAT - 0.03) * s * s))
+        n_tia = 20 if tam > 1.2 else 15
+        for t in range(n_tia):
+            a0, xa = 2 * PI * t / n_tia, tam * (1, 0.74, 0.9, 0.58)[t % 4] * rd.uniform(0.96, 1)
+            n = 7
             for g in range(n):
                 s1 = (g + (t % 3) / 3) / n
-                s2 = min(1, s1 + 0.085)
+                s2 = min(1, s1 + 0.115)
                 bm, vong = bmesh.new(), []
-                to = 0.013 + 0.007 * s1
-                for i, w in enumerate((0.15, 0.85, 1, 0.2)):
+                to = 0.011 + 0.006 * s1
+                for i, w in enumerate((0.15, 0.9, 0.9, 0.15)):
                     s = s1 + (s2 - s1) * i / 3
                     p, h = quy_dao(s, a0, xa), (quy_dao(s + 0.01, a0, xa) - quy_dao(s, a0, xa)).normalized()
                     b1 = h.orthogonal().normalized() if i == 0 else (b1 - h * b1.dot(h)).normalized()
                     b2 = h.cross(b1)
-                    vong.append([bm.verts.new(p + (b1 * math.cos(q * PI / 2.5) + b2 * math.sin(q * PI / 2.5)) * to * w) for q in range(5)])
+                    vong.append([bm.verts.new(p + (b1 * math.cos(q * PI / 2) + b2 * math.sin(q * PI / 2)) * to * w) for q in range(4)])
                 for u, v in zip(vong, vong[1:]):
-                    for q in range(5):
-                        bm.faces.new((u[q], u[(q + 1) % 5], v[(q + 1) % 5], v[q]))
+                    for q in range(4):
+                        bm.faces.new((u[q], u[(q + 1) % 4], v[(q + 1) % 4], v[q]))
                 bm.faces.new(vong[0][::-1])
                 bm.faces.new(vong[-1])
-                k.them(bm, "nuoc_trong")
-        ds.append(k.xong(LUONG + Vector((xv, 0, Z_VOI))))
+                k.them(bm, "tia_nuoc")
+        ds.append(k.xong(G @ Vector((a_voi, 0, Z_VOI)), 80))
     return ds
 
 
-# ---------- Bảng số liệu, Mặt Trời ----------
+# ---------- Hộp điều khiển, đầu đo, bảng số liệu, Mặt Trời ----------
+def khoi_dieu_khien():
+    k = Khoi("khoi_dieu_khien")
+    k.hop("go", (0.17, 0.15, 2.0), (0, 0, 1.0), 0.015, doan=2)
+    k.dun("go", [(-0.085, 2.0), (0.085, 2.0), (0, 2.08)], 0.15)
+    z = 1.5
+    k.hop("trang", (0.56, 0.24, 0.72), (0, -0.19, z), 0.045, doan=3)
+    k.hop("xam_nhat", (0.03, 0.26, 0.5), (-0.285, -0.19, z), 0.01)
+    k.hop("xanh_la", (0.4, 0.02, 0.5), (0, -0.312, z + 0.03), 0.008)
+    k.hop("kinh", (0.27, 0.014, 0.15), (0, -0.325, z + 0.16), 0.005)
+    k.hop("den_xanh_sang", (0.22, 0.006, 0.02), (0, -0.334, z + 0.16), 0)
+    M = xoay_x(PI / 2)
+    for i, mau in enumerate(("den_xanh_sang", "den_vang_sang", "den_do_tat")):
+        k.tien(mau, [(0.024, 0), (0.02, 0.012), (0, 0.016)], canh=16, M=DAT((-0.09 + i * 0.09, -0.32, z - 0.02)) @ M)
+    for i in range(3):
+        k.hop("trang", (0.24, 0.008, 0.016), (0, -0.324, z - 0.1 - i * 0.04), 0)
+    k.tru("den", 0.03, 0.08, (0.2, -0.19, z + 0.35), 14)
+    k.tien("den", [(0.013, 0), (0.01, 0.42), (0.016, 0.43), (0.016, 0.46), (0, 0.47)], (0.2, -0.19, z + 0.42), 10)
+    for dz in (-0.26, 0.26):
+        k.hop("xam", (0.3, 0.05, 0.05), (0, -0.075, z + dz), 0.006)
+    k.xong((0.35, 3.0, 0))
+
+    k = Khoi("dau_do_do_am")                         # đầu đo độ ẩm: khối kín cắm xuống đất, không có dây
+    for x in (-0.035, 0.035):
+        k.hop("kim_loai", (0.022, 0.012, 0.26), (x, 0, 0.03), 0.003)
+    k.hop("xam_than", (0.15, 0.07, 0.24), (0, 0, 0.27), 0.022, doan=3)
+    k.hop("den_xanh_sang", (0.07, 0.008, 0.035), (0, -0.036, 0.33), 0.002)
+    k.hop("xam_nhat", (0.09, 0.006, 0.012), (0, -0.036, 0.25), 0)
+    a, b = LUONG["xa_lach"]
+    k.xong(G @ Vector((a - 0.72, b - 0.3, Z_DAT)))
+
+
 def bang_so_lieu():
     k = Khoi("bang_so_lieu")
-    for x in (-0.42, 0.42):
-        k.hop("xam", (0.08, 0.08, 1.3), (x, 0.03, 0.65), 0.012)
-        k.hop("xam", (0.2, 0.26, 0.05), (x, 0.03, 0.025), 0.012)
-    M = DAT((0, 0, 1.62)) @ xoay_x(-0.16)
-    k.hop("trang", (1.36, 0.13, 1.06), (0, 0, 0), 0.05, M, 3)
-    k.hop("kinh", (1.2, 0.02, 0.9), (0, -0.062, 0), 0.008, M)
-    for i, z in enumerate((0.28, 0, -0.28)):         # ba dòng: độ ẩm, nắng, bể nước; số liệu để web ghi
-        T = M @ DAT((-0.44, -0.078, z))
+    k.tien("xam", [(0, 0), (0.34, 0), (0.34, 0.05), (0.3, 0.08), (0.14, 0.1), (0.11, 0.14), (0.11, 1.2), (0, 1.2)], canh=32)
+    M = DAT((0, 0, 1.85)) @ xoay_x(-0.1)
+    k.hop("xam_nhat", (2.2, 0.2, 1.35), (0, 0, 0), 0.06, M, 3)
+    k.hop("xam", (2.04, 0.02, 1.19), (0, -0.095, 0), 0.01, M)
+    k.hop("kinh", (1.96, 0.02, 1.11), (0, -0.103, 0), 0.01, M)
+    for i in range(3):                               # biển gỗ phía trên, tên bảng để web ghi
+        k.hop("go_sang", (2.3, 0.14, 0.115), (0, -0.02, 0.76 + i * 0.12), 0.012, M)
+    for b in (-1, 1):
+        k.hop("go", (0.1, 0.17, 0.42), (b * 1.12, -0.02, 0.87), 0.015, M, 2)
+    for i, z in enumerate((0.35, 0, -0.35)):         # ba dòng: độ ẩm đất, mức nước bể, trạng thái; số liệu để web ghi
+        T = M @ DAT((-0.78, -0.12, z))
         if i == 0:
-            k.dun("xanh_nhat", [(0.085 * math.sin(a) * (math.sin(a / 2) ** 1.3), 0.1 * math.cos(a)) for a in np.linspace(0, 2 * PI, 25)[:-1]], 0.014, T)
+            for dx, dz, c in ((-0.03, -0.01, 1.0), (0.1, 0.06, 0.6)):
+                k.dun("xanh_nhat", [(dx + c * 0.1 * math.sin(a) * abs(math.sin(a / 2)) ** 1.3, dz + c * 0.12 * math.cos(a)) for a in np.linspace(0, 2 * PI, 25)[:-1]], 0.014, T)
         elif i == 1:
-            k.dun("vang", [(0.052 * math.cos(a), 0.052 * math.sin(a)) for a in np.linspace(0, 2 * PI, 25)[:-1]], 0.014, T)
-            for j in range(8):
-                k.hop("vang", (0.036, 0.014, 0.016), (0.086, 0, 0), 0, T @ Matrix.Rotation(j * PI / 4, 4, "Y"))
+            for kt, vt in (((0.018, 0.014, 0.2), (-0.09, 0, 0)), ((0.018, 0.014, 0.2), (0.09, 0, 0)), ((0.198, 0.014, 0.018), (0, 0, -0.1))):
+                k.hop("xanh_nhat", kt, vt, 0, T)
+            k.hop("den_xanh_duong", (0.156, 0.012, 0.1), (0, 0, -0.038), 0, T)
         else:
-            for kt, vt in (((0.014, 0.014, 0.16), (-0.07, 0, 0)), ((0.014, 0.014, 0.16), (0.07, 0, 0)), ((0.154, 0.014, 0.014), (0, 0, -0.08))):
-                k.hop("trang", kt, vt, 0, T)
-            k.hop("den_xanh_duong", (0.118, 0.012, 0.08), (0, 0, -0.03), 0, T)
-        k.hop("xam_than", (0.76, 0.012, 0.17), (0.15, -0.074, z), 0.004, M)
-    k.hop("xanh_la", (1.36, 0.15, 0.06), (0, 0, 0.55), 0.015, M, 2)
-    bmesh.ops.transform(k.bm, matrix=Matrix.Rotation(-0.28, 4, "Z"), verts=k.bm.verts)
-    k.xong((3.85, 0.1, 0))
+            for R in (0.07, 0.125, 0.18):            # biểu tượng sóng
+                g = [PI / 4 + PI / 2 * j / 10 for j in range(11)]
+                k.dun("xanh_nhat", [(R * math.cos(a), R * math.sin(a) - 0.09) for a in g] + [((R - 0.024) * math.cos(a), (R - 0.024) * math.sin(a) - 0.09) for a in g[::-1]], 0.014, T)
+            k.dun("xanh_nhat", [(0.022 * math.cos(a), 0.022 * math.sin(a) - 0.08) for a in np.linspace(0, 2 * PI, 13)[:-1]], 0.014, T)
+        k.hop("xam_than", (1.42, 0.01, 0.22), (0.2, -0.115, z), 0.004, M)
+        if i:
+            k.hop("xam", (1.8, 0.008, 0.01), (0, -0.115, z + 0.175), 0, M)
+    bmesh.ops.transform(k.bm, matrix=Matrix.Rotation(-0.18, 4, "Z"), verts=k.bm.verts)
+    k.xong((3.35, 2.75, 0))
 
 
 def mat_troi():
     k = Khoi("mat_troi")
+    R = 0.5                                          # dựng theo cỡ này rồi phóng to ở cuối
     bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=36, v_segments=20, radius=0.5)
+    bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=24, radius=R)
     k.them(bm, "phat_sang")
-    for i in range(12):                              # tia nắng xếp vòng, mặt quay về phía trước
-        M = Matrix.Rotation(i * PI / 6, 4, "Y") @ DAT((0, 0, 0.6))
-        k.tien("vang", [(0, 0), (0.085, 0.01), (0.06, 0.1), (0, 0.3 if i % 2 else 0.2)], canh=14, M=M)
-    k.xong((3.1, 2.3, 4.3))
+    for i in range(12):                              # tia nắng hình tam giác, to nhỏ xen kẽ
+        h, w = (0.27, 0.13) if i % 2 == 0 else (0.18, 0.1)
+        bm = bmesh.new()
+        ds = [bm.verts.new(p) for p in ((-w, 0, 0.47), (0, -0.09, 0.47), (w, 0, 0.47), (0, 0.09, 0.47), (0, 0, 0.5 + h))]
+        for a, b in ((0, 1), (1, 2), (2, 3), (3, 0)):
+            bm.faces.new((ds[a], ds[b], ds[4]))
+        bm.faces.new(ds[3::-1])
+        k.them(bm, "vang", Matrix.Rotation(i * PI / 6, 4, "Y"))
+
+    def tren_mat(x, z, nho=0.0):
+        return Vector((x, -math.sqrt(R * R - x * x - z * z) - nho, z))
+
+    def net(mau, diem, r):
+        for p, q in zip(diem, diem[1:]):
+            ong(k, mau, tren_mat(*p), tren_mat(*q), r, 10)
+    for b in (-1, 1):                                # mắt cười, má hồng
+        net("nau", [(b * 0.17 + 0.07 * math.cos(a), 0.07 + 0.07 * math.sin(a)) for a in np.linspace(0.15, PI - 0.15, 9)], 0.016)
+        p = tren_mat(b * 0.29, -0.06, -0.004)
+        k.tien("cam", [(0.055, 0), (0.045, 0.008), (0, 0.011)], canh=20, M=DAT(p) @ p.to_track_quat("Z", "Y").to_matrix().to_4x4())
+    # Miệng cười: mảng bám theo mặt cầu
+    bm, n, m = bmesh.new(), 14, 5
+    luoi = []
+    for i in range(n + 1):
+        x = -0.13 + 0.26 * i / n
+        day = -0.05 - 0.125 * math.sqrt(max(0, 1 - (x / 0.13) ** 2))
+        luoi.append([bm.verts.new(tren_mat(x, -0.05 + (day + 0.05) * j / m - 0.0005 * j, 0.006)) for j in range(m + 1)])
+    for a, b in zip(luoi, luoi[1:]):
+        for j in range(m):
+            bm.faces.new((a[j], b[j], b[j + 1], a[j + 1]))
+    k.them(bm, "nau")
+    k.bm.faces.ensure_lookup_table()
+    bmesh.ops.reverse_faces(k.bm, faces=[f for f in k.bm.faces[-n * m:] if f.normal.y > 0])
+    bmesh.ops.scale(k.bm, vec=(1.3,) * 3, verts=k.bm.verts)
+    k.xong((-0.75, 3.3, 3.95))
 
 
 # ---------- Hoạt ảnh tuoi_nuoc ----------
@@ -482,14 +723,16 @@ def hoat_anh(uot, cay, nuoc, tia):
 
 
 def dung():
-    for ten in ("nhua_trong", "vien_kinh", "nuoc_trong", "nuoc_loc"):
+    for ten in ("nhua_xanh", "nuoc_trong", "tia_nuoc"):
         bpy.data.materials["mau_" + ten].use_backface_culling = True
     san_vuon()
     uot = luong()
     cay = rau()
     nuoc = be_nuoc()
+    may_bom()
     voi_tuoi()
     tia = tia_nuoc()
+    khoi_dieu_khien()
     bang_so_lieu()
     mat_troi()
     hoat_anh(uot, cay, nuoc, tia)
