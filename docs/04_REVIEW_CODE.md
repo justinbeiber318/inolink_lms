@@ -57,6 +57,8 @@ Chưa kiểm tra được: ...
 | 30/12/2026 | L3-06 (xem lại) | Huy (Claude chạy hộ, Huy đã chốt) | Đạt | 0 |
 | 30/12/2026 | L6-06 (xem lại) | Huy (Claude chạy hộ, chờ Huy tự xem hình) | Đạt | 0 |
 | 30/12/2026 | L4-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
+| 30/12/2026 | L7-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
+| 30/12/2026 | L9-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
 
 ### L1-05 – Lớp 1, 30/12/2026
 - **[Chặn]** `web-tho/models/lop1.glb`, `ban_nho` – bạn nhỏ trượt qua đường, chân tay không cử động, cũng không quay đầu nhìn hai bên. Kênh `weights` trong GLB chỉ có 2 khung, toàn số 0, dù `lop1.blend` có đủ keyframe. Do chế độ `NLA_TRACKS` trong `tools/xuat_glb.py` không xuất được shape key. Đã thử đổi thành `export_animation_mode="ACTIONS", export_merge_animation="NLA_TRACK"`: ra đủ 258 khung; lớp 1, 2, 3 vẫn đủ tên hoạt ảnh và báo ĐẠT.
@@ -147,6 +149,15 @@ Kết luận: **Cần sửa**. Không có lỗi Chặn, nhưng Huy đã tự xem
 Đã kiểm tra: `kiem_tra_glb.py` ĐẠT; đủ 6 thành phần, mỗi thành phần một vật thể; thứ tự lớp từ ngoài vào đúng (thành → màng → tế bào chất); `thao_roi` tách theo tầng rồi về đúng chỗ cũ, các lớp không xuyên nhau ngoài chỗ chạm nhẹ đã ghi; phát lượt hai vẫn đúng; nhìn trên, dưới, các phía không thủng; cao nhất khoảng 6 m, nằm trong khung 10 m; console không có lỗi đỏ; `dung_lop6.py` chạy lại ra hình giống hệt (chỉ khác thứ tự tam giác trong file); không dùng model tải về; không có đường dẫn máy cá nhân.
 Chưa kiểm tra được: nhìn trên máy chiếu.
 
+### L7-05 – Lớp 7, 30/12/2026
+Kết luận: **Đạt**, không có lỗi Chặn.
+- **[Nên sửa]** `vung_song_gap_vat` (`blender/lop-7/dung_lop7.py:426`, `khung_tai(c - 0.5)`) – xe rẽ thì vùng sóng quay theo, không còn chạm vật cản, nhưng vẫn giữ màu cam thêm khoảng 1 giây trong lúc quét vào khoảng trống (chạm vật tới khung 39, 131, 217; tắt ở khung 63, 154, 241). Học sinh dễ hiểu nhầm là đường trống mà xe vẫn báo có vật, trái với ý "sóng đổi màu khi gặp vật". Cách sửa: khi vùng quét hết chạm vật thì chuyển lại `vung_song` màu xanh, hoặc tắt sóng ngay lúc đó.
+- **[Góp ý]** Sóng xanh chỉ hiện đủ cỡ khoảng 0,3 giây trước khi đổi sang cam, khó kịp thấy. Cho hiện sớm hơn, hoặc để sóng xanh quét suốt đường.
+- **[Góp ý]** Hoạt ảnh dài 12,6 giây, hướng dẫn là 3–10 giây. Lí do hợp lí (tránh đủ 3 chỗ), giữ được nếu cả hai đồng ý.
+
+Đã kiểm tra: `kiem_tra_glb.py` ĐẠT (27.238 tam giác, 1,51 MB); đủ vật thể và hoạt ảnh `chay_ne_vat_can` đúng tên; cảnh nằm trong khung 10 m; xe giảm tốc khi gặp vật (từ khoảng 3,1 xuống 1,5 m/giây), tránh cả 3 chỗ, không chạm vật cản nào (gần nhất 28 cm), về qua đích rồi dừng; tâm bánh đúng chỗ, bánh trước bẻ lái, góc quay khớp quãng đường; vệt đường dài dần theo xe; phát lượt hai vẫn đúng từ đầu; nhìn các phía và từ trên không thủng; console chỉ báo thiếu favicon; `dung_lop7.py` chạy lại ra kết quả giống hệt; không có đường dẫn máy cá nhân; có ghi nguồn và hiện tên tác giả xe; không có chữ, linh kiện hay mạch điện.
+Chưa kiểm tra được: nhìn trên máy chiếu.
+
 ### L8-05 – Lớp 8, 30/12/2026
 Kết luận: **Đạt**, không có lỗi Chặn.
 - **[Nên sửa]** `vach_do` (`blender/lop-8/dung_lop8.py`, hàm `vach_do`) – đầu phải của thước thò ra ngoài mép bãi khoảng 20 cm, lơ lửng, thấy ngay ở góc nhìn mặc định. Thước kéo tới x = 5,16 m, bãi ở chỗ đó chỉ tới khoảng 4,9 m. Thu ngắn mỗi ô hoặc nới góc bãi, miễn là vạch đỏ thứ 20 vẫn thẳng hàng với bia.
@@ -161,3 +172,12 @@ Kết luận: **Đạt**, không có lỗi Chặn.
 
 Đã kiểm tra: `kiem_tra_glb.py` ĐẠT; đủ 8 vật thể, đối chiếu ảnh minh họa; trục quay nằm giữa tay đòn, tâm quay của tay đòn, thùng và dây đều đúng chỗ; đối trọng rơi thì đầu dài vung lên, đạn bay theo đường cong, trúng tâm bia ở khung 157, bật ra rồi lăn dừng; thùng không chạm khung, đạn không xuyên tay đòn hay bia; phát lượt hai vẫn đúng; nhìn trên, dưới, trước, sau không thủng; console không có lỗi đỏ; `dung_lop8.py` chạy lại ra file GLB giống hệt từng byte; đích là bia, không có hình người hay con vật; không có linh kiện, không có đường dẫn máy cá nhân.
 Chưa kiểm tra được: nhìn trên máy chiếu; so màu trực tiếp với Blender.
+
+### L9-05 – Lớp 9, 30/12/2026
+Kết luận: **Đạt**, không có lỗi Chặn.
+- **[Nên sửa]** `be_nuoc` (`blender/lop-9/dung_lop9.py:452`) – cột xanh trên thước đo trước bể luôn đầy tới vạch trên cùng, trong khi `nuoc_trong_be` vơi còn khoảng một nửa. Thước báo sai mực nước, mà theo dõi mực nước là ý chính của bài. Cách sửa: bỏ cột xanh, để thước trống cho thấy nước phía sau; hoặc tách cột thành vật riêng (ví dụ `cot_muc_nuoc`) và thu ngắn cùng lúc với nước, nhớ thêm tên vào `danh_sach_vat_the.json`.
+- **[Góp ý]** Nhìn gần, phần vai bể trong tới mức nắp xanh trông như lơ lửng. Tăng nhẹ độ đục của `nhua_xanh` là đủ.
+- **[Góp ý]** Rau rũ vẫn xanh tươi, riêng bắp cải lúc khô chỉ hơi xòe lá nên khó nhận ra là đang thiếu nước. Cho bắp cải rũ nhiều hơn ở vòng lá ngoài.
+
+Đã kiểm tra: `kiem_tra_glb.py` ĐẠT (99.876 tam giác, 4,87 MB, sát trần cả hai mức); đủ vật thể và hoạt ảnh `tuoi_nuoc` (9,25 giây) đúng tên; cảnh nằm trong khung 10 m; tia nước hiện, đất sẫm dần từ gần vòi ra xa, nước trong bể vơi, rau vươn lên, tia nước tắt; phát lượt hai vẫn đúng từ đầu; nhìn các phía và từ trên không thủng (`bau_troi` nhìn từ sau thì trong suốt, đúng chủ ý); console chỉ báo thiếu favicon; `dung_lop9.py` chạy lại ra kết quả giống hệt; không có đường dẫn máy cá nhân; không dùng model tải về; máy bơm, hộp điều khiển là khối kín, không có dây hay mạch điện.
+Chưa kiểm tra được: nhìn trên máy chiếu; `dau_do_do_am` không có trong đặc tả, cần người phụ trách nội dung duyệt.
