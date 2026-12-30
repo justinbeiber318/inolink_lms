@@ -1,6 +1,6 @@
 # Phong cách mô hình
 
-Kiểu **mô hình sa bàn**: hình gọn, cạnh sắc, đủ chi tiết để giống đồ thật, mỗi chất liệu nhìn ra chất liệu đó. Dùng chung cho cả 9 bài, xem lại một lần sau khi duyệt bài mẫu lớp 4 (L4-07).
+Kiểu **mô hình sa bàn**: hình gọn, cạnh sắc, đủ chi tiết để giống đồ thật, mỗi chất liệu nhìn ra chất liệu đó. Dùng chung cho cả 9 bài, xem lại một lần sau khi duyệt bài mẫu lớp 1 (L1-07).
 
 ![Ảnh mẫu phong cách](phong_cach.png)
 
@@ -9,9 +9,9 @@ Kiểu **mô hình sa bàn**: hình gọn, cạnh sắc, đủ chi tiết để 
 2. **Cạnh sắc:** Bevel 2 đoạn, rộng 0,5–2 cm với vật cỡ 1–3 m, bật Harden Normals. Chỉ thân xe và vật vốn bo tròn mới tới 3 cm.
 3. **Chi tiết vừa đủ:** mỗi vật chính có 3–6 chi tiết giúp nhận ra nó, ví dụ khung cửa sổ, hàng ngói, đèn xe, mâm, tay nắm. Đứng xa không thấy thì bỏ.
 4. **Khác chất liệu:** chọn vật liệu theo chất thật. Sơn bóng, kính, kim loại đặt cạnh cỏ, gỗ, đất nhám.
-5. **Tán lá, đá:** khối đa diện mặt phẳng (Shade Flat), 2 tông màu. Các vật còn lại làm mượt theo góc 30–35°.
+5. **Tán lá:** nhiều lá nhỏ phủ quanh khối tròn, 2 tông màu, như cây trong `blender/lop-1/lop1.blend`. Đá thì để mặt phẳng (Shade Flat). Các vật còn lại làm mượt theo góc 30–35°.
 6. **Vật tròn:** 48 cạnh cho vật chính, 10–24 cạnh cho vật nhỏ.
-7. Màu phẳng, không dùng ảnh texture, trừ khi bài thật sự cần (ví dụ hoa văn trống đồng).
+7. Màu phẳng, không dùng ảnh texture, trừ model tải về và khi bài thật sự cần (ví dụ hoa văn trống đồng). Ảnh để JPEG, tối đa 1024 px, chi tiết phụ 512 px.
 8. Vật chứa trong suốt có thành dày thật, nước nằm lọt bên trong, không trùng mặt với thành.
 
 **Tránh kiểu đất sét:** mọi vật cùng độ nhám, cạnh bo to tròn, khối trơn không chi tiết, ánh sáng phẳng không có bóng.
@@ -51,6 +51,15 @@ Vật liệu có sẵn trong `blender/mau/mau.blend`. Chọn theo tên, không t
 | `mau_nhua_trong` | #E4F3FA | 0.05 | Chai, cốc | độ đục 0.14 |
 | `mau_nuoc_trong` | #1E90E8 | 0.05 | Nước sạch, vùng sóng | độ đục 0.65 |
 | `mau_nuoc_duc` | #6E4510 | 0.3 | Nước đục | độ đục 0.96 |
+| `mau_den_do_tat` | #5C1B20 | 0.3 | Kính đèn đỏ khi tắt |  |
+| `mau_den_vang_tat` | #5E4614 | 0.3 | Kính đèn vàng khi tắt |  |
+| `mau_den_xanh_tat` | #154A2B | 0.3 | Kính đèn xanh khi tắt |  |
+| `mau_den_do_sang` | #FF2B2B | 0.3 | Kính đèn đỏ khi sáng | phát sáng 0.9 |
+| `mau_den_vang_sang` | #FFB400 | 0.3 | Kính đèn vàng khi sáng | phát sáng 0.9 |
+| `mau_den_xanh_sang` | #19D65C | 0.3 | Kính đèn xanh khi sáng | phát sáng 0.9 |
+| `mau_tuong_vang` | #F3CB74 | 0.9 | Tường trường học |  |
+| `mau_xanh_son` | #3F7FAE | 0.45 | Cửa, hàng rào, cổng |  |
+| `mau_gach_he` | #C9C3B8 | 0.9 | Gạch vỉa hè, bậc thềm |  |
 
 ## Lưu ý
 - **Ánh sáng trên web:** kính, sơn và kim loại cần có môi trường để phản chiếu. Web phải đặt environment map (three.js: `RoomEnvironment`) và một đèn nắng có bóng đổ. Thiếu thì kim loại bị đen, hình bị phẳng.

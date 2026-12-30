@@ -16,11 +16,11 @@
 ## 9 bài
 | Lớp | Bài | Nền tảng | Loại | Độ khó | Đợt |
 |---|---|---|---|---|---|
-| 4 | Bình lọc nước cho bể cá | Chế tạo và thí nghiệm | Chính khóa | Vừa | 1 (bài mẫu) |
+| 1 | Con đường đến trường an toàn | Chế tạo và thí nghiệm | Chính khóa | Vừa | 1 (bài mẫu) |
 | 3 | Hệ Mặt Trời bao la | Chế tạo và thí nghiệm | Chính khóa | Dễ | 2 |
 | 5 | Trống đồng Đông Sơn thu nhỏ | Thiết kế và in 3D | Tăng cường | Dễ | 2 |
 | 6 | Mô hình tế bào thực vật | Chế tạo và thí nghiệm | Chính khóa | Dễ | 2 |
-| 1 | Con đường đến trường an toàn | Chế tạo và thí nghiệm | Chính khóa | Vừa | 3 |
+| 4 | Bình lọc nước cho bể cá | Chế tạo và thí nghiệm | Chính khóa | Vừa | 3 |
 | 2 | Xe cứu hỏa và xe cứu thương | Robotics | Chính khóa | Vừa | 3 |
 | 9 | Vườn rau IoT | Điện, điện tử, IoT | Tăng cường | Vừa | 3 |
 | 7 | Xe tự lái tránh vật cản | Robotics | Tăng cường | Khó | 4 |
@@ -55,7 +55,7 @@ stem-3d/
 
 ## Hai vai trò
 Cả hai cùng dựng Blender, mỗi người phụ trách trọn bài và review bài của người kia.
-- **Người 1 (Huy):** lớp 4 (bài mẫu), 3, 1, 9, 7.
+- **Người 1 (Huy):** lớp 1 (bài mẫu), 3, 4, 9, 7.
 - **Người 2:** web thô, lớp 5, 6, 2, 8.
 
 ## Xong giai đoạn 1 khi

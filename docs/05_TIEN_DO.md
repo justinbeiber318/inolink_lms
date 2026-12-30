@@ -3,8 +3,8 @@
 Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạng thái từng việc nhỏ xem trong `Chia_viec_2_nguoi.xlsx`.
 
 ## Đang ở đâu
-- **Đợt hiện tại:** Chuẩn bị
-- **Việc tiếp theo:** CB-02 (chờ người 2 tải thử repo), duyệt CB-04
+- **Đợt hiện tại:** Đợt 1, bài mẫu lớp 1
+- **Việc tiếp theo:** CB-02 (chờ người 2 tải thử repo), duyệt CB-04, duyệt hình lớp 1 rồi làm hoạt ảnh L1-03
 - **Cập nhật lần cuối:** 30/12/2026
 
 ## Mốc từng bài
@@ -12,11 +12,11 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 
 | Đợt | Bài | Đặc tả chốt | Khối thô | Mô hình đẹp | Hoạt ảnh | Review đạt | Nội dung duyệt |
 |---|---|---|---|---|---|---|---|
-| 1 | Lớp 4 – Bình lọc nước | | | | | | |
+| 1 | Lớp 1 – Đường đến trường (bài mẫu) | | x | | | | |
 | 2 | Lớp 3 – Hệ Mặt Trời | | | | | | |
 | 2 | Lớp 5 – Trống đồng | | | | | | |
 | 2 | Lớp 6 – Tế bào thực vật | | | | | | |
-| 3 | Lớp 1 – Đường đến trường | | | | | | |
+| 3 | Lớp 4 – Bình lọc nước | | | | | | |
 | 3 | Lớp 2 – Xe cứu hỏa, cứu thương | | | | | | |
 | 3 | Lớp 9 – Vườn rau IoT | | | | | | |
 | 4 | Lớp 7 – Xe tránh vật cản | | | | | | |
@@ -46,6 +46,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 | 30/12/2026 | Mô hình dựng bằng Blender |
 | 30/12/2026 | Dùng Blender 5.3 cho cả hai máy |
 | 30/12/2026 | Huy là Người 1 |
+| 30/12/2026 | Đổi bài mẫu từ lớp 4 sang lớp 1 |
 | 30/12/2026 | Vật khó dựng đẹp thì dùng model miễn phí (CC0, CC-BY). Ảnh tham khảo để trong `docs/hinh-minh-hoa/` |
 | 30/12/2026 | Làm hệ quả trước, chưa làm linh kiện |
 | 30/12/2026 | Xong mô hình 3D là ưu tiên số 1. Web chỉ làm thô để xem mô hình, sau làm lại web rồi đưa mô hình vào |
@@ -54,6 +55,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 Mỗi phiên thêm một dòng lên đầu.
 | Ngày | Người | Mã việc | Đã xong | Còn dở, lưu ý |
 |---|---|---|---|---|
+| 30/12/2026 | Huy | L1-01, L1-02 | Dựng xong hình lớp 1 theo `hinh-minh-hoa/lop1.png`, GLB nháp đạt kiểm tra `--nhap` (79.852 tam giác, 4,46 MB) | Chờ duyệt hình. Chưa có hoạt ảnh. Chữ trên cổng để web làm. Thêm 4 bánh xe vào danh sách vật thể, cần báo Người 2 |
 | 30/12/2026 | Huy | CB-04 | Bảng 30 vật liệu trong `mau.blend`, `06_PHONG_CACH.md`, ảnh mẫu `phong_cach.png` | Đã làm lại vì bản đầu giống đất sét. Chờ cả hai xem ảnh và duyệt. Rules mục 2.6 thêm độ trong suốt vì lớp 4 cần chai và nước |
 | 30/12/2026 | Huy | CB-01 | Chốt Blender 5.3, tạo `blender/mau/mau.blend` | Người 2 cần cài Blender 5.3. Bài mới: mở file mẫu rồi Save As |
 | 30/12/2026 | Claude | CB-02, CB-05 (một phần) | Sửa `xuat_glb.py`, `kiem_tra_glb.py`; thêm vật thể còn thiếu cho lớp 2, 3, 7, 8, 9; đưa dự án lên git | Báo người còn lại về tên mới và nhờ tải thử repo. Lớp 4 chưa chốt cách thể hiện nước đổi độ trong |

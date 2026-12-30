@@ -1,7 +1,7 @@
 {
   "_gioi_han": {"tam_giac": 100000, "dung_luong_mb": 5},
   "lop1": {
-    "vat_the": ["mat_duong", "vach_qua_duong", "cot_den", "den_do", "den_vang", "den_xanh", "o_to", "ban_nho", "truong_hoc", "bien_bao", "den_do_sang", "den_vang_sang", "den_xanh_sang"],
+    "vat_the": ["mat_duong", "vach_qua_duong", "cot_den", "den_do", "den_vang", "den_xanh", "o_to", "o_to_banh_truoc_trai", "o_to_banh_truoc_phai", "o_to_banh_sau_trai", "o_to_banh_sau_phai", "ban_nho", "truong_hoc", "bien_bao", "den_do_sang", "den_vang_sang", "den_xanh_sang"],
     "hoat_anh": ["qua_duong"]
   },
   "lop2": {

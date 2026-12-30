@@ -4,7 +4,7 @@
 1. Làm đúng đặc tả của bài. Ý tưởng thêm ghi vào mục "Để sau" trong `05_TIEN_DO.md`.
 2. Hệ quả trước, linh kiện sau. Bộ phận kĩ thuật chỉ là khối kín.
 3. **Ưu tiên số 1 là xong mô hình 3D.** Web chỉ là trang thô để xem mô hình; sẽ làm lại web sau.
-4. Bài mẫu lớp 4 chưa duyệt thì chưa làm bài khác.
+4. Bài mẫu lớp 1 chưa duyệt thì chưa làm bài khác.
 
 ## 2. Blender
 1. Cả hai dùng cùng một phiên bản đã ghi trong Tổng quan.
