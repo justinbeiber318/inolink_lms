@@ -24,3 +24,4 @@ Web hiện chỉ là **trang thô để xem mô hình**. Web chính thức sẽ 
 - Chỗ nào trong cảnh nên tự chuyển động (khói bay, lửa cháy…) mà đặc tả không có hoạt ảnh thì ghi vào `docs/07_CHUYEN_DONG_LAM_SAU.md`, để sau làm.
 - Đặc tả thiếu hoặc mâu thuẫn thì hỏi, không tự bịa kiến thức.
 - Xong việc: chạy phần kiểm tra trong skill, rồi cập nhật `docs/05_TIEN_DO.md`.
+- Xong mỗi nhiệm vụ thì commit và push lên git ngay, không cần hỏi lại (Rules mục 5.8).

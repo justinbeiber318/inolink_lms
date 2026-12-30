@@ -40,3 +40,4 @@
 5. File `.blend`, `.glb`, ảnh texture dùng Git LFS.
 6. Người viết không tự duyệt việc của mình.
 7. Vướng quá nửa ngày thì ghi vào "Đang vướng" và nhắn ngay.
+8. **Xong mỗi nhiệm vụ là commit và push lên git ngay**, không để dồn. Trước khi push: kiểm tra đạt, cập nhật tài liệu, `git fetch` xem người kia có đẩy gì mới không; có thì gộp và giữ phần của cả hai.
