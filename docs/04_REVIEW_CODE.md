@@ -50,6 +50,7 @@ Chưa kiểm tra được: ...
 | 30/12/2026 | L3-05 | Huy (Claude chạy hộ, chờ Huy tự xem lại) | Đạt | 0 |
 | 30/12/2026 | L5-05 | Huy (Claude chạy hộ, chờ Huy tự xem lại) | Đạt | 0 |
 | 30/12/2026 | L6-05 | Huy (Claude chạy hộ) | Cần sửa | 0 |
+| 30/12/2026 | L2-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
 | 30/12/2026 | L8-05 | Huy (Claude chạy hộ, chờ Huy tự xem lại) | Đạt | 0 |
 
 ### L1-05 – Lớp 1, 30/12/2026
@@ -63,6 +64,17 @@ Chưa kiểm tra được: ...
 
 Đã kiểm tra: đủ vật thể, `kiem_tra_glb.py` ĐẠT, nhìn đủ bốn phía và từ trên xuống không thấy thủng hay nhấp nháy, console không có lỗi của trang, đèn đổi xanh → vàng → đỏ, xe dừng trước vạch, bạn nhỏ chỉ đi khi đèn đỏ, lặp lại vẫn đúng từ đầu, `dung_lop1.py` chạy lại được, không có linh kiện hay mạch điện.
 Chưa kiểm tra được: nhìn trên máy chiếu; so màu trực tiếp với Blender; chạy lại `hoat_anh_lop1.py`.
+
+### L2-05 – Lớp 2, 30/12/2026
+Kết luận: **Đạt**, không có lỗi Chặn.
+- **[Nên sửa]** `thang`, `cuu_hoa_than` (`blender/lop-2/dung_lop2.py:175` và hàm `goc_thang`) – cuối `cuu_hoa_chay`, thang xoay ngang 48° về phía nhà cháy, còn hai má đỡ màu vàng và chốt bản lề nằm trong `cuu_hoa_than` nên đứng yên. Trục thang tuột khỏi chốt, thân thang cắt qua má đỡ. Thấy rõ khi phóng to nóc xe từ giây 7,5 tới hết. Cách sửa: tách mâm xoay và má đỡ thành vật riêng (ví dụ `mam_xoay`, làm cha của `thang`), cho vật này xoay ngang còn `thang` chỉ nâng; hoặc bỏ xoay ngang, chỉ nâng thang rồi chỉnh lại điểm đầu của `tia_nuoc_1`.
+- **[Góp ý]** Đuôi xe cứu thương sau khi ghép còn khe khoảng 10 cm giữa mép dưới `cuu_thuong_cua_sau` và cản sau, nhìn từ phía sau thấy xuyên gầm.
+- **[Góp ý]** `hoi_nuoc_1`, `hoi_nuoc_2` là các quả cầu trắng đục, nhìn gần giống bông gòn hơn hơi nước. Cho hơi trong hoặc gồ ghề như cột khói thì dễ nhận hơn.
+- **[Góp ý]** Ở góc nhìn mặc định trên web, xe cứu thương che gần hết xe cứu hỏa, nên lúc phát `ghep_cuu_hoa` khó đếm đủ 4 bánh. Nhìn thẳng từ phía trước thì không bị che. Đặt góc nhìn riêng cho lớp 2 trên web là đủ, không cần sửa mô hình (phần web, Người 2 làm).
+- **[Góp ý]** `cuu_hoa_chay` dài 11,8 giây, hướng dẫn là 3–10 giây. Lí do hợp lí (chạy tới nơi rồi mới dập lửa), giữ được nếu cả hai đồng ý.
+
+Đã kiểm tra: `kiem_tra_glb.py` ĐẠT (98.404 tam giác, 3,53 MB); đủ vật thể và 5 hoạt ảnh đúng tên; cảnh nằm trong khung 10 m; bánh xe quay đúng chiều, khớp quãng đường; hai xe không chạm nhau, không chạm nhà, cây, người suốt 5 hoạt ảnh; hai tia nước tới đúng chỗ cháy, lửa tắt trước, khói tan sau; phát lượt hai vẫn đúng từ đầu; nhìn các phía và từ trên không thủng; console không có lỗi của trang; `dung_lop2.py` chạy lại ra hình và hoạt ảnh giống hệt; không có đường dẫn máy cá nhân; có ghi nguồn và hiện tên tác giả phần đầu nhân vật; không có chữ, linh kiện hay mạch điện.
+Chưa kiểm tra được: nhìn trên máy chiếu.
 
 ### L3-05 – Lớp 3, 30/12/2026
 Kết luận: **Đạt**, không có lỗi Chặn.
