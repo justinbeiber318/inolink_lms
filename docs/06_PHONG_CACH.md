@@ -69,6 +69,7 @@ Vật liệu có sẵn trong `blender/mau/mau.blend`. Chọn theo tên, không t
 | `mau_nuoc_loc` | #5DBBF2 | 0.05 | Nước đã lọc, trong hơn | độ đục 0.55 |
 | `mau_dong_sang` | #D9A560 | 0.38 | Hoa văn nổi trên trống đồng | kim loại 0.6 |
 | `mau_go_sang` | #D8A56A | 0.6 | Mặt bàn gỗ sáng |  |
+| `mau_go_nhat` | #D3B48E | 0.6 | Mặt bàn gỗ nhạt, lớp 7 |  |
 | `mau_vien_kinh` | #CFEAF7 | 0.05 | Viền miệng cốc, chai, vệt bóng | độ đục 0.5 |
 | `mau_den_xanh_duong` | #1F7BFF | 0.3 | Đèn ưu tiên của xe cứu hỏa, cứu thương | phát sáng 0.8 |
 
