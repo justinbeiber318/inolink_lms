@@ -56,6 +56,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 Mỗi phiên thêm một dòng lên đầu.
 | Ngày | Người | Mã việc | Đã xong | Còn dở, lưu ý |
 |---|---|---|---|---|
+| 30/12/2026 | Người 2 | Web thô, lớp 2 | Đặt góc nhìn riêng cho lớp 2 để hai xe không che nhau. Đã xem cả 5 hoạt ảnh trên web thô, góc nhìn các lớp khác không đổi | Chỉ sửa `web-tho/index.html` (`GOC_NHIN`, thêm tham số `ngang`), mô hình không đổi. Cuối `cuu_thuong_chay` đầu thang cứu hỏa còn chắn một chút đầu xe cứu thương |
 | 30/12/2026 | Người 2 | L2-06 (xem lại) | Xem lại giá đỡ thang lớp 2 Huy đã sửa: Đạt, thang và má đỡ xoay cùng nhau, không còn tuột chốt. Chi tiết trong `04_REVIEW_CODE.md` | Người 2 tự mở web thô xem lại rồi chốt. Bốn Góp ý của L2-05 vẫn còn |
 | 30/12/2026 | Người 2 | L1-06 (xem lại) | Xem lại lớp 1 Huy đã sửa: Đạt, các lỗi của L1-05 đã hết, đèn đi bộ mới chạy đúng thứ tự. Chi tiết trong `04_REVIEW_CODE.md` | Người 2 tự mở web thô xem lại rồi chốt, sau đó hai người duyệt bài mẫu (L1-07). Còn 2 Góp ý, sửa hay không tùy Huy; lớp 1 sát trần 5 MB |
 | 30/12/2026 | Người 2 | L6-06 | Sửa hai lỗi Huy ghi khi xem lại lớp 6: không bào xanh dương rõ hơn; ô khoét phía trước lõm vào, thấy lục lạp, ti thể, lưới nội chất bên trong. ĐẠT, 99.432 tam giác, 4,91 MB. Tên vật thể và `thao_roi` không đổi, đã xem trên web thô | Huy xem lại hình rồi chốt. **Sát trần cả hai mức**, muốn thêm gì phải bớt chỗ khác. Ti thể, lưới nội chất vẫn chờ người phụ trách nội dung duyệt |
