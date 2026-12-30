@@ -50,6 +50,7 @@ Chưa kiểm tra được: ...
 | 30/12/2026 | L3-05 | Huy (Claude chạy hộ, chờ Huy tự xem lại) | Đạt | 0 |
 | 30/12/2026 | L5-05 | Huy (Claude chạy hộ, chờ Huy tự xem lại) | Đạt | 0 |
 | 30/12/2026 | L6-05 | Huy (Claude chạy hộ) | Cần sửa | 0 |
+| 30/12/2026 | L2-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
 | 30/12/2026 | L8-05 | Huy (Claude chạy hộ, chờ Huy tự xem lại) | Đạt | 0 |
 | 30/12/2026 | L3-06 (xem lại) | Huy (Claude chạy hộ, chờ Huy tự xem lại) | Đạt | 0 |
 | 30/12/2026 | L6-06 (xem lại) | Huy (Claude chạy hộ, chờ Huy tự xem hình) | Đạt | 0 |
@@ -65,6 +66,17 @@ Chưa kiểm tra được: ...
 
 Đã kiểm tra: đủ vật thể, `kiem_tra_glb.py` ĐẠT, nhìn đủ bốn phía và từ trên xuống không thấy thủng hay nhấp nháy, console không có lỗi của trang, đèn đổi xanh → vàng → đỏ, xe dừng trước vạch, bạn nhỏ chỉ đi khi đèn đỏ, lặp lại vẫn đúng từ đầu, `dung_lop1.py` chạy lại được, không có linh kiện hay mạch điện.
 Chưa kiểm tra được: nhìn trên máy chiếu; so màu trực tiếp với Blender; chạy lại `hoat_anh_lop1.py`.
+
+### L2-05 – Lớp 2, 30/12/2026
+Kết luận: **Đạt**, không có lỗi Chặn.
+- **[Nên sửa]** `thang`, `cuu_hoa_than` (`blender/lop-2/dung_lop2.py:175` và hàm `goc_thang`) – cuối `cuu_hoa_chay`, thang xoay ngang 48° về phía nhà cháy, còn hai má đỡ màu vàng và chốt bản lề nằm trong `cuu_hoa_than` nên đứng yên. Trục thang tuột khỏi chốt, thân thang cắt qua má đỡ. Thấy rõ khi phóng to nóc xe từ giây 7,5 tới hết. Cách sửa: tách mâm xoay và má đỡ thành vật riêng (ví dụ `mam_xoay`, làm cha của `thang`), cho vật này xoay ngang còn `thang` chỉ nâng; hoặc bỏ xoay ngang, chỉ nâng thang rồi chỉnh lại điểm đầu của `tia_nuoc_1`.
+- **[Góp ý]** Đuôi xe cứu thương sau khi ghép còn khe khoảng 10 cm giữa mép dưới `cuu_thuong_cua_sau` và cản sau, nhìn từ phía sau thấy xuyên gầm.
+- **[Góp ý]** `hoi_nuoc_1`, `hoi_nuoc_2` là các quả cầu trắng đục, nhìn gần giống bông gòn hơn hơi nước. Cho hơi trong hoặc gồ ghề như cột khói thì dễ nhận hơn.
+- **[Góp ý]** Ở góc nhìn mặc định trên web, xe cứu thương che gần hết xe cứu hỏa, nên lúc phát `ghep_cuu_hoa` khó đếm đủ 4 bánh. Nhìn thẳng từ phía trước thì không bị che. Đặt góc nhìn riêng cho lớp 2 trên web là đủ, không cần sửa mô hình (phần web, Người 2 làm).
+- **[Góp ý]** `cuu_hoa_chay` dài 11,8 giây, hướng dẫn là 3–10 giây. Lí do hợp lí (chạy tới nơi rồi mới dập lửa), giữ được nếu cả hai đồng ý.
+
+Đã kiểm tra: `kiem_tra_glb.py` ĐẠT (98.404 tam giác, 3,53 MB); đủ vật thể và 5 hoạt ảnh đúng tên; cảnh nằm trong khung 10 m; bánh xe quay đúng chiều, khớp quãng đường; hai xe không chạm nhau, không chạm nhà, cây, người suốt 5 hoạt ảnh; hai tia nước tới đúng chỗ cháy, lửa tắt trước, khói tan sau; phát lượt hai vẫn đúng từ đầu; nhìn các phía và từ trên không thủng; console không có lỗi của trang; `dung_lop2.py` chạy lại ra hình và hoạt ảnh giống hệt; không có đường dẫn máy cá nhân; có ghi nguồn và hiện tên tác giả phần đầu nhân vật; không có chữ, linh kiện hay mạch điện.
+Chưa kiểm tra được: nhìn trên máy chiếu.
 
 ### L3-05 – Lớp 3, 30/12/2026
 Kết luận: **Đạt**, không có lỗi Chặn.
@@ -109,6 +121,8 @@ Kết luận: **Cần sửa**. Không có lỗi Chặn, nhưng Huy đã tự xem
 **Xem lại 30/12/2026 (Huy, Claude chạy hộ): Đạt về kĩ thuật, chờ Huy tự xem hình.** Hình đã gần ảnh minh họa hơn hẳn: màu trầm, có đậm nhạt, tế bào chất bóng và hơi trong, thành có thớ và góc gọn, nhân cắt góc thấy rõ bên trong, không bào to và trong. `kiem_tra_glb.py` ĐẠT; tháo rời không bộ phận nào chạm nhau rồi về đúng chỗ cũ; nhìn trên, dưới, các phía không thủng; console không có lỗi đỏ; `dung_lop6.py` chạy lại ra hình như cũ (lệch dưới 0,1 mm).
 - **[Góp ý]** Mép không bào đã đỡ nhiều nhưng chưa hết hẳn răng cưa: phóng to vẫn thấy gợn nhỏ bên trong mép phải, và viền sáng lởm chởm quanh vài lục lạp khi nhìn từ trên xuống. Góc nhìn thường không thấy.
 - **[Góp ý]** Vật liệu `te_bao_te_bao_chat` dùng Transmission, chưa có trong danh sách ở Rules mục 2.6. Web thô hiện đúng. Hai người thống nhất cho lớp 6 là ngoại lệ, và nhớ khi làm web chính thức.
+
+**Dựng lại 30/12/2026 (L6-06, Người 2), chờ Huy xem lại hình:** Huy thấy bản sửa trên vẫn giống đồ chơi nên dựng lại từ đầu theo kiểu mô hình giải phẫu. Thành thẳng cạnh, thấy các lớp ở mặt cắt, có vân sợi, khoét một ô phía trước để nhìn vào trong. Tế bào chất trong như thạch. Nhân có màng kép và lỗ nhân. Lục lạp có nhiều chồng đĩa mỏng nối nhau. Mọi bề mặt có vân và bóng khe. **Cần người phụ trách nội dung duyệt:** lưới nội chất, bộ máy Golgi, ti thể, ribôxôm vẽ rõ hơn bản cũ nhưng không có trong đặc tả, bấm vào chỉ hiện `te_bao_chat`.
 
 Đã kiểm tra: `kiem_tra_glb.py` ĐẠT; đủ 6 thành phần, mỗi thành phần một vật thể; thứ tự lớp từ ngoài vào đúng (thành → màng → tế bào chất); `thao_roi` tách theo tầng rồi về đúng chỗ cũ, các lớp không xuyên nhau ngoài chỗ chạm nhẹ đã ghi; phát lượt hai vẫn đúng; nhìn trên, dưới, các phía không thủng; cao nhất khoảng 6 m, nằm trong khung 10 m; console không có lỗi đỏ; `dung_lop6.py` chạy lại ra hình giống hệt (chỉ khác thứ tự tam giác trong file); không dùng model tải về; không có đường dẫn máy cá nhân.
 Chưa kiểm tra được: nhìn trên máy chiếu.
