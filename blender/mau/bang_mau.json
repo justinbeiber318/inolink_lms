@@ -1,0 +1,23 @@
+{
+  "do":          {"hex": "E5484D"},
+  "cam":         {"hex": "F5862E"},
+  "vang":        {"hex": "FFC93C"},
+  "xanh_la":     {"hex": "58B368"},
+  "xanh_la_dam": {"hex": "2F7D4F"},
+  "xanh_duong":  {"hex": "3B82E0"},
+  "xanh_nhat":   {"hex": "9AD7F5"},
+  "tim":         {"hex": "8E5BD0"},
+  "hong":        {"hex": "F58FB0"},
+  "go":          {"hex": "C98F55"},
+  "nau":         {"hex": "7A4E36"},
+  "cat":         {"hex": "EBCF94"},
+  "trang":       {"hex": "F7F5F0"},
+  "xam_nhat":    {"hex": "C9CED6"},
+  "xam":         {"hex": "7C8594"},
+  "den":         {"hex": "2B2F38"},
+  "dong":        {"hex": "C07A3E", "kim_loai": 0.8, "nham": 0.4},
+  "phat_sang":   {"hex": "FFB52E", "phat_sang": 0.5},
+  "nhua_trong":  {"hex": "DDEFF7", "nham": 0.15, "do_duc": 0.25},
+  "nuoc_trong":  {"hex": "5BB8F0", "nham": 0.15, "do_duc": 0.6},
+  "nuoc_duc":    {"hex": "8F7447", "nham": 0.3, "do_duc": 0.9}
+}

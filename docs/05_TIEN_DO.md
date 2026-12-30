@@ -4,7 +4,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 
 ## Đang ở đâu
 - **Đợt hiện tại:** Chuẩn bị
-- **Việc tiếp theo:** CB-02 (chờ người 2 tải thử repo), CB-04
+- **Việc tiếp theo:** CB-02 (chờ người 2 tải thử repo), duyệt CB-04
 - **Cập nhật lần cuối:** 30/12/2026
 
 ## Mốc từng bài
@@ -53,6 +53,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 Mỗi phiên thêm một dòng lên đầu.
 | Ngày | Người | Mã việc | Đã xong | Còn dở, lưu ý |
 |---|---|---|---|---|
+| 30/12/2026 | Huy | CB-04 | Bảng 21 màu trong `mau.blend`, `06_PHONG_CACH.md`, ảnh mẫu `phong_cach.png` | Chờ cả hai xem ảnh và duyệt. Rules mục 2.6 thêm độ trong suốt vì lớp 4 cần chai và nước |
 | 30/12/2026 | Huy | CB-01 | Chốt Blender 5.3, tạo `blender/mau/mau.blend` | Người 2 cần cài Blender 5.3. Bài mới: mở file mẫu rồi Save As |
 | 30/12/2026 | Claude | CB-02, CB-05 (một phần) | Sửa `xuat_glb.py`, `kiem_tra_glb.py`; thêm vật thể còn thiếu cho lớp 2, 3, 7, 8, 9; đưa dự án lên git | Báo người còn lại về tên mới và nhờ tải thử repo. Lớp 4 chưa chốt cách thể hiện nước đổi độ trong |
 

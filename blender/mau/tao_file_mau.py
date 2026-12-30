@@ -7,6 +7,9 @@ from pathlib import Path
 
 import bpy
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from vat_lieu import tao_vat_lieu  # noqa: E402
+
 PHIEN_BAN = (5, 3)
 HUONG_DAN = """FILE MẪU STEM 3D
 
@@ -15,7 +18,8 @@ HUONG_DAN = """FILE MẪU STEM 3D
 3. Mặt sàn ở Z = 0. Mặt trước quay về -Y (phím 1 trên bàn phím số).
 4. Hoạt ảnh 24 khung hình/giây, bắt đầu từ khung 1.
 5. Tên vật thể lấy từ tools/danh_sach_vat_the.json.
-6. Xuất bằng tools/xuat_glb.py, không xuất tay.
+6. Vật liệu mau_... có sẵn, xem docs/06_PHONG_CACH.md.
+7. Xuất bằng tools/xuat_glb.py, không xuất tay.
 """
 
 
@@ -34,6 +38,8 @@ def main():
     canh.frame_start = 1
     canh.frame_end = 240  # 10 giây, mức dài nhất của một hoạt ảnh
     canh.frame_set(1)
+    canh.view_settings.view_transform = "Standard"  # màu gần với web nhất
+    tao_vat_lieu()
     bpy.data.texts.new("DOC_TRUOC").write(HUONG_DAN)
 
     dich = Path(__file__).resolve().parent / "mau.blend"

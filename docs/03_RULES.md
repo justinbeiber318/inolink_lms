@@ -12,7 +12,7 @@
 3. Tên vật thể: chữ thường, không dấu, nối bằng `_`, ví dụ `lop_cat`. Không dùng dấu chấm, khoảng trắng hay tên mặc định như `Cube.001`.
 4. Vật nào cần chuyển động riêng thì là vật thể riêng, **origin đặt đúng tâm quay**.
 5. Apply Rotation và Scale trước khi xuất. Scale phải là 1, 1, 1.
-6. Vật liệu chỉ dùng Principled BSDF với màu, độ nhám, kim loại, phát sáng. Texture dạng procedural phải bake thành ảnh, vì glTF không mang theo được.
+6. Vật liệu chỉ dùng Principled BSDF với màu, độ nhám, kim loại, phát sáng, độ trong suốt (Alpha). Lấy màu theo `06_PHONG_CACH.md`. Texture dạng procedural phải bake thành ảnh, vì glTF không mang theo được.
 7. Không đặt chữ, đèn hay camera trong file xuất. Chữ và ánh sáng do web làm.
 8. Giới hạn ban đầu mỗi bài: **100.000 tam giác, 5 MB**. Xem lại sau bài mẫu.
 9. Hệ quả làm bằng hoạt ảnh trong file mô hình, tên lấy từ `danh_sach_vat_the.json`. Đặt mỗi hoạt ảnh thành một NLA track; các vật cùng tham gia thì đặt track **trùng tên**.

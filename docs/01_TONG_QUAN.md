@@ -68,4 +68,4 @@ Cả hai cùng dựng Blender, mỗi người phụ trách trọn bài và revie
 ## Còn chờ chốt
 - Ngày báo cáo: `__________`
 - Thiết bị trình chiếu: `__________` (mặc định: laptop + máy chiếu)
-- Màu, kiểu dáng: `__________` (mặc định: khối đơn giản, màu tươi)
+- Màu, kiểu dáng: đề xuất trong `06_PHONG_CACH.md`, chờ duyệt
