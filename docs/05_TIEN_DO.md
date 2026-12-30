@@ -39,6 +39,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 ## Đang vướng
 | Ngày | Mã việc | Vướng gì | Cần ai |
 |---|---|---|---|
+| 30/12/2026 | CB-05 | 10 điểm chưa khớp giữa đặc tả và mô hình, có sẵn đề xuất ở đầu `02_DAC_TA_9_BAI.md` | Điểm 1–6: Huy và Người 2. Điểm 7–10: người phụ trách nội dung |
 
 ## Quyết định đã chốt
 | Ngày | Quyết định |
@@ -56,6 +57,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 Mỗi phiên thêm một dòng lên đầu.
 | Ngày | Người | Mã việc | Đã xong | Còn dở, lưu ý |
 |---|---|---|---|---|
+| 30/12/2026 | Người 2 | CB-05 (một phần) | Đối chiếu đặc tả với 9 file GLB: đủ mọi vật thể và hoạt ảnh. Gom 10 điểm chưa khớp thành bảng "Cần chốt" ở đầu `02_DAC_TA_9_BAI.md`, kèm đề xuất. Sửa chữ "bài mẫu" từ lớp 4 sang lớp 1 | Hai người chốt điểm 1–6, người phụ trách nội dung chốt điểm 7–10, rồi mới sửa đặc tả và Rules |
 | 30/12/2026 | Người 2 | Web thô, lớp 2 | Đặt góc nhìn riêng cho lớp 2 để hai xe không che nhau. Đã xem cả 5 hoạt ảnh trên web thô, góc nhìn các lớp khác không đổi | Chỉ sửa `web-tho/index.html` (`GOC_NHIN`, thêm tham số `ngang`), mô hình không đổi. Cuối `cuu_thuong_chay` đầu thang cứu hỏa còn chắn một chút đầu xe cứu thương |
 | 30/12/2026 | Người 2 | L2-06 (xem lại) | Xem lại giá đỡ thang lớp 2 Huy đã sửa: Đạt, thang và má đỡ xoay cùng nhau, không còn tuột chốt. Chi tiết trong `04_REVIEW_CODE.md` | Người 2 tự mở web thô xem lại rồi chốt. Bốn Góp ý của L2-05 vẫn còn |
 | 30/12/2026 | Người 2 | L1-06 (xem lại) | Xem lại lớp 1 Huy đã sửa: Đạt, các lỗi của L1-05 đã hết, đèn đi bộ mới chạy đúng thứ tự. Chi tiết trong `04_REVIEW_CODE.md` | Người 2 tự mở web thô xem lại rồi chốt, sau đó hai người duyệt bài mẫu (L1-07). Còn 2 Góp ý, sửa hay không tùy Huy; lớp 1 sát trần 5 MB |
