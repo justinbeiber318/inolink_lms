@@ -15,7 +15,7 @@ def doc_glb(duong_dan):
     if len(du_lieu) < 20 or du_lieu[:4] != b"glTF":
         sys.exit("Đây không phải file GLB")
     dai = struct.unpack_from("<I", du_lieu, 12)[0]
-    return json.loads(du_lieu[20:20 + dai]), len(du_lieu)
+    return json.loads(du_lieu[20:20 + dai]), len(du_lieu), du_lieu[28 + dai:]
 
 
 def tam_giac_node(g, node):
@@ -61,6 +61,23 @@ def mat_shape_key(g, hoat_anh):
     return ten
 
 
+def shape_key_dung_yen(g, hoat_anh, nhi_phan):
+    """Tên vật có kênh shape key mà giá trị không hề thay đổi, thường do lỗi lúc xuất."""
+    ten = set()
+    for c in hoat_anh["channels"]:
+        if c["target"]["path"] != "weights" or "node" not in c["target"]:
+            continue
+        a = g["accessors"][hoat_anh["samplers"][c["sampler"]]["output"]]
+        if "bufferView" not in a or a["componentType"] != 5126:
+            continue
+        dau = g["bufferViews"][a["bufferView"]].get("byteOffset", 0) + a.get("byteOffset", 0)
+        gia_tri = struct.unpack_from(f"<{a['count']}f", nhi_phan, dau)
+        so = len(gia_tri) // g["accessors"][hoat_anh["samplers"][c["sampler"]]["input"]]["count"]
+        if all(abs(v - gia_tri[i % so]) < 1e-5 for i, v in enumerate(gia_tri)):
+            ten.add(g["nodes"][c["target"]["node"]].get("name", ""))
+    return ten
+
+
 def main():
     # Windows hay dùng cp1252 khi chuyển hướng output, in tiếng Việt sẽ lỗi
     for luong in (sys.stdout, sys.stderr):
@@ -74,7 +91,7 @@ def main():
     if bai not in ds or bai.startswith("_"):
         sys.exit(f"Không có bài '{bai}' trong danh_sach_vat_the.json")
     gh = ds["_gioi_han"]
-    g, byte = doc_glb(duong_dan)
+    g, byte, nhi_phan = doc_glb(duong_dan)
     ten = [n.get("name", "") for n in g.get("nodes", [])]
     mb, tg = byte / 1e6, so_tam_giac(g)
 
@@ -96,6 +113,9 @@ def main():
     mat = sorted(set().union(*(mat_shape_key(g, a) for a in g.get("animations", []))))
     if mat:
         loi.append("Hoạt ảnh shape key nhưng mesh đã mất shape key: " + ", ".join(mat))
+    yen = sorted(set().union(*(shape_key_dung_yen(g, a, nhi_phan) for a in g.get("animations", []))))
+    if yen:
+        loi.append("Hoạt ảnh shape key đứng yên suốt: " + ", ".join(yen))
     sai = [t for t in ten + clip if not re.fullmatch(r"[a-z0-9_]+", t)]
     if sai:
         loi.append("Tên sai quy tắc: " + ", ".join(sai))
