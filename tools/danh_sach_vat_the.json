@@ -13,11 +13,11 @@
     "hoat_anh": ["tu_quay", "quay_quanh"]
   },
   "lop4": {
-    "vat_the": ["chai_nhua", "coc_hung", "coc_nuoc_duc", "lop_soi", "lop_cat", "lop_than", "lop_bong", "nuoc_trong_coc", "nuoc_duc", "dong_nuoc"],
+    "vat_the": ["chai_nhua", "coc_hung", "coc_nuoc_duc", "lop_soi", "lop_cat", "lop_than", "lop_bong", "nuoc_trong_coc", "nuoc_duc", "dong_nuoc", "nuoc_tren_soi", "nuoc_tham", "dong_nuoc_sach"],
     "hoat_anh": ["do_nuoc"]
   },
   "lop5": {
-    "vat_the": ["mat_trong", "than_trong", "chan_trong", "quai_trong", "ngoi_sao", "vanh_1", "vanh_2", "vanh_3"],
+    "vat_the": ["mat_trong", "than_trong", "chan_trong", "quai_trong", "ngoi_sao", "vanh_1", "vanh_2", "vanh_3", "truc_giua"],
     "hoat_anh": ["tach_vanh"]
   },
   "lop6": {

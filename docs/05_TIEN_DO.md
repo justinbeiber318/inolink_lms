@@ -4,7 +4,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 
 ## Đang ở đâu
 - **Đợt hiện tại:** Đợt 1, bài mẫu lớp 1
-- **Việc tiếp theo:** Huy sửa lỗi review lớp 1 (L1-06), cả hai duyệt bài mẫu (L1-07), duyệt CB-04, chốt CB-05, Người 2 review lớp 2 (L2-05), Huy review lớp 3 (L3-05)
+- **Việc tiếp theo:** Huy sửa lỗi review lớp 1 (L1-06), cả hai duyệt bài mẫu (L1-07), duyệt CB-04, chốt CB-05, Người 2 review lớp 2 (L2-05) và lớp 4 (L4-05), Người 2 xem bản nháp lớp 5, Huy review lớp 3 (L3-05)
 - **Cập nhật lần cuối:** 30/12/2026
 
 ## Mốc từng bài
@@ -14,9 +14,9 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 |---|---|---|---|---|---|---|---|
 | 1 | Lớp 1 – Đường đến trường (bài mẫu) | | x | x | x | | |
 | 2 | Lớp 3 – Hệ Mặt Trời | | x | x | x | | |
-| 2 | Lớp 5 – Trống đồng | | | | | | |
+| 2 | Lớp 5 – Trống đồng (có bản nháp, xem Bàn giao) | | | | | | |
 | 2 | Lớp 6 – Tế bào thực vật | | | | | | |
-| 3 | Lớp 4 – Bình lọc nước | | | | | | |
+| 3 | Lớp 4 – Bình lọc nước | | x | x | x | | |
 | 3 | Lớp 2 – Xe cứu hỏa, cứu thương | | x | x | x | | |
 | 3 | Lớp 9 – Vườn rau IoT | | | | | | |
 | 4 | Lớp 7 – Xe tránh vật cản | | | | | | |
@@ -47,6 +47,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 | 30/12/2026 | Mô hình dựng bằng Blender |
 | 30/12/2026 | Dùng Blender 5.3 cho cả hai máy |
 | 30/12/2026 | Huy là Người 1 |
+| 30/12/2026 | Được đẩy thẳng lên `main`; xong mỗi nhiệm vụ là push (Rules 5.4, 5.8) |
 | 30/12/2026 | Đổi bài mẫu từ lớp 4 sang lớp 1 |
 | 30/12/2026 | Vật khó dựng đẹp thì dùng model miễn phí (CC0, CC-BY). Ảnh tham khảo để trong `anh-minh-hoa/` |
 | 30/12/2026 | Làm hệ quả trước, chưa làm linh kiện |
@@ -57,7 +58,9 @@ Mỗi phiên thêm một dòng lên đầu.
 | Ngày | Người | Mã việc | Đã xong | Còn dở, lưu ý |
 |---|---|---|---|---|
 | 30/12/2026 | Người 2 (Claude) | L1-05 | Review lớp 1: Cần sửa, 1 lỗi Chặn. Chi tiết ở nhật ký trong `04_REVIEW_CODE.md`. Web thô hiện tên tác giả model tải về cho lớp 1, 2, 3, 4. Cập nhật Excel: CB-02, CB-03 Xong; L3-01 đến L3-04 Chờ duyệt | Người 2 tự mở web thô xem lại rồi chốt kết quả. Lớp 2 và lớp 3 đã đổi người làm nên đổi luôn người review: Người 2 xem lớp 2, Huy xem lớp 3 |
-| 30/12/2026 | Huy | L2-01 đến L2-04 | Dựng lớp 2 theo `anh-minh-hoa/lop-2/`, đủ 5 hoạt ảnh, `kiem_tra_glb.py` ĐẠT (81.732 tam giác, 3,03 MB), đã phát trên web thô, hai xe không va chạm | Việc vốn của Người 2, Huy làm trước, nên Người 2 review thay. Thêm tên `cuu_hoa_khung`, `cuu_thuong_khung` (khung gầm, vật cha của cả xe). Chữ thập màu xanh vì chữ thập đỏ là biểu tượng được bảo hộ. Biển bệnh viện để trống cho web ghi chữ. `xuat_glb.py` nay giữ kênh đứng yên và cho mọi hoạt ảnh bắt đầu từ giây 0; `lop1.glb`, `lop3.glb` chưa xuất lại |
+| 30/12/2026 | Huy | Lớp 5 (**bản nháp**, giao Người 2) | Bài của Người 2, dựng nhầm từ máy Huy. Người 2 toàn quyền dùng, sửa hoặc làm lại; Excel vẫn để "Chưa làm". Bản nháp dựng theo `anh-minh-hoa/lop-5/`, hoạt ảnh `tach_vanh` dài 7 giây, `kiem_tra_glb.py` ĐẠT (73.600 tam giác, 4,11 MB), đã phát trên web thô | Thêm tên `truc_giua` (trục vàng, chỉ hiện khi tách vành). Vành 1 chim lạc, vành 2 răng cưa, vành 3 vòng tròn tiếp tuyến; cần người phụ trách nội dung duyệt hoa văn. Mới có sao 12 cánh, bản 14 cánh như ảnh mẫu chưa dựng. Đường bán kính, đường kính để web vẽ |
+| 30/12/2026 | Huy | L4-01 đến L4-04 | Dựng lớp 4 theo `anh-minh-hoa/lop-4/`, hoạt ảnh `do_nuoc` dài 9,8 giây, `kiem_tra_glb.py` ĐẠT (75.828 tam giác, 3,41 MB), đã phát trên web thô | Chờ Người 2 review. Thêm 3 tên: `nuoc_tren_soi`, `nuoc_tham`, `dong_nuoc_sach`. Nước đổi độ trong bằng màu vệt thấm: nâu ở sỏi, nhạt dần tới bông. Mỗi lớp vật liệu là một vật riêng, gốc ở đáy lớp; riêng bông có dáng theo cổ chai nên đổi chỗ thì phải dựng thêm dáng. **Lưu ý khi xuất:** một vật vừa có hoạt ảnh scale vừa có shape key thì lên web bị mất phần shape key, muốn ẩn hãy dùng thêm một shape key thu về một điểm |
+| 30/12/2026 | Huy | L2-01 đến L2-04 | Dựng lớp 2 theo `anh-minh-hoa/lop-2/`, đủ 5 hoạt ảnh, `kiem_tra_glb.py` ĐẠT (94.580 tam giác, 3,39 MB), đã phát trên web thô, hai xe không va chạm | Việc vốn của Người 2, Huy làm trước, nên Người 2 review thay. Thêm tên `cuu_hoa_khung`, `cuu_thuong_khung` (khung gầm, vật cha của cả xe). Chữ thập màu xanh vì chữ thập đỏ là biểu tượng được bảo hộ. Biển bệnh viện để trống cho web ghi chữ. `xuat_glb.py` nay giữ kênh đứng yên và cho mọi hoạt ảnh bắt đầu từ giây 0; `lop1.glb`, `lop3.glb` chưa xuất lại |
 | 30/12/2026 | Claude | L3-02 | Thay hình lớp 3 bằng model Sketchfab đã chỉnh (`lay_model.py` → `tai_ve.blend` → `dung_lop3.py`), giữ 2 hoạt ảnh. `kiem_tra_glb.py` ĐẠT: 72.350 tam giác, 2,73 MB. Web thô thêm nền sao, quầng sáng, dòng ghi tác giả | Chờ duyệt hình. Thêm `vanh_dai_tieu_hanh_tinh` vào danh sách vật thể, cần báo Huy. Vành đai không có trong đặc tả, cần duyệt nội dung. Ảnh Trái Đất 2048 px (quy định 1024) để nhìn gần không bị mờ |
 | 30/12/2026 | Huy | L1-03, L1-04 | Hoạt ảnh `qua_duong` dài 10,7 giây, `kiem_tra_glb.py` ĐẠT (4,86 MB), đã phát trên web thô | Chờ Người 2 review. `xuat_glb.py` bỏ pháp tuyến của shape key cho nhẹ. Ảnh tham khảo chuyển sang `anh-minh-hoa/lop-N/` |
 | 30/12/2026 | Huy | L1-01, L1-02 | Dựng xong hình lớp 1 theo `anh-minh-hoa/lop-1/lop1.png`, GLB nháp đạt kiểm tra `--nhap` (79.852 tam giác, 4,46 MB) | Chờ duyệt hình. Chưa có hoạt ảnh. Chữ trên cổng để web làm. Thêm 4 bánh xe vào danh sách vật thể, cần báo Người 2 |
@@ -68,6 +71,7 @@ Mỗi phiên thêm một dòng lên đầu.
 | 30/12/2026 | Claude | CB-02, CB-05 (một phần) | Sửa `xuat_glb.py`, `kiem_tra_glb.py`; thêm vật thể còn thiếu cho lớp 2, 3, 7, 8, 9; đưa dự án lên git | Báo người còn lại về tên mới và nhờ tải thử repo. Lớp 4 chưa chốt cách thể hiện nước đổi độ trong |
 
 ## Để sau (khi làm lại web)
+- Chuyển động phụ trong cảnh: xem `07_CHUYEN_DONG_LAM_SAU.md`
 - Trang chọn lớp, giao diện chính thức
 - Thao tác, nhiệm vụ, kết luận của 9 bài theo đặc tả
 - Mô phỏng theo lựa chọn của người học (đổi lớp lọc, đối trọng, ngưỡng tưới…)

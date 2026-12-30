@@ -21,5 +21,7 @@ Web hiện chỉ là **trang thô để xem mô hình**. Web chính thức sẽ 
 - Hệ quả trước, thể hiện bằng hoạt ảnh trong GLB. **Không** dựng linh kiện, mạch điện, dây nối.
 - Không tự làm giao diện, nhiệm vụ, trang chọn lớp. Những thứ đó để sau.
 - Tên vật thể và hoạt ảnh lấy từ `tools/danh_sach_vat_the.json`. Muốn đổi thì phải báo người còn lại.
+- Chỗ nào trong cảnh nên tự chuyển động (khói bay, lửa cháy…) mà đặc tả không có hoạt ảnh thì ghi vào `docs/07_CHUYEN_DONG_LAM_SAU.md`, để sau làm.
 - Đặc tả thiếu hoặc mâu thuẫn thì hỏi, không tự bịa kiến thức.
 - Xong việc: chạy phần kiểm tra trong skill, rồi cập nhật `docs/05_TIEN_DO.md`.
+- Xong mỗi nhiệm vụ thì commit và push lên git ngay, không cần hỏi lại (Rules mục 5.8).

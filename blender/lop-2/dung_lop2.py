@@ -20,6 +20,9 @@ THU_MUC = Path(__file__).resolve().parent
 sys.path.insert(0, str(THU_MUC.parent / "lop-1"))
 from dung_lop1 import DAT, PI, Khoi, cua_di, cua_so, la_cay, luoi_cay, mai_ngoi  # noqa: E402
 
+sys.path.insert(0, str(THU_MUC))
+from lua_khoi import tam_am_khoi, tao_lua_khoi, vat_lieu_am_khoi  # noqa: E402
+
 R_BANH, BANH_Y = 0.27, 0.47
 BANH_X = {"cuu_hoa": (-0.8, 0.82), "cuu_thuong": (-0.8, 0.82)}
 BAT_DAU = {"cuu_hoa": (-3.2, -2.1), "cuu_thuong": (-0.35, -3.65)}
@@ -410,6 +413,7 @@ def benh_vien():
 
 # ---------- Nhà cháy ----------
 NHA = (2.75, 3.2)
+LO_MAI = (0.36, 0.5, 1.83)            # tâm lỗ cháy trên mái, theo toạ độ riêng của nhà
 
 
 def nha_chay():
@@ -439,34 +443,26 @@ def nha_chay():
     cua_so(k, 0, -0.01, 0.78, 0.6, 0.44, M=hong)
     cua_so(k, 0, -0.01, 0.78, 0.6, 0.44, M=DAT((-0.95, 0.8, 0)) @ Matrix.Rotation(-PI / 2, 4, "Z"))
     cua_so(k, 0, -0.01, 0.85, 0.7, 0.5, M=DAT((0, 1.55, 0)) @ Matrix.Rotation(PI, 4, "Z"))
-    k.xong((*NHA, 0))
+    # Lỗ cháy trên mái phải: mảng than viền nham nhở, nằm theo độ dốc mái
+    rd = random.Random(5)
+    doc = math.atan2(1.06, 1.2)
+    for mau, to, nhac in (("nau", 1.22, -0.018), ("den", 1.0, -0.01)):
+        M = DAT(LO_MAI) @ Matrix.Rotation(doc, 4, "Y") @ DAT((0, 0, nhac)) @ xoay_x(PI / 2)
+        k.dun(mau, [(r * to * math.cos(a), r * to * 1.15 * math.sin(a)) for r, a in
+                    ((rd.uniform(0.17, 0.27), 2 * PI * i / 30) for i in range(30))], 0.03, M)
+    o = k.xong((*NHA, 0))
+    tam_am_khoi(vat_lieu_am_khoi(), o, [(0.42, 0.044, 0.98, 0.74, 0.72), (0.0, 0.043, 1.68, 0.5, 0.36)])
 
-    # Khói và lửa: một vật riêng để thu nhỏ khi dập xong. Gốc ở mặt nhà, ngang cửa sổ
-    rd = random.Random(3)
-    k = Khoi("khoi_nha_chay")
-
-    def cum(mau, vt, r):
-        bm = bmesh.new()
-        bmesh.ops.create_icosphere(bm, subdivisions=2, radius=r)
-        for v in bm.verts:
-            v.co *= rd.uniform(0.93, 1.07)
-        k.them(bm, mau, DAT(vt))
-    for i in range(8):                               # cột khói từ mái
-        t = i / 7
-        for j in range(3):
-            a = rd.uniform(0, 2 * PI)
-            r = 0.13 + 0.17 * t
-            cum("khoi" if (i + j) % 3 else "xam", (0.05 + 0.5 * t ** 1.5 + r * 0.7 * math.cos(a), 0.55 + r * 0.6 * math.sin(a), 1.5 + 1.5 * t), r)
-
-    def lua(vt, c):
-        for mau, tl, y in (("cam", 1, 0), ("phat_sang", 0.6, -0.03)):
-            for dx, h in ((-0.32, 0.6), (0, 1), (0.3, 0.7)):
-                k.tien(mau, [(0, 0), (0.16 * c * tl, 0.12 * c), (0.18 * c * tl, 0.26 * c * tl), (0.1 * c * tl, 0.55 * c * h * tl), (0, c * h * tl)],
-                       (vt[0] + dx * c * 0.75, vt[1] + y, vt[2]), 9)
-    lua((0.42, -0.07, 0.6), 0.5)
-    lua((0.0, -0.06, 1.46), 0.42)
-    lua((0.3, 0.35, 1.72), 0.55)
-    return k.xong((NHA[0], NHA[1], 0.0))
+    # Lửa, khói là một vật riêng để thu nhỏ khi dập xong
+    tron = [(0.181 * math.cos(2 * PI * i / 24), 0.02, 1.6 + 0.181 * math.sin(2 * PI * i / 24)) for i in range(24)]
+    chu_nhat = [(0.16, -0.036, 0.57), (0.68, -0.036, 0.57), (0.68, -0.036, 0.99), (0.16, -0.036, 0.99)]
+    x, y, z = LO_MAI
+    return tao_lua_khoi("khoi_nha_chay", (*NHA, 0), [
+        ((0.42, -0.07, 0.56), 0.5, 0.62, 8, 0.5, 0.015),
+        ((0.0, -0.03, 1.44), 0.3, 0.42, 6, 0.5, 0.01),
+        ((x, y - 0.1, z - 0.06), 0.4, 0.5, 7, 0.9, 0.06),
+        ((x, y + 0.1, z - 0.06), 0.36, 0.42, 6, 0.9, 0.06),
+    ], (x - 0.02, y + 0.02, z + 0.12), [tron, chu_nhat])
 
 
 # ---------- Người ----------
