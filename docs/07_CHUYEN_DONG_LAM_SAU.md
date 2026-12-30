@@ -16,3 +16,6 @@ Những chỗ trong cảnh nên tự chuyển động cho sinh động (khói ba
 | Lớp 7 | Vùng sóng siêu âm | `vung_song`, `vung_song_gap_vat` | Các vòng sóng lan từ mũi xe ra ngoài, lặp liên tục | Vòng sóng đang nằm trong ảnh vật liệu, phải tách thành từng vòng riêng rồi phóng to dần | |
 | Lớp 7 | Đèn vàng trên rào chắn | `vat_can_1`, `vat_can_4` | Nháy luân phiên | Đèn đang gộp trong rào, phải tách ra | |
 | Lớp 7 | Băng đích | `vach_dich` | Bay nhẹ | Băng đang gộp với cổng đích và là tấm cứng, phải tách ra và chia nhỏ lưới | |
+| Lớp 9 | Mặt Trời | `mat_troi` | Vòng tia nắng xoay chậm, lặp liên tục | Gốc đã ở tâm, xoay cả vật quanh trục Y của Blender là được | |
+| Lớp 9 | Lá rau, hoa, cỏ | `cay_rau`, `san_vuon` | Đung đưa nhẹ theo gió | Rau đã có shape key rũ, vươn nên phải ghép chung. Hoa, cỏ đang gộp trong `san_vuon`, phải tách ra | |
+| Lớp 9 | Mặt nước trong bể | `nuoc_trong_be` | Gợn sóng nhẹ khi đang tưới | Vật này đã có hoạt ảnh scale, đừng thêm shape key chung vì lên web sẽ mất; tách mặt nước thành vật riêng | |

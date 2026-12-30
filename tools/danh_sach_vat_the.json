@@ -33,7 +33,7 @@
     "hoat_anh": ["ban"]
   },
   "lop9": {
-    "vat_the": ["luong_dat", "dat_kho", "dat_uot", "cay_rau", "voi_tuoi", "be_nuoc", "nuoc_trong_be", "khoi_dieu_khien", "bang_so_lieu", "tia_nuoc", "mat_troi"],
+    "vat_the": ["san_vuon", "luong_dat", "dat_kho", "dat_uot", "cay_rau", "voi_tuoi", "be_nuoc", "nuoc_trong_be", "khoi_dieu_khien", "bang_so_lieu", "tia_nuoc_1", "tia_nuoc_2", "tia_nuoc_3", "mat_troi"],
     "hoat_anh": ["tuoi_nuoc"]
   }
 }
