@@ -6,7 +6,28 @@ Yêu cầu cần đạt rút từ Khung chương trình Tiểu học và THCS (V
 
 Phần ghi **(mô phỏng)** dùng quy tắc đơn giản để minh họa; trên màn hình phải có dòng "Mô phỏng minh họa".
 
-## Lớp 1 – Con đường đến trường an toàn
+## Cần chốt (CB-05)
+Đã đối chiếu đặc tả với 9 file GLB ngày 30/12/2026: **không thiếu vật thể hay hoạt ảnh nào**. Còn các điểm dưới đây chưa khớp. Đồng ý với đề xuất thì ghi "đồng ý" vào cột Chốt, không thì ghi cách khác. Chốt hết thì sửa vào đặc tả hoặc Rules rồi xóa mục này.
+
+**Hai người cùng chốt**
+| # | Bài | Chưa khớp | Đề xuất | Chốt |
+|---|---|---|---|---|
+| 1 | 1, 2, 3, 7 | Hoạt ảnh dài hơn mức 3–10 giây: `qua_duong` 10,7; `cuu_hoa_chay` 11,8; `quay_quanh` 20; `chay_ne_vat_can` 12,6 | Giữ nguyên cả bốn, cắt ngắn thì mất diễn biến hoặc lặp bị giật | |
+| 2 | 1 | Đèn cho xe quay về phía người xem, người lái trong cảnh không nhìn thấy | Giữ nguyên để học sinh thấy đèn đổi màu | |
+| 3 | 4 | Có thêm bàn, giá đỡ, bếp đun, bạn nhỏ, chưa ghi trong Cảnh | Ghi thêm vào Cảnh. Bếp đun nhắc ý "phải đun sôi mới uống được" | |
+| 4 | 5 | Thao tác có "chọn số cánh sao" nhưng mô hình chỉ có sao 12 cánh | Giữ 12 cánh cho giai đoạn này. Khi làm web chính thức mới dựng thêm sao khác hoặc bỏ thao tác này | |
+| 5 | 1, 2, 4 | 27 vật phụ (cây, vỉa hè, cổng trường, người…) có trong GLB nhưng không có trong `danh_sach_vat_the.json` | Chỉ thêm `bep_dun` vào danh sách. Các vật khác coi là trang trí, web không được dựa vào tên của chúng | |
+| 6 | 3, 5, 6, 9 | Vật liệu ngoài Rules mục 2.6: bản đồ pháp tuyến (lớp 3, 5, 6), Transmission (lớp 6), Specular (lớp 9). Web thô đều hiện đúng | Thêm ba loại này vào Rules mục 2.6, web chính thức phải hỗ trợ | |
+
+**Người phụ trách nội dung duyệt** (không có trong đặc tả)
+| # | Bài | Nội dung cần duyệt | Đề xuất | Chốt |
+|---|---|---|---|---|
+| 7 | 3 | Vành đai tiểu hành tinh; lời và số liệu hành tinh trong `web-tho/models/lop3_thong_tin.json` | Giữ | |
+| 8 | 5 | Thẻ "Ý nghĩa trống đồng" trong `web-tho/models/lop5_gioi_thieu.json`; ba vành hoa văn: chim lạc, răng cưa, vòng tròn nối nhau | Giữ | |
+| 9 | 6 | Lưới nội chất, bộ máy Golgi, ti thể, ribôxôm trong tế bào chất. Bài chỉ dạy 6 thành phần, bấm vào chúng chỉ hiện tên tế bào chất | Giữ làm chi tiết nền, không đưa vào nhiệm vụ gắn tên | |
+| 10 | 9 | `dau_do_do_am` (đầu đo độ ẩm đất), dựng thành khối kín, không dây | Giữ, vì kết luận của bài có nói "hệ thống đo độ ẩm" | |
+
+## Lớp 1 – Con đường đến trường an toàn (bài mẫu)
 - **Cần đạt:** nói được ý nghĩa đèn tín hiệu; nhận ra biển báo cho người đi bộ; biết qua đường an toàn.
 - **Cảnh:** đoạn đường, vạch qua đường, cột đèn 3 màu cho xe, đèn đi bộ hình người đỏ và xanh, một ô tô, bạn nhỏ, trường học, một biển báo.
 - **Hoạt ảnh:** `qua_duong`: đèn xe chuyển xanh → vàng → đỏ, ô tô dừng, đèn đi bộ đổi từ đỏ sang xanh, bạn nhỏ nhìn hai bên rồi đi qua vạch tới trường.
@@ -36,7 +57,7 @@ Phần ghi **(mô phỏng)** dùng quy tắc đơn giản để minh họa; trê
 - **Kết luận:** Trái Đất tự quay nên các nơi lần lượt có ngày và đêm.
 - **Ghi chú trên màn hình:** "Kích thước và khoảng cách không theo tỉ lệ thật".
 
-## Lớp 4 – Bình lọc nước cho bể cá (bài mẫu)
+## Lớp 4 – Bình lọc nước cho bể cá
 - **Cần đạt:** giải thích tác dụng từng lớp vật liệu; biết nước lọc xong vẫn cần đun sôi mới uống được.
 - **Cảnh:** chai nhựa cắt úp ngược, cốc hứng, cốc nước đục, 4 lớp: sỏi, cát, than hoạt tính, bông.
 - **Hoạt ảnh:** `do_nuoc`: cốc nước đục nghiêng, dòng nước qua các lớp, nước trong hơn dâng dần ở cốc hứng.
