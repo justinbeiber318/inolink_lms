@@ -10,6 +10,8 @@
   #thanh select, #thanh button { font: inherit; padding: 4px 10px; }
   #tin { padding: 0 8px 8px; white-space: pre-line; }
   #tin.loi { color: #b00020; font-weight: 600; }
+  #nguon { padding: 4px 8px; font-size: 13px; }
+  #nguon:empty { display: none; }
   #khung { flex: 1; min-height: 0; position: relative; }
   #bang { position: absolute; top: 8px; right: 8px; width: 280px; max-width: calc(100% - 16px); max-height: calc(100% - 16px); overflow: auto; box-sizing: border-box; padding: 12px; background: #fff; }
   #bang h2, #bang p { margin: 0 0 8px; }
@@ -41,6 +43,7 @@
 </div>
 <div id="tin" role="status">Đang tải three.js…</div>
 <div id="khung"><div id="bang" hidden></div></div>
+<div id="nguon"></div>
 
 <script type="module" onerror="baoTin('Không tải được three.js. Kiểm tra kết nối mạng rồi tải lại trang.', true)">
 import * as THREE from "three";
@@ -61,6 +64,13 @@ const BAI = [
 ];
 // Bài nằm trong đây có thêm file models/lopN_thong_tin.json và nguồn sáng đặt tại một vật thể
 const CO_THONG_TIN = { 3: { denTai: "mat_troi" } };
+// Giấy phép CC-BY bắt buộc hiện tên tác giả. Lấy từ docs/NGUON_TAI_NGUYEN.md; lớp 3 ghi trong lop3_thong_tin.json
+const NGUON = {
+  1: "Bạn nhỏ: shrikantkumar8498; ô tô: Cicada - Retro Cartoon Car của RCC Design (Sketchfab), CC BY, đã chỉnh sửa",
+  2: "Đầu nhân vật: shrikantkumar8498 (Sketchfab), CC BY, đã chỉnh sửa",
+  4: "Đầu nhân vật: shrikantkumar8498 (Sketchfab), CC BY, đã chỉnh sửa",
+};
+const nguon = document.getElementById("nguon");
 const khung = document.getElementById("khung");
 const chon = document.getElementById("chon");
 const nut = document.getElementById("nut");
@@ -119,6 +129,7 @@ function goBai() {
   nut.replaceChildren();
   nutVat.replaceChildren();
   bang.hidden = true;
+  nguon.textContent = "";
   thongTin = theo = null;
   if (!gltf) return;
   mixer.stopAllAction();
@@ -183,7 +194,8 @@ async function napBai(so) {
   }
   if (gltf.animations.length) themNut(nut, "■ Dừng", () => { mixer.stopAllAction(); baoTin("Đã dừng."); });
   baoTin(`Đã nạp ${duongDan}, ${gltf.animations.length} hoạt ảnh. Bấm vào vật thể để xem ${thongTin ? "thông tin" : "tên"}.` +
-    (thongTin ? "\n" + thongTin.ghi_chu + ".\n" + thongTin.ghi_nguon + "." : ""));
+    (thongTin ? "\n" + thongTin.ghi_chu + "." : ""));
+  nguon.textContent = thongTin?.ghi_nguon ?? NGUON[so] ?? "";
   if (!thongTin) return;
   themNut(nutVat, "Toàn cảnh", () => { bang.hidden = true; datCamera(); });
   for (const [ten, tin] of Object.entries(thongTin.vat_the)) themNut(nutVat, tin.ten, () => xemThongTin(ten));
