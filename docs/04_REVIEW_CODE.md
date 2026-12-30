@@ -60,6 +60,7 @@ Chưa kiểm tra được: ...
 | 30/12/2026 | L7-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
 | 30/12/2026 | L9-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
 | 30/12/2026 | L1-06 (xem lại) | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
+| 30/12/2026 | L2-06 (xem lại) | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
 
 ### L1-05 – Lớp 1, 30/12/2026
 - **[Chặn]** `web-tho/models/lop1.glb`, `ban_nho` – bạn nhỏ trượt qua đường, chân tay không cử động, cũng không quay đầu nhìn hai bên. Kênh `weights` trong GLB chỉ có 2 khung, toàn số 0, dù `lop1.blend` có đủ keyframe. Do chế độ `NLA_TRACKS` trong `tools/xuat_glb.py` không xuất được shape key. Đã thử đổi thành `export_animation_mode="ACTIONS", export_merge_animation="NLA_TRACK"`: ra đủ 258 khung; lớp 1, 2, 3 vẫn đủ tên hoạt ảnh và báo ĐẠT.
@@ -91,6 +92,13 @@ Kết luận: **Đạt**, không có lỗi Chặn.
 - **[Góp ý]** `cuu_hoa_chay` dài 11,8 giây, hướng dẫn là 3–10 giây. Lí do hợp lí (chạy tới nơi rồi mới dập lửa), giữ được nếu cả hai đồng ý.
 
 **Đã sửa 30/12/2026 (L2-06, Huy), chờ Người 2 xem lại:** lỗi Nên sửa. Mâm xoay và hai má đỡ tách thành `mam_xoay`, xoay ngang cùng thang quanh đúng một trục nên thang không tuột khỏi chốt nữa. Má đỡ còn quệt vào súng phun nên thu má đỡ nhỏ lại và dịch súng ra 6 cm; đo lại từ lúc xe dừng tới hết không còn chạm. Bốn Góp ý chưa sửa.
+
+**Xem lại 30/12/2026 (L2-06, Người 2): Đạt**, không còn lỗi Chặn hay Nên sửa.
+- Lỗi thang tuột khỏi chốt đã hết: `mam_xoay` và `thang` xoay ngang cùng góc, bản lề giữ nguyên chỗ trong cả `ghep_cuu_hoa`, `nang_thang`, `cuu_hoa_chay`. Má đỡ không còn chạm súng phun.
+- Bốn Góp ý của L2-05 vẫn còn, sửa hay không tùy hai người. Góc nhìn mặc định trên web là phần của Người 2.
+
+Đã kiểm tra: `kiem_tra_glb.py` ĐẠT (98.404 tam giác, 3,54 MB); hai xe không chạm nhau, không chạm nhà, cây, người trong cả 5 hoạt ảnh; phát lượt hai `cuu_hoa_chay`, `nang_thang`, `ghep_cuu_hoa` vẫn đúng từ đầu; `dung_lop2.py` chạy lại ra hình và hoạt ảnh giống hệt, xuất lại ra đúng file GLB đang dùng.
+Chưa kiểm tra được: nhìn trên máy chiếu.
 
 Đã kiểm tra: `kiem_tra_glb.py` ĐẠT (98.404 tam giác, 3,53 MB); đủ vật thể và 5 hoạt ảnh đúng tên; cảnh nằm trong khung 10 m; bánh xe quay đúng chiều, khớp quãng đường; hai xe không chạm nhau, không chạm nhà, cây, người suốt 5 hoạt ảnh; hai tia nước tới đúng chỗ cháy, lửa tắt trước, khói tan sau; phát lượt hai vẫn đúng từ đầu; nhìn các phía và từ trên không thủng; console không có lỗi của trang; `dung_lop2.py` chạy lại ra hình và hoạt ảnh giống hệt; không có đường dẫn máy cá nhân; có ghi nguồn và hiện tên tác giả phần đầu nhân vật; không có chữ, linh kiện hay mạch điện.
 Chưa kiểm tra được: nhìn trên máy chiếu.
