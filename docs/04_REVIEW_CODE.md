@@ -56,6 +56,7 @@ Chưa kiểm tra được: ...
 | 30/12/2026 | L8-06 (xem lại) | Huy (Claude chạy hộ, Huy đã chốt) | Đạt | 0 |
 | 30/12/2026 | L3-06 (xem lại) | Huy (Claude chạy hộ, Huy đã chốt) | Đạt | 0 |
 | 30/12/2026 | L6-06 (xem lại) | Huy (Claude chạy hộ, chờ Huy tự xem hình) | Đạt | 0 |
+| 30/12/2026 | L4-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
 
 ### L1-05 – Lớp 1, 30/12/2026
 - **[Chặn]** `web-tho/models/lop1.glb`, `ban_nho` – bạn nhỏ trượt qua đường, chân tay không cử động, cũng không quay đầu nhìn hai bên. Kênh `weights` trong GLB chỉ có 2 khung, toàn số 0, dù `lop1.blend` có đủ keyframe. Do chế độ `NLA_TRACKS` trong `tools/xuat_glb.py` không xuất được shape key. Đã thử đổi thành `export_animation_mode="ACTIONS", export_merge_animation="NLA_TRACK"`: ra đủ 258 khung; lớp 1, 2, 3 vẫn đủ tên hoạt ảnh và báo ĐẠT.
@@ -97,6 +98,15 @@ Kết luận: **Đạt**, không có lỗi Chặn.
 
 Đã kiểm tra: `kiem_tra_glb.py` ĐẠT; đủ vật thể; đúng thứ tự 8 hành tinh; Trái Đất tự quay, các quỹ đạo và Mặt Trăng đều ngược chiều kim đồng hồ khi nhìn từ cực Bắc; trục Trái Đất giữ nguyên hướng; điểm đánh dấu đi từ ngày sang đêm rồi về ngày; các thiên thể không chạm nhau suốt 20 giây; khung cuối trùng khung đầu; phát lượt hai vẫn đúng; nhìn từ trên, dưới và nhiều phía không thủng; web có dòng "Kích thước và khoảng cách không theo tỉ lệ thật" và tên tác giả; console không có lỗi đỏ; `dung_lop3.py` chạy lại ra hoạt ảnh giống hệt; giấy phép model trên Sketchfab đúng là CC-BY.
 Chưa kiểm tra được: nhìn trên máy chiếu; chạy lại `lay_model.py` (cần file model gốc); đối chiếu từng số liệu với trang NASA.
+
+### L4-05 – Lớp 4, 30/12/2026
+Kết luận: **Đạt**, không có lỗi Chặn.
+- **[Nên sửa]** `nuoc_trong_coc` (`blender/lop-4/dung_lop4.py:391`, `hung(0.8)`) – nước trong hứng được nhiều gấp khoảng 2,3 lần nước đục đổ vào (đổ khoảng 0,36 m³, hứng 0,84 m³), học sinh tinh ý sẽ thắc mắc nước ở đâu ra. Cách sửa: hạ mực nước cuối xuống khoảng 0,40 m thay vì 0,8 m, hoặc cho cốc nước đục to hơn.
+- **[Nên sửa]** `lop_bong` – bông có đủ xuống tới cổ chai, nhưng màu trắng nhạt lẫn vào vỏ chai trong và nền sáng, vòng của `gia_do` lại nằm ngang đúng chỗ đó, nên chỉ nhận ra một dải trắng mỏng trên vòng, phần dưới trông như chai rỗng. Bông là một lớp lọc cần nhận ra trong bài. Cách sửa: cho bông đậm bóng và gồ ghề hơn (trắng ngà), hoặc làm vòng đỡ mảnh hơn.
+- **[Góp ý]** `nuoc_tham` – khoảng khung 125, vài vệt nước nhô thành gai nhọn ở miệng chai, dưới nắp xanh. Chỉ thấy khi phóng gần.
+
+Đã kiểm tra: `kiem_tra_glb.py` ĐẠT (75.828 tam giác, 3,41 MB); đủ vật thể và hoạt ảnh `do_nuoc` (9,75 giây) đúng tên; cảnh nằm trong khung 10 m; đúng thứ tự sỏi, cát, than, bông; nước đục đổ vào, trong dần qua từng lớp, nước trong dâng lên ở cốc hứng; cốc rót không chạm chai, giá, bạn nhỏ hay bếp; phát lượt hai giống hệt lượt đầu; nhìn các phía và từ trên không thủng; console chỉ báo thiếu favicon; `dung_lop4.py` chạy lại ra kết quả giống hệt; không có đường dẫn máy cá nhân; có ghi nguồn và hiện tên tác giả phần đầu nhân vật; không có chữ, linh kiện hay mạch điện.
+Chưa kiểm tra được: nhìn trên máy chiếu.
 
 ### L5-05 – Lớp 5, 30/12/2026
 Kết luận: **Đạt**, không có lỗi Chặn hay Nên sửa.
