@@ -4,7 +4,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 
 ## Đang ở đâu
 - **Đợt hiện tại:** Đợt 1, bài mẫu lớp 1
-- **Việc tiếp theo:** Người 2 xem lại lớp 1 đã sửa (L1-06), cả hai duyệt bài mẫu (L1-07), duyệt CB-04, chốt CB-05, Người 2 xem lại kết quả review lớp 2 (L2-05) rồi chốt, Huy sửa giá đỡ thang lớp 2 (L2-06), Người 2 review lớp 4 (L4-05), lớp 7 (L7-05) và lớp 9 (L9-05), Huy xem lại kết quả review lớp 5 (L5-05), lớp 8 (L8-05) rồi chốt, Huy xem lại thước lớp 8 đã sửa (L8-06), Huy tự xem lớp 3 đã sửa (L3-06) rồi chốt (Claude đã xem lại, Đạt), Huy xem hình lớp 6 dựng lại (L6-06)
+- **Việc tiếp theo:** Người 2 xem lại lớp 1 đã sửa (L1-06), cả hai duyệt bài mẫu (L1-07), duyệt CB-04, chốt CB-05, Người 2 xem lại kết quả review lớp 2 (L2-05) rồi chốt, Người 2 xem lại giá đỡ thang lớp 2 đã sửa (L2-06), Người 2 review lớp 4 (L4-05), lớp 7 (L7-05) và lớp 9 (L9-05), Huy xem lại kết quả review lớp 5 (L5-05), lớp 8 (L8-05) rồi chốt, Huy xem lại thước lớp 8 đã sửa (L8-06), Huy tự xem lớp 3 đã sửa (L3-06) rồi chốt (Claude đã xem lại, Đạt), Huy xem hình lớp 6 dựng lại (L6-06), Người 2 sửa màu không bào và ô khoét của lớp 6
 - **Cập nhật lần cuối:** 30/12/2026
 
 ## Mốc từng bài
@@ -86,6 +86,7 @@ Mỗi phiên thêm một dòng lên đầu.
 | 30/12/2026 | Huy | Web thô, lớp 3 | Theo ý Huy: bấm hành tinh (hoặc nút Toàn cảnh) thì camera bay sang trong 1,2–2,4 giây thay vì nhảy thẳng tới; camera không chui vào trong thiên thể nữa. Đã thử đủ 90 cặp hành tinh, cả lúc đứng yên lẫn lúc phát `quay_quanh` | Chỉ sửa `web-tho/index.html` (`batDauBay`, `bayTiep`, `bamTheo`, `tranhVat`), mô hình không đổi. Web chính thức nên giữ kiểu chuyển cảnh này |
 | 30/12/2026 | Huy | Lớp 3 (làm lại hình hành tinh) | Theo ý Huy, giữ nguyên Mặt Trời. Ảnh bề mặt mới, nét hơn (`lay_anh.py`); Sao Thủy, Trái Đất, Mặt Trăng, Sao Hỏa có gồ ghề; Trái Đất có mây và quầng khí quyển; vành Sao Thổ rộng và rõ hơn; Sao Thiên Vương có vành mảnh; thiên thạch là đá xám nâu; quỹ đạo mảnh, màu xanh xám. ĐẠT, 87.664 tam giác, khoảng 4,2 MB, các thiên thể không chạm nhau, khung cuối trùng khung đầu | **Người 2 kéo bản mới về trước khi sửa lớp 3** (`lop3.blend`, `dung_lop3.py`, `lay_model.py`, `tai_ve.blend` đều đổi). Tên vật thể, hoạt ảnh, số vòng giữ nguyên; cỡ và quỹ đạo của 4 hành tinh ngoài đổi chút ít để đủ chỗ cho vành. Ảnh Trái Đất, Sao Hỏa, Sao Mộc 2048 px, đã ghi ngoại lệ ở `06_PHONG_CACH.md`. Có dùng bản đồ pháp tuyến, chưa có trong Rules mục 2.6, hai người thống nhất. Web thô: quỹ đạo mờ đi khi lại gần |
 | 30/12/2026 | Huy | Web thô, lớp 3 | Theo ý Huy: chọn vành đai tiểu hành tinh thì đá sáng vàng, có dải sáng nhấp nháy nhẹ phủ quanh vòng; chọn thứ khác hoặc Toàn cảnh thì tắt. Bấm vào khoảng trống giữa các viên đá cũng nhận | Chỉ sửa `web-tho/index.html` (`taoVongSang`, `sangVanhDai`), mô hình không đổi. Web chính thức nên giữ |
+| 30/12/2026 | Huy | L2-06, L6-06 (xem lại) | **Lớp 2:** thêm vật thể `mam_xoay` (mâm và má đỡ thang), xoay cùng thang; ĐẠT, 98.404 tam giác, 3,54 MB, đã xem trên web thô. **Lớp 6** bản dựng lại: Đạt, không có lỗi Chặn, 2 lỗi Nên sửa, chi tiết trong `04_REVIEW_CODE.md` | **Danh sách vật thể lớp 2 có tên mới `mam_xoay`.** Người 2 xem lại lớp 2, sửa lớp 6. Huy tự xem hình lớp 6 rồi chốt |
 
 ## Để sau (khi làm lại web)
 - Chuyển động phụ trong cảnh: xem `07_CHUYEN_DONG_LAM_SAU.md`
