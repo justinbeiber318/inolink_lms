@@ -4,7 +4,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 
 ## Đang ở đâu
 - **Đợt hiện tại:** Đợt 1, bài mẫu lớp 1
-- **Việc tiếp theo:** Người 2 xem lại lớp 1 đã sửa (L1-06), cả hai duyệt bài mẫu (L1-07), duyệt CB-04, chốt CB-05, Người 2 xem lại kết quả review lớp 2 (L2-05) rồi chốt, Người 2 xem lại giá đỡ thang lớp 2 đã sửa (L2-06), Người 2 review lớp 4 (L4-05), lớp 7 (L7-05) và lớp 9 (L9-05), Huy tự xem lớp 5 (L5-05) và lớp 8 (L8-05, L8-06) rồi chốt (Claude đã xem, đều Đạt), Huy tự xem lớp 3 đã sửa (L3-06) rồi chốt (Claude đã xem lại, Đạt), Huy xem hình lớp 6 dựng lại (L6-06), Người 2 sửa màu không bào và ô khoét của lớp 6
+- **Việc tiếp theo:** Người 2 xem lại lớp 1 đã sửa (L1-06), cả hai duyệt bài mẫu (L1-07), duyệt CB-04, chốt CB-05, Người 2 xem lại kết quả review lớp 2 (L2-05) rồi chốt, Người 2 xem lại giá đỡ thang lớp 2 đã sửa (L2-06), Người 2 review lớp 4 (L4-05), lớp 7 (L7-05) và lớp 9 (L9-05), Huy tự xem lớp 3 đã sửa (L3-06) rồi chốt (Claude đã xem lại, Đạt), Huy xem hình lớp 6 dựng lại (L6-06), Người 2 sửa màu không bào và ô khoét của lớp 6
 - **Cập nhật lần cuối:** 30/12/2026
 
 ## Mốc từng bài
@@ -14,13 +14,13 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 |---|---|---|---|---|---|---|---|
 | 1 | Lớp 1 – Đường đến trường (bài mẫu) | | x | x | x | | |
 | 2 | Lớp 3 – Hệ Mặt Trời | | x | x | x | | |
-| 2 | Lớp 5 – Trống đồng | | x | x | x | | |
+| 2 | Lớp 5 – Trống đồng | | x | x | x | x | |
 | 2 | Lớp 6 – Tế bào thực vật | | x | x | x | | |
 | 3 | Lớp 4 – Bình lọc nước | | x | x | x | | |
 | 3 | Lớp 2 – Xe cứu hỏa, cứu thương | | x | x | x | | |
 | 3 | Lớp 9 – Vườn rau IoT | | x | x | x | | |
 | 4 | Lớp 7 – Xe tránh vật cản | | x | x | x | | |
-| 4 | Lớp 8 – Trebuchet | | x | x | x | | |
+| 4 | Lớp 8 – Trebuchet | | x | x | x | x | |
 
 **Khi nào được đánh dấu**
 - **Đặc tả chốt:** cả hai đã đọc và không còn câu hỏi.
@@ -88,6 +88,7 @@ Mỗi phiên thêm một dòng lên đầu.
 | 30/12/2026 | Huy | Web thô, lớp 3 | Theo ý Huy: chọn vành đai tiểu hành tinh thì đá sáng vàng, có dải sáng nhấp nháy nhẹ phủ quanh vòng; chọn thứ khác hoặc Toàn cảnh thì tắt. Bấm vào khoảng trống giữa các viên đá cũng nhận | Chỉ sửa `web-tho/index.html` (`taoVongSang`, `sangVanhDai`), mô hình không đổi. Web chính thức nên giữ |
 | 30/12/2026 | Huy | L2-06, L6-06 (xem lại) | **Lớp 2:** thêm vật thể `mam_xoay` (mâm và má đỡ thang), xoay cùng thang; ĐẠT, 98.404 tam giác, 3,54 MB, đã xem trên web thô. **Lớp 6** bản dựng lại: Đạt, không có lỗi Chặn, 2 lỗi Nên sửa, chi tiết trong `04_REVIEW_CODE.md` | **Danh sách vật thể lớp 2 có tên mới `mam_xoay`.** Người 2 xem lại lớp 2, sửa lớp 6. Huy tự xem hình lớp 6 rồi chốt |
 | 30/12/2026 | Huy | L8-06 (xem lại) | Thước lớp 8 đã nằm gọn trong bãi, Đạt. Không còn lỗi Nên sửa | Huy tự xem trên web thô rồi chốt |
+| 30/12/2026 | Huy | Chốt lớp 5, lớp 8 | Huy đã chốt: L5-01 đến L5-06 và L8-01 đến L8-06 chuyển Xong trong Excel, tick Review đạt | Lời giới thiệu lớp 5 (`lop5_gioi_thieu.json`) vẫn chờ người phụ trách nội dung duyệt. Các Góp ý còn lại sửa hay không tùy Người 2 |
 
 ## Để sau (khi làm lại web)
 - Chuyển động phụ trong cảnh: xem `07_CHUYEN_DONG_LAM_SAU.md`
