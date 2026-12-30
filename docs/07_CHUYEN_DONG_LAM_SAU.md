@@ -13,3 +13,6 @@ Những chỗ trong cảnh nên tự chuyển động cho sinh động (khói ba
 | Lớp 4 | Hơi nước trên nồi | chưa có | Bay lên từ nắp, mờ dần, lặp liên tục | Phải dựng thêm vật thể hơi nước, làm giống khói lớp 2 | |
 | Lớp 4 | Nước sôi trong nồi | `bep_dun` | Sủi bọt, nắp rung nhẹ | Nắp đang gộp trong `bep_dun`, phải tách ra | |
 | Lớp 4 | Mặt nước trong cốc hứng | `nuoc_trong_coc` | Gợn sóng tròn lan ra chỗ dòng nước rơi | Đã có hoạt ảnh nước dâng, phải ghép chung | |
+| Lớp 7 | Vùng sóng siêu âm | `vung_song`, `vung_song_gap_vat` | Các vòng sóng lan từ mũi xe ra ngoài, lặp liên tục | Vòng sóng đang nằm trong ảnh vật liệu, phải tách thành từng vòng riêng rồi phóng to dần | |
+| Lớp 7 | Đèn vàng trên rào chắn | `vat_can_1`, `vat_can_4` | Nháy luân phiên | Đèn đang gộp trong rào, phải tách ra | |
+| Lớp 7 | Băng đích | `vach_dich` | Bay nhẹ | Băng đang gộp với cổng đích và là tấm cứng, phải tách ra và chia nhỏ lưới | |

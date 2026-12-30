@@ -25,7 +25,7 @@
     "hoat_anh": ["thao_roi"]
   },
   "lop7": {
-    "vat_the": ["san_chay", "xe", "banh_truoc_trai", "banh_truoc_phai", "banh_sau_trai", "banh_sau_phai", "vat_can_1", "vat_can_2", "vat_can_3", "vat_can_4", "vat_can_5", "vach_xuat_phat", "vach_dich", "vung_song"],
+    "vat_the": ["mat_ban", "san_chay", "xe", "banh_truoc_trai", "banh_truoc_phai", "banh_sau_trai", "banh_sau_phai", "vat_can_1", "vat_can_2", "vat_can_3", "vat_can_4", "vat_can_5", "vach_xuat_phat", "vach_dich", "vung_song", "vung_song_gap_vat", "vet_duong"],
     "hoat_anh": ["chay_ne_vat_can"]
   },
   "lop8": {
