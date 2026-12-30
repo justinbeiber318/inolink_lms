@@ -22,13 +22,17 @@ N = 192                                 # số cạnh quanh tế bào chất
 CAO, MAT = 1.5, 1.34                    # mép thành tế bào, mặt tế bào chất
 DAY_THANH = 0.25
 O_CAT = (radians(251), radians(289), 0.4)   # ô khoét trên thành: từ góc, tới góc, chừa lại cao bao nhiêu
+LOM, DAY_LOM = 0.33, 0.45               # tế bào chất sau ô khoét lõm vào bao nhiêu, đáy chỗ lõm cao bao nhiêu
+# Mặt đứng ở đáy chỗ lõm: x sang phải, y lên trên, z hướng ra phía trước
+MAT_DUNG = Matrix(((1, 0, 0, 0), (0, 0, -1, -2.27), (0, 1, 0, 0), (0, 0, 0, 1)))
 KHUNG_DAU, HET = 1, 229
 
 # Vị trí các thành phần trong tế bào
 NHAN = (Vector((-0.98, 0.52, MAT + 0.02)), 0.76)
 KHONG_BAO = Vector((0.72, 0.02, MAT + 0.02))
 KB_RONG = 0.88                          # nửa bề ngang không bào
-LUC_LAP = [(-2.08, -0.62, 80), (-1.38, -1.62, -38), (-0.12, -2.06, -4), (1.28, -1.88, 30), (2.2, -0.42, 86), (2.02, 1.12, -58), (0.16, 2.15, -4)]
+LUC_LAP = [(-2.08, -0.62, 80), (-1.38, -1.62, -38), (1.28, -1.88, 30), (2.2, -0.42, 86), (2.02, 1.12, -58), (0.16, 2.15, -4)]
+LL_DUNG = (-0.29, 0.98, 10)             # lục lạp quay mặt cắt ra ô khoét: x, cao, góc nghiêng
 LL = Vector((0.50, 0.29, 0.24))         # bán trục của một lục lạp
 TI_THE = [(-2.12, 0.62, 78, 1.0), (-0.5, -1.42, 24, 1.0), (1.98, -1.34, 58, 0.95), (2.13, 0.36, 88, 0.72)]
 TT = Vector((0.25, 0.125, 0.12))
@@ -39,7 +43,7 @@ CHAT = {
     "thanh_cat": ("C9CDA6", "B1BA88", 0.55, 1, "soi", 0.5),
     "thanh_giua": ("7F9455", "6C8247", 0.6, 1, "soi", 0.4),
     "lo_thanh": ("33491F", "3E5526", 0.7, 1, None, 0),
-    "mang": ("E0A48C", "D28F7C", 0.12, 0.28, None, 0),
+    "mang": ("E0A48C", "D28F7C", 0.12, 0.2, None, 0),
     "te_bao_chat": ("D2DDB0", "B4C98E", 0.14, 1, "thach", 0.14),
     "ribo": ("8A6A4E", "9C7A58", 0.5, 1, None, 0),
     "luoi": ("CB8268", "B26A54", 0.42, 1, "hat", 0.3),
@@ -55,7 +59,7 @@ CHAT = {
     "ll_ria": ("93B863", "7FA652", 0.35, 1, None, 0),
     "ll_nen": ("7DA04C", "668A3C", 0.45, 1, "hat", 0.6),
     "ll_dia": ("3F7A2C", "2F6322", 0.35, 1, None, 0),
-    "khong_bao": ("8CC8EA", "6FB2DE", 0.03, 0.42, None, 0),
+    "khong_bao": ("4A9FE6", "2C7FD0", 0.03, 0.62, None, 0),
 }
 CO_VAN = {"soi": 1.1, "hat": 1.0, "min": 0.8, "thach": 2.2}   # một ô ảnh vân phủ bao nhiêu mét
 
@@ -385,11 +389,16 @@ def te_bao_chat():
     """Khối thạch, mặt trên có sẵn chỗ lõm cho các bào quan. Kèm vài bào quan nhỏ."""
     k = Khoi("te_bao_chat", "ribo", "luoi", "golgi", "ti_the", "ti_the_trong")
     lui = 0.05
-    ngoai, vong, VONG = vien(lui, 0), [], 48
+    ngoai, vong, VONG = vien(lui, 0), [], 44
+    trong_o = [O_CAT[0] + 0.03 < 2 * pi * i / N < O_CAT[1] - 0.03 for i in range(N)]
+
+    def khoet(diem, q=1.0):
+        """Lùi phần nằm sau ô khoét vào trong; càng gần giữa tế bào càng ít."""
+        return [(x * (1 - LOM * q ** 3 / sqrt(x * x + y * y + 1e-9) * q), y * (1 - LOM * q ** 3 / sqrt(x * x + y * y + 1e-9) * q), z) if o else (x, y, z)
+                for (x, y, z), o in zip(diem, trong_o)]
     for j in range(1, VONG + 1):
         q, w = j / VONG, []
-        for x, y, _ in ngoai:
-            x, y = x * q, y * q
+        for x, y, _ in khoet([(x * q, y * q, 0) for x, y, _ in ngoai], q):
             z = day_bao_quan(x, y)
             z += (0.03 * noise.noise(Vector((x * 1.3, y * 1.3, 3))) + 0.012 * noise.noise(Vector((x * 5, y * 5, 8)))) * max(0.0, 1 - (MAT - z) / 0.12)
             z += 0.05 * max(0, (q - 0.94) / 0.06) ** 2     # hơi dâng ở mép như chất lỏng
@@ -397,7 +406,7 @@ def te_bao_chat():
         vong.append(w)
     v = k.luoi(vong, "te_bao_chat")
     k.mat(v[0], "te_bao_chat")
-    d = k.luoi([vong[-1], *[vien(lui, h) for h in (1.2, 0.9, 0.6, 0.34)], vien(lui + 0.06, 0.26)], "te_bao_chat")
+    d = k.luoi([vong[-1], *[khoet(vien(lui, h)) for h in (1.1, 0.78, DAY_LOM)], vien(lui, DAY_LOM - 0.004), vien(lui, 0.34), vien(lui + 0.06, 0.26)], "te_bao_chat")
     k.mat(d[-1][::-1], "te_bao_chat")
 
     # Lưới nội chất: tấm gấp khúc ôm quanh nhân
@@ -422,11 +431,30 @@ def te_bao_chat():
         vo_cat(k, m, TT, 0.018, "ti_the", "ti_the_trong", "ti_the_trong", 0.035, 26, 5)
         cung = [(-0.075 * sqrt(1 - (t / 0.25) ** 2), 0.075 * sqrt(1 - (t / 0.25) ** 2), t) for t in (-0.18 + 0.045 * i for i in range(9))]
         k.dai([m @ p for p in gap_khuc(cung, lambda s, t: Vector((t, s, 0)), 0.05)], lambda u: 0.017 * tl, -0.04, 0.03, "ti_the")
+    # Trong ô khoét phía trước: ti thể cắt mở, lưới nội chất, vài túi nhỏ, ribôxôm
+    co = set(k.bm.verts)
+    m = Matrix.Translation((0.46, 0.7, 0.17)) @ Matrix.Rotation(radians(-16), 4, "Z") @ Matrix.Scale(1.1, 4)
+    vo_cat(k, m, TT, 0.018, "ti_the", "ti_the_trong", "ti_the_trong", 0.035, 26, 5)
+    k.dai([m @ p for p in gap_khuc(cung, lambda s, t: Vector((t, s, 0)), 0.05)], lambda u: 0.019, -0.04, 0.03, "ti_the")
+    cung = [(0.27 + 0.05 * i, 0.74 - 0.02 * i, 0.96 + 0.085 * i) for i in range(4)]
+    k.dai(gap_khuc(cung, lambda s, t: Vector((s, t + 0.016 * sin(s * 17 + t * 9), 0)), 0.06), lambda u: 0.036, -0.02, 0.15, "luoi")
+    for x, y, r in ((-0.66, 0.6, .035), (-0.57, 0.55, .026), (-0.1, 0.56, .03), (0.0, 0.61, .022)):
+        k.cau((x, y, 0.02), r, "golgi", 10, 7)
+    rd = random.Random(8)
+    for _ in range(60):
+        x, y, r = rd.uniform(-0.72, 0.72), rd.uniform(0.5, 1.27), rd.uniform(0.011, 0.019)
+        o = [k.bm.verts.new((x + r * cos(u), y + r * sin(u), 0)) for u in (0, 1.257, 2.513, 3.77, 5.027)]
+        dinh = k.bm.verts.new((x, y, r))
+        for i in range(5):
+            k.mat((o[i], o[(i + 1) % 5], dinh), "ribo")
+    for v in k.bm.verts:
+        if v not in co:
+            v.co = MAT_DUNG @ v.co
     # Ribôxôm: hạt li ti rải trong tế bào chất
     rd, dem = random.Random(6), 0
-    while dem < 420:
+    while dem < 380:
         x, y = rd.uniform(-2.7, 2.7), rd.uniform(-2.7, 2.7)
-        if sqrt(x * x + y * y) > ban_kinh(np.arctan2(y, x)) - 0.12 or day_bao_quan(x, y) < MAT - 0.002:
+        if sqrt(x * x + y * y) > ban_kinh(np.arctan2(y, x)) - 0.12 or (abs(x) < 0.95 and y < -2.2) or day_bao_quan(x, y) < MAT - 0.002:
             continue
         dem += 1
         r, z = rd.uniform(0.011, 0.019), MAT + 0.03 * noise.noise(Vector((x * 1.3, y * 1.3, 3))) + 0.004
@@ -516,8 +544,10 @@ def luc_lap():
     """Các lục lạp cắt mở, bên trong là nhiều chồng đĩa mỏng nối nhau bằng các phiến dẹt."""
     k = Khoi("ll_vo", "ll_ria", "ll_nen", "ll_dia")
     rd = random.Random(9)
-    for lx, ly, g in LUC_LAP:
-        m = Matrix.Translation((lx, ly, MAT + 0.03)) @ Matrix.Rotation(radians(g), 4, "Z")
+    cho_dat = [Matrix.Translation((lx, ly, MAT + 0.03)) @ Matrix.Rotation(radians(g), 4, "Z") for lx, ly, g in LUC_LAP]
+    x, cao, g = LL_DUNG
+    cho_dat.append(MAT_DUNG @ Matrix.Translation((x, cao, 0.25)) @ Matrix.Rotation(radians(g), 4, "Z"))
+    for m in cho_dat:
         vo_cat(k, m, LL, 0.024, "ll_vo", "ll_ria", "ll_nen", 0.075, 40, 8)
         cho = [(-0.33, 0.01), (-0.2, 0.1), (-0.21, -0.09), (-0.065, 0.02), (0.05, 0.135), (0.045, -0.125), (0.17, 0.02), (0.29, 0.075), (0.28, -0.07)]
         for x, y in cho:

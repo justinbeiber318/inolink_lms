@@ -146,6 +146,8 @@ Kết luận: **Cần sửa**. Không có lỗi Chặn, nhưng Huy đã tự xem
 - **[Góp ý]** Lại gần, dưới mép trước của nhân có một vệt bầu dục mờ, là phần đáy nhân nhìn xuyên qua tế bào chất.
 - **[Góp ý]** File sát trần cả hai mức (97.984/100.000 tam giác, 4,82/5 MB), sửa tiếp thì đừng thêm chi tiết.
 
+**Đã sửa 30/12/2026 (L6-06, Người 2), chờ Huy xem lại hình:** cả hai lỗi Nên sửa. `khong_bao` xanh dương đậm hơn, độ đục từ 0,42 lên 0,62. Sau ô khoét, tế bào chất được khoét lõm vào 0,33 m, bên trong thấy lục lạp, ti thể, lưới nội chất cắt mở quay ra trước; lục lạp này chuyển từ mặt trên xuống nên tổng số vẫn là 7. Màng nhạt bớt (độ đục từ 0,28 xuống 0,2) để nhìn xuyên qua được. Bấm vào ô khoét sẽ hiện `mang_te_bao` vì màng nằm ngoài cùng. `kiem_tra_glb.py` ĐẠT (99.432 tam giác, 4,91 MB); khung đầu trùng khung cuối, lúc tách hẳn các bộ phận không chạm nhau; bấm chọn được đủ 6 thành phần; chạy lại script ra kết quả giống hệt. Góp ý về vệt mờ dưới nhân giữ nguyên.
+
 Đã kiểm tra: `kiem_tra_glb.py` ĐẠT; đủ 6 thành phần, mỗi thành phần một vật thể; thứ tự lớp từ ngoài vào đúng (thành → màng → tế bào chất); `thao_roi` tách theo tầng rồi về đúng chỗ cũ, các lớp không xuyên nhau ngoài chỗ chạm nhẹ đã ghi; phát lượt hai vẫn đúng; nhìn trên, dưới, các phía không thủng; cao nhất khoảng 6 m, nằm trong khung 10 m; console không có lỗi đỏ; `dung_lop6.py` chạy lại ra hình giống hệt (chỉ khác thứ tự tam giác trong file); không dùng model tải về; không có đường dẫn máy cá nhân.
 Chưa kiểm tra được: nhìn trên máy chiếu.
 
