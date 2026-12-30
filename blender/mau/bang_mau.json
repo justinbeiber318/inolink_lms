@@ -46,6 +46,8 @@
   "dong_sang":   {"hex": "D9A560", "nham": 0.38, "kim_loai": 0.6},
   "go_sang":     {"hex": "D8A56A", "nham": 0.6},
   "go_nhat":     {"hex": "D3B48E", "nham": 0.6},
+  "nhua_xanh":   {"hex": "7DBBF0", "nham": 0.15, "do_duc": 0.3},
+  "tia_nuoc":    {"hex": "BFE6FA", "nham": 0.1, "do_duc": 0.85},
   "vien_kinh":   {"hex": "CFEAF7", "nham": 0.05, "do_duc": 0.5},
   "vo_te_bao":   {"hex": "4C9A32", "nham": 0.4},
   "vo_te_bao_sang": {"hex": "7DB843", "nham": 0.4},
