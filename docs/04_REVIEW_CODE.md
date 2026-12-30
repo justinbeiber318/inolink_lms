@@ -46,3 +46,14 @@ Chưa kiểm tra được: ...
 ## Nhật ký review
 | Ngày | Mã việc | Người duyệt | Kết luận | Lỗi chặn |
 |---|---|---|---|---|
+| 30/12/2026 | L1-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Cần sửa | 1: `lop1.glb` mất dáng đi của `ban_nho` |
+
+### L1-05 – Lớp 1, 30/12/2026
+- **[Chặn]** `web-tho/models/lop1.glb`, `ban_nho` – bạn nhỏ trượt qua đường, chân tay không cử động, cũng không quay đầu nhìn hai bên. Kênh `weights` trong GLB chỉ có 2 khung, toàn số 0, dù `lop1.blend` có đủ keyframe. Do chế độ `NLA_TRACKS` trong `tools/xuat_glb.py` không xuất được shape key. Đã thử đổi thành `export_animation_mode="ACTIONS", export_merge_animation="NLA_TRACK"`: ra đủ 258 khung; lớp 1, 2, 3 vẫn đủ tên hoạt ảnh và báo ĐẠT.
+- **[Nên sửa]** `blender/lop-1/hoat_anh_lop1.py`, hàm `o_to` – 4 bánh xe không quay. Bánh đang ở kiểu xoay Quaternion nên Blender bỏ qua keyframe `rotation_euler`. Đã thử đặt `rotation_mode = "XYZ"` cho 4 bánh: quay đúng.
+- **[Nên sửa]** `blender/lop-1/hoat_anh_lop1.py`, hàm `ban_nho` – sửa lỗi Chặn xong sẽ lộ ra lỗi này: `nhac_phai` tăng dần từ khung 1 tới 98 nên bạn nhỏ co chân phải trong lúc đứng chờ (khung 40 là 0,4; khung 75 là 0,76). Lúc dừng, khung 248 chân cũng đang co hết. Cần giữ 0 tới khung 97 và cho độ co về 0 ở nửa bước đầu, nửa bước cuối.
+- **[Nên sửa]** Web thô chưa hiện tên tác giả hai model CC-BY của lớp 1 (Rules mục 4.4). Phần web, Người 2 làm. **Đã sửa 30/12/2026**, thêm cho cả lớp 2.
+- **[Góp ý]** `tools/kiem_tra_glb.py` vẫn báo ĐẠT khi kênh hoạt ảnh đứng yên. Nên cảnh báo khi kênh shape key toàn số 0.
+
+Đã kiểm tra: đủ vật thể, `kiem_tra_glb.py` ĐẠT, nhìn đủ bốn phía và từ trên xuống không thấy thủng hay nhấp nháy, console không có lỗi của trang, đèn đổi xanh → vàng → đỏ, xe dừng trước vạch, bạn nhỏ chỉ đi khi đèn đỏ, lặp lại vẫn đúng từ đầu, `dung_lop1.py` chạy lại được, không có linh kiện hay mạch điện.
+Chưa kiểm tra được: nhìn trên máy chiếu; so màu trực tiếp với Blender; chạy lại `hoat_anh_lop1.py`.
