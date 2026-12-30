@@ -1,0 +1,60 @@
+# Tiến độ
+
+Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạng thái từng việc nhỏ xem trong `Chia_viec_2_nguoi.xlsx`.
+
+## Đang ở đâu
+- **Đợt hiện tại:** Chuẩn bị
+- **Việc tiếp theo:** CB-01, CB-02
+- **Cập nhật lần cuối:** 30/12/2026
+
+## Mốc từng bài
+Đánh `x` khi đạt, để trống khi chưa.
+
+| Đợt | Bài | Đặc tả chốt | Khối thô | Mô hình đẹp | Hoạt ảnh | Review đạt | Nội dung duyệt |
+|---|---|---|---|---|---|---|---|
+| 1 | Lớp 4 – Bình lọc nước | | | | | | |
+| 2 | Lớp 3 – Hệ Mặt Trời | | | | | | |
+| 2 | Lớp 5 – Trống đồng | | | | | | |
+| 2 | Lớp 6 – Tế bào thực vật | | | | | | |
+| 3 | Lớp 1 – Đường đến trường | | | | | | |
+| 3 | Lớp 2 – Xe cứu hỏa, cứu thương | | | | | | |
+| 3 | Lớp 9 – Vườn rau IoT | | | | | | |
+| 4 | Lớp 7 – Xe tránh vật cản | | | | | | |
+| 4 | Lớp 8 – Trebuchet | | | | | | |
+
+**Khi nào được đánh dấu**
+- **Đặc tả chốt:** cả hai đã đọc và không còn câu hỏi.
+- **Khối thô:** GLB nháp đủ tên vật thể, đúng tâm quay.
+- **Mô hình đẹp:** xong hình, vật liệu, xem được trên web thô.
+- **Hoạt ảnh:** đủ hoạt ảnh, `kiem_tra_glb.py` báo ĐẠT.
+- **Review đạt:** không còn lỗi Chặn.
+- **Nội dung duyệt:** người phụ trách nội dung đồng ý.
+
+## Kiểm tra tiến độ hằng tuần
+1. Lọc Excel theo "Trễ" và "Chờ duyệt". Có việc nào nằm quá 2 ngày không?
+2. Mốc trong file này có khớp Excel không?
+3. Mở web thô, xem bài mới nhất. Chỉ tính là xong khi mô hình đã nạp và phát hoạt ảnh thật.
+4. Hết đợt có kịp ngày báo cáo không? Nếu không, chuyển sang phương án 4 bài.
+
+## Đang vướng
+| Ngày | Mã việc | Vướng gì | Cần ai |
+|---|---|---|---|
+
+## Quyết định đã chốt
+| Ngày | Quyết định |
+|---|---|
+| 30/12/2026 | Mô hình dựng bằng Blender |
+| 30/12/2026 | Làm hệ quả trước, chưa làm linh kiện |
+| 30/12/2026 | Xong mô hình 3D là ưu tiên số 1. Web chỉ làm thô để xem mô hình, sau làm lại web rồi đưa mô hình vào |
+
+## Bàn giao phiên
+Mỗi phiên thêm một dòng lên đầu.
+| Ngày | Người | Mã việc | Đã xong | Còn dở, lưu ý |
+|---|---|---|---|---|
+| 30/12/2026 | Claude | CB-02, CB-05 (một phần) | Sửa `xuat_glb.py`, `kiem_tra_glb.py`; thêm vật thể còn thiếu cho lớp 2, 3, 7, 8, 9; đưa dự án lên git | Báo người còn lại về tên mới và nhờ tải thử repo. Lớp 4 chưa chốt cách thể hiện nước đổi độ trong |
+
+## Để sau (khi làm lại web)
+- Trang chọn lớp, giao diện chính thức
+- Thao tác, nhiệm vụ, kết luận của 9 bài theo đặc tả
+- Mô phỏng theo lựa chọn của người học (đổi lớp lọc, đối trọng, ngưỡng tưới…)
+- Gắn vào LMS

@@ -1,0 +1,39 @@
+{
+  "_gioi_han": {"tam_giac": 100000, "dung_luong_mb": 5},
+  "lop1": {
+    "vat_the": ["mat_duong", "vach_qua_duong", "cot_den", "den_do", "den_vang", "den_xanh", "o_to", "ban_nho", "truong_hoc", "bien_bao", "den_do_sang", "den_vang_sang", "den_xanh_sang"],
+    "hoat_anh": ["qua_duong"]
+  },
+  "lop2": {
+    "vat_the": ["cuu_hoa_than", "cuu_hoa_cabin", "thang", "cuu_hoa_banh_1", "cuu_hoa_banh_2", "cuu_hoa_banh_3", "cuu_hoa_banh_4", "cuu_thuong_than", "cuu_thuong_cabin", "cuu_thuong_cua_sau", "cuu_thuong_den", "cuu_thuong_banh_1", "cuu_thuong_banh_2", "cuu_thuong_banh_3", "cuu_thuong_banh_4", "benh_vien", "nha_chay", "khoi_nha_chay"],
+    "hoat_anh": ["ghep_cuu_hoa", "nang_thang", "cuu_hoa_chay", "ghep_cuu_thuong", "cuu_thuong_chay"]
+  },
+  "lop3": {
+    "vat_the": ["mat_troi", "sao_thuy", "sao_kim", "trai_dat", "mat_trang", "sao_hoa", "sao_moc", "sao_tho", "sao_thien_vuong", "sao_hai_vuong", "diem_danh_dau", "quy_dao"],
+    "hoat_anh": ["tu_quay", "quay_quanh"]
+  },
+  "lop4": {
+    "vat_the": ["chai_nhua", "coc_hung", "coc_nuoc_duc", "lop_soi", "lop_cat", "lop_than", "lop_bong", "nuoc_trong_coc", "nuoc_duc", "dong_nuoc"],
+    "hoat_anh": ["do_nuoc"]
+  },
+  "lop5": {
+    "vat_the": ["mat_trong", "than_trong", "chan_trong", "quai_trong", "ngoi_sao", "vanh_1", "vanh_2", "vanh_3"],
+    "hoat_anh": ["tach_vanh"]
+  },
+  "lop6": {
+    "vat_the": ["thanh_te_bao", "mang_te_bao", "te_bao_chat", "nhan", "luc_lap", "khong_bao"],
+    "hoat_anh": ["thao_roi"]
+  },
+  "lop7": {
+    "vat_the": ["san_chay", "xe", "banh_truoc_trai", "banh_truoc_phai", "banh_sau_trai", "banh_sau_phai", "vat_can_1", "vat_can_2", "vat_can_3", "vat_can_4", "vat_can_5", "vach_xuat_phat", "vach_dich", "vung_song"],
+    "hoat_anh": ["chay_ne_vat_can"]
+  },
+  "lop8": {
+    "vat_the": ["khung_do", "tay_don", "hop_doi_trong", "vien_dan", "bia", "san_ban", "day_nem", "vach_do"],
+    "hoat_anh": ["ban"]
+  },
+  "lop9": {
+    "vat_the": ["luong_dat", "dat_kho", "dat_uot", "cay_rau", "voi_tuoi", "be_nuoc", "nuoc_trong_be", "khoi_dieu_khien", "bang_so_lieu", "tia_nuoc", "mat_troi"],
+    "hoat_anh": ["tuoi_nuoc"]
+  }
+}
