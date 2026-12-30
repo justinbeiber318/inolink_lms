@@ -40,10 +40,6 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 | Ngày | Mã việc | Vướng gì | Cần ai |
 |---|---|---|---|
 | 30/12/2026 | L1-06 | `xuat_glb.py` làm mất shape key, bạn nhỏ lớp 1 không bước chân. Cách sửa ghi trong nhật ký review L1-05 | Huy |
-<<<<<<< HEAD
-| 30/12/2026 | L7-01 đến L7-04 | Excel đang mở trên máy Huy nên chưa ghi được. Cần đổi lớp 7 sang "Chờ duyệt". Lớp 5 giữ "Chờ duyệt" vì Người 2 đã dựng xong | Huy đóng file Excel |
-=======
->>>>>>> l1-05-review
 
 ## Quyết định đã chốt
 | Ngày | Quyết định |
