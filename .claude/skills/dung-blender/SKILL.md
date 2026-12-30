@@ -7,8 +7,9 @@ description: Dựng, sửa hoặc xuất mô hình Blender cho bài học STEM 3
 
 ## Trước khi dựng
 1. Đọc mục của bài trong `docs/02_DAC_TA_9_BAI.md` và phần Blender trong `docs/03_RULES.md`.
-2. Lấy danh sách vật thể của bài trong `tools/danh_sach_vat_the.json`.
-3. Xem `blender/lop-N/` đã có file chưa. Có thì sửa tiếp, không dựng lại từ đầu.
+2. Xem ảnh của bài trong `docs/hinh-minh-hoa/` nếu có, dựng theo bố cục và màu của ảnh.
+3. Lấy danh sách vật thể của bài trong `tools/danh_sach_vat_the.json`.
+4. Xem `blender/lop-N/` đã có file chưa. Có thì sửa tiếp, không dựng lại từ đầu.
 
 ## Cách làm
 **Khối thô trước**

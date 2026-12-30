@@ -46,6 +46,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 | 30/12/2026 | Mô hình dựng bằng Blender |
 | 30/12/2026 | Dùng Blender 5.3 cho cả hai máy |
 | 30/12/2026 | Huy là Người 1 |
+| 30/12/2026 | Vật khó dựng đẹp thì dùng model miễn phí (CC0, CC-BY). Ảnh tham khảo để trong `docs/hinh-minh-hoa/` |
 | 30/12/2026 | Làm hệ quả trước, chưa làm linh kiện |
 | 30/12/2026 | Xong mô hình 3D là ưu tiên số 1. Web chỉ làm thô để xem mô hình, sau làm lại web rồi đưa mô hình vào |
 

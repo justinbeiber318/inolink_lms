@@ -30,7 +30,7 @@
 1. Chữ hiển thị là tiếng Việt có dấu, câu ngắn. Lớp 1–2 tối đa khoảng 12 từ một câu.
 2. Kiến thức lấy từ đặc tả. Muốn thêm thì phải có người phụ trách nội dung duyệt.
 3. Khi làm web chính thức, bài mô phỏng có dòng "Mô phỏng minh họa".
-4. Không dùng nhân vật, logo, mô hình có bản quyền. Tài nguyên tải về phải ghi nguồn và giấy phép vào `docs/NGUON_TAI_NGUYEN.md`.
+4. Không dùng nhân vật, logo, mô hình có bản quyền. Vật khó tự dựng đẹp (người, xe, cây) thì được dùng model miễn phí trên mạng, chỉ nhận giấy phép **CC0** hoặc **CC-BY**; không nhận loại cấm thương mại (NC), cấm chỉnh sửa (ND) hay nhân vật giống phim, truyện, game. Tài nguyên tải về phải ghi nguồn và giấy phép vào `docs/NGUON_TAI_NGUYEN.md`; loại CC-BY phải hiện tên tác giả trên web.
 
 ## 5. Làm việc 2 người
 1. **Excel** là nơi giao việc, hạn và trạng thái từng việc. **`05_TIEN_DO.md`** là mốc từng bài và ghi chú bàn giao.
