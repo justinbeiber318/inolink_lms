@@ -1,45 +1,59 @@
 # Phong cách mô hình
 
-Dùng chung cho cả 9 bài. Xem lại một lần sau khi duyệt bài mẫu lớp 4 (L4-07).
+Kiểu **mô hình sa bàn**: hình gọn, cạnh sắc, đủ chi tiết để giống đồ thật, mỗi chất liệu nhìn ra chất liệu đó. Dùng chung cho cả 9 bài, xem lại một lần sau khi duyệt bài mẫu lớp 4 (L4-07).
 
 ![Ảnh mẫu phong cách](phong_cach.png)
 
 ## Kiểu khối
-1. Ghép từ khối cơ bản: hộp, trụ, cầu, nón. Nhìn bóng dáng là nhận ra vật.
-2. Bo mọi cạnh nhìn thấy: Bevel 3 đoạn, rộng khoảng 3–5% cạnh lớn nhất của vật.
-3. Hình trụ và hình cầu 32 cạnh. Vật nhỏ lặp lại nhiều thì 12–16 cạnh.
-4. Mỗi vật 1–2 màu chính. Chi tiết quá nhỏ, đứng xa không thấy thì bỏ.
-5. Màu phẳng, không dùng ảnh texture, trừ khi bài thật sự cần (ví dụ hoa văn trống đồng).
-6. Hai vật cạnh nhau phải khác nhau rõ về độ sáng tối, để lên máy chiếu vẫn phân biệt được.
+1. **Đúng dáng trước:** dựng theo hình dáng thật của vật (thân xe có mui, hốc bánh, kính vát), không xếp hộp và cầu trơn.
+2. **Cạnh sắc:** Bevel 2 đoạn, rộng 0,5–2 cm với vật cỡ 1–3 m, bật Harden Normals. Chỉ thân xe và vật vốn bo tròn mới tới 3 cm.
+3. **Chi tiết vừa đủ:** mỗi vật chính có 3–6 chi tiết giúp nhận ra nó, ví dụ khung cửa sổ, hàng ngói, đèn xe, mâm, tay nắm. Đứng xa không thấy thì bỏ.
+4. **Khác chất liệu:** chọn vật liệu theo chất thật. Sơn bóng, kính, kim loại đặt cạnh cỏ, gỗ, đất nhám.
+5. **Tán lá, đá:** khối đa diện mặt phẳng (Shade Flat), 2 tông màu. Các vật còn lại làm mượt theo góc 30–35°.
+6. **Vật tròn:** 48 cạnh cho vật chính, 10–24 cạnh cho vật nhỏ.
+7. Màu phẳng, không dùng ảnh texture, trừ khi bài thật sự cần (ví dụ hoa văn trống đồng).
+8. Vật chứa trong suốt có thành dày thật, nước nằm lọt bên trong, không trùng mặt với thành.
+
+**Tránh kiểu đất sét:** mọi vật cùng độ nhám, cạnh bo to tròn, khối trơn không chi tiết, ánh sáng phẳng không có bóng.
 
 ## Bảng màu
 Vật liệu có sẵn trong `blender/mau/mau.blend`. Chọn theo tên, không tự pha màu mới.
 
-| Vật liệu | Mã màu | Gợi ý dùng cho | Đặc biệt |
-|---|---|---|---|
-| `mau_do` | #E5484D | Mái nhà, xe cứu hỏa, đèn đỏ, điểm nhấn |  |
-| `mau_cam` | #F5862E | Điểm nhấn, vật cản |  |
-| `mau_vang` | #FFC93C | Đèn vàng, biển báo, ngôi sao |  |
-| `mau_xanh_la` | #58B368 | Cỏ, nền, đèn xanh, lá non |  |
-| `mau_xanh_la_dam` | #2F7D4F | Tán cây, lá già |  |
-| `mau_xanh_duong` | #3B82E0 | Xe, vật chính |  |
-| `mau_xanh_nhat` | #9AD7F5 | Kính, cửa sổ |  |
-| `mau_tim` | #8E5BD0 | Nhân tế bào, điểm nhấn |  |
-| `mau_hong` | #F58FB0 | Màng tế bào, điểm nhấn |  |
-| `mau_go` | #C98F55 | Gỗ, khung, cửa |  |
-| `mau_nau` | #7A4E36 | Thân cây, đất |  |
-| `mau_cat` | #EBCF94 | Cát, đất khô |  |
-| `mau_trang` | #F7F5F0 | Tường, bông, xe cứu thương |  |
-| `mau_xam_nhat` | #C9CED6 | Mâm xe, khói, chi tiết phụ |  |
-| `mau_xam` | #7C8594 | Mặt đường, sỏi, khối kĩ thuật |  |
-| `mau_den` | #2B2F38 | Lốp xe, than hoạt tính |  |
-| `mau_dong` | #C07A3E | Trống đồng | kim loại 0.8 |
-| `mau_phat_sang` | #FFB52E | Mặt Trời | phát sáng 0.5 |
-| `mau_nhua_trong` | #DDEFF7 | Chai, cốc | độ đục 0.25 |
-| `mau_nuoc_trong` | #5BB8F0 | Nước sạch, vùng sóng | độ đục 0.6 |
-| `mau_nuoc_duc` | #8F7447 | Nước đục | độ đục 0.9 |
+| Vật liệu | Mã màu | Độ nhám | Gợi ý dùng cho | Đặc biệt |
+|---|---|---|---|---|
+| `mau_do` | #D62839 | 0.25 | Xe cứu hỏa, đèn đỏ, điểm nhấn |  |
+| `mau_cam` | #F07F13 | 0.3 | Vật cản, đèn xe, điểm nhấn |  |
+| `mau_vang` | #FFBF1F | 0.3 | Đèn vàng, biển báo, ngôi sao |  |
+| `mau_xanh_la` | #2FA84F | 0.3 | Đèn xanh, lục lạp |  |
+| `mau_xanh_duong` | #1767D2 | 0.25 | Xe, biển báo, vật chính |  |
+| `mau_xanh_nhat` | #7CC8F2 | 0.3 | Điểm nhấn |  |
+| `mau_tim` | #7A3FC4 | 0.3 | Nhân tế bào |  |
+| `mau_hong` | #F0719B | 0.35 | Màng tế bào |  |
+| `mau_trang` | #F4F5F7 | 0.35 | Khung cửa, vạch đường, xe cứu thương, bông |  |
+| `mau_xam_nhat` | #BFC5CD | 0.5 | Vỉa hè, bê tông, khói |  |
+| `mau_xam` | #717A86 | 0.6 | Cản xe, sỏi, khối kĩ thuật |  |
+| `mau_den` | #1E2127 | 0.4 | Chi tiết nhựa đen, than hoạt tính |  |
+| `mau_co` | #6DA544 | 0.95 | Nền cỏ |  |
+| `mau_la_dam` | #3B7A35 | 0.85 | Tán lá phần tối |  |
+| `mau_la_sang` | #5E9E3E | 0.85 | Tán lá phần sáng, rau |  |
+| `mau_go` | #A86A3A | 0.7 | Gỗ, cửa, khung trebuchet |  |
+| `mau_nau` | #5E3D28 | 0.9 | Thân cây, gỗ tối |  |
+| `mau_dat` | #805A3C | 0.95 | Đất |  |
+| `mau_cat` | #E3C483 | 0.95 | Cát, đất khô |  |
+| `mau_tuong` | #F3E9D6 | 0.9 | Tường nhà |  |
+| `mau_ngoi` | #B5472F | 0.75 | Mái ngói, gạch |  |
+| `mau_nhua_duong` | #42474F | 0.95 | Mặt đường |  |
+| `mau_cao_su` | #191A1D | 0.85 | Lốp xe |  |
+| `mau_kim_loai` | #D3D7DC | 0.25 | Mâm xe, tay nắm, trục quay | kim loại 1 |
+| `mau_dong` | #B8763A | 0.35 | Trống đồng | kim loại 1 |
+| `mau_kinh` | #16293A | 0.05 | Kính xe, cửa sổ |  |
+| `mau_phat_sang` | #FFB52E | 0.6 | Mặt Trời | phát sáng 0.5 |
+| `mau_nhua_trong` | #E4F3FA | 0.05 | Chai, cốc | độ đục 0.14 |
+| `mau_nuoc_trong` | #1E90E8 | 0.05 | Nước sạch, vùng sóng | độ đục 0.65 |
+| `mau_nuoc_duc` | #6E4510 | 0.3 | Nước đục | độ đục 0.96 |
 
 ## Lưu ý
-- Vật trong suốt chỉ dùng cho chai, cốc, nước, vùng sóng. Đặt nhiều lớp trong suốt lồng nhau thì phải xem thử trên web thô vì dễ hiện sai thứ tự.
+- **Ánh sáng trên web:** kính, sơn và kim loại cần có môi trường để phản chiếu. Web phải đặt environment map (three.js: `RoomEnvironment`) và một đèn nắng có bóng đổ. Thiếu thì kim loại bị đen, hình bị phẳng.
+- Vật trong suốt chỉ dùng cho chai, cốc, nước, vùng sóng. Lồng nhiều lớp thì phải xem thử trên web vì dễ hiện sai thứ tự.
 - Để View Transform là **Standard** (file mẫu đã đặt sẵn) thì màu trong Blender mới gần với web.
 - Thiếu màu: thêm vào `blender/mau/bang_mau.json`, chạy lại `tao_file_mau.py` rồi báo người còn lại. File bài đã tạo trước đó không tự cập nhật theo.

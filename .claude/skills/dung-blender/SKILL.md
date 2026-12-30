@@ -16,7 +16,7 @@ description: Dựng, sửa hoặc xuất mô hình Blender cho bài học STEM 3
 - Xuất GLB nháp, xem trên web thô để chắc tỉ lệ và hướng đúng trước khi làm đẹp.
 
 **Hoàn thiện sau**
-- Bo cạnh nhẹ (Bevel), Shade Smooth hợp lí, 1–2 màu chính mỗi vật.
+- Theo `docs/06_PHONG_CACH.md`: cạnh sắc, đủ chi tiết nhận dạng, vật liệu `mau_...` có sẵn trong file mẫu.
 - Vật nhỏ lặp lại (lá, sỏi, cánh hoa) dùng chung mesh data.
 - Giữ nguyên tên và origin đã chốt.
 
