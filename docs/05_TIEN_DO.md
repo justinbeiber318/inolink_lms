@@ -4,7 +4,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 
 ## Đang ở đâu
 - **Đợt hiện tại:** Đợt 1, bài mẫu lớp 1
-- **Việc tiếp theo:** Người 2 xem lại lớp 1 đã sửa (L1-06), cả hai duyệt bài mẫu (L1-07), duyệt CB-04, chốt CB-05, Người 2 review lớp 2 (L2-05), lớp 4 (L4-05), lớp 7 (L7-05) và lớp 9 (L9-05), Huy xem lại kết quả review lớp 3 (L3-05), lớp 5 (L5-05) rồi chốt, Người 2 sửa lỗi Nên sửa của lớp 3 (L3-06) và làm lại hình lớp 6 cho bớt trẻ con (L6-06)
+- **Việc tiếp theo:** Huy review lớp 8 (L8-05), Người 2 xem lại lớp 1 đã sửa (L1-06), cả hai duyệt bài mẫu (L1-07), duyệt CB-04, chốt CB-05, Người 2 review lớp 2 (L2-05), lớp 4 (L4-05), lớp 7 (L7-05) và lớp 9 (L9-05), Huy xem lại kết quả review lớp 3 (L3-05), lớp 5 (L5-05) rồi chốt, Người 2 sửa lỗi Nên sửa của lớp 3 (L3-06) và làm lại hình lớp 6 cho bớt trẻ con (L6-06)
 - **Cập nhật lần cuối:** 30/12/2026
 
 ## Mốc từng bài
@@ -20,7 +20,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 | 3 | Lớp 2 – Xe cứu hỏa, cứu thương | | x | x | x | | |
 | 3 | Lớp 9 – Vườn rau IoT | | x | x | x | | |
 | 4 | Lớp 7 – Xe tránh vật cản | | x | x | x | | |
-| 4 | Lớp 8 – Trebuchet | | | | | | |
+| 4 | Lớp 8 – Trebuchet | | x | x | x | | |
 
 **Khi nào được đánh dấu**
 - **Đặc tả chốt:** cả hai đã đọc và không còn câu hỏi.
@@ -57,6 +57,7 @@ Mỗi phiên thêm một dòng lên đầu.
 | Ngày | Người | Mã việc | Đã xong | Còn dở, lưu ý |
 |---|---|---|---|---|
 | 30/12/2026 | Huy | Lớp 1, lớp 2 (sửa theo ý Huy), L6-05 | **Lớp 1:** thêm đèn đi bộ (`den_di_bo`, `den_di_bo_do_sang`, `den_di_bo_xanh_sang`), xe dừng hẳn thì đổi sang xanh, bạn nhỏ mới đi. ĐẠT, 81.516 tam giác, 4,96 MB. **Lớp 2:** cuối `cuu_hoa_chay` xe nâng thang, phun nước, lửa nhỏ dần, hơi nước bốc lên rồi khói mới tan. ĐẠT, 98.404 tam giác, 3,53 MB. Đã xem cả hai trên web thô. Đặc tả hai bài đã cập nhật theo | Người 2 khi review lớp 1, 2 thì xem bản này. **Danh sách vật thể có tên mới:** lớp 1 thêm 3, lớp 2 thêm 7 (lửa tách khỏi `khoi_nha_chay`). `cuu_hoa_chay` dài 11,8 giây, hơn mức 3–10 giây. Lớp 1 sát trần 5 MB, lớp 2 sát trần 100.000 tam giác, đừng thêm chi tiết. **Lớp 6:** Huy chưa duyệt hình vì trông trẻ con, Người 2 sửa theo gợi ý trong `04_REVIEW_CODE.md` |
+| 30/12/2026 | Người 2 (Claude) | L8-01 đến L8-04 | Dựng lớp 8 theo `anh-minh-hoa/lop-8/`: đủ 8 vật thể, hoạt ảnh `ban` dài 10 giây, `kiem_tra_glb.py` ĐẠT (23.367 tam giác, 1,01 MB), đã phát trên web thô. Chuyển động tính bằng `mo_phong.py` (mô phỏng vật lí, chiếu chậm 2,4 lần) rồi ghi thành keyframe; đạn trúng tâm bia. Không dùng model tải về | Chờ duyệt hình. Hoạt ảnh kết thúc lúc đạn nằm dưới đất, lặp lại thì về tư thế chờ. Hoạt ảnh chỉ đúng với một mức đối trọng và một vị trí trục; web cho kéo thanh trượt thì tự tính lại, dùng công thức trong `mo_phong.py`. Khối lượng trong đó chọn cho chuyển động đẹp, không phải số liệu bài học. Thước có 25 vạch, vạch đỏ thứ 20 ngang với bia; số, đường bay và cờ các lần bắn để web làm |
 | 30/12/2026 | Huy | L6-05 | Review lớp 6: Đạt, không có lỗi Chặn. Chi tiết trong `04_REVIEW_CODE.md`. Excel: đổi lại người ở L3-05 (Người 1) và L3-06 (Người 2) cho khớp thực tế | Huy tự mở web thô xem lại rồi chốt. Người 2 sửa mép không bào bị răng cưa (L6-06). Các bào quan ngoài đặc tả cần người phụ trách nội dung duyệt |
 | 30/12/2026 | Huy | L1-06, L3-05, L5-05 | Xóa chữ CICADA trên biển số trước và sau của ô tô lớp 1 (cả `tai_ve.blend` lẫn `lop1.blend`), xuất lại `lop1.glb`: ĐẠT, 4,88 MB. Review lớp 3 và lớp 5: cả hai Đạt, không có lỗi Chặn. Chi tiết trong `04_REVIEW_CODE.md` | Huy tự mở web thô xem lại rồi chốt. Lớp 3 có 2 lỗi Nên sửa cho Người 2: Mặt Trăng quay quá nhanh, ảnh Trái Đất 2048 px. Nội dung thêm ngoài đặc tả của hai bài cần người phụ trách nội dung duyệt |
 | 30/12/2026 | Người 2 (Claude) | L6-01 đến L6-04 | Dựng lớp 6 theo `anh-minh-hoa/lop-6/`: đủ 6 thành phần, hoạt ảnh `thao_roi` dài 9,5 giây, `kiem_tra_glb.py` ĐẠT (72.354 tam giác, 1,67 MB), đã phát trên web thô. Tự dựng hết bằng `dung_lop6.py`, không dùng model tải về | Chờ duyệt hình. Vài bào quan ngoài đặc tả (dải cam đỏ, túi cam, hạt vàng) theo ảnh mẫu, gộp trong `te_bao_chat`, không có tên riêng: cần người phụ trách nội dung duyệt. Thành tế bào là một khối, tháo rời theo tầng chứ không bung từng mảnh như ảnh mẫu. Thêm 6 màu vào bảng màu. Phần so với tế bào động vật để web làm. Web thô có góc nhìn riêng cho lớp 6 |
