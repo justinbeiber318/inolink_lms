@@ -4,7 +4,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 
 ## Đang ở đâu
 - **Đợt hiện tại:** Đợt 1, bài mẫu lớp 1
-- **Việc tiếp theo:** Người 2 xem lại lớp 1 đã sửa (L1-06), cả hai duyệt bài mẫu (L1-07), duyệt CB-04, chốt CB-05, Người 2 review lớp 2 (L2-05), lớp 4 (L4-05), lớp 7 (L7-05) và lớp 9 (L9-05), Huy xem lại kết quả review lớp 5 (L5-05), lớp 8 (L8-05) rồi chốt, Người 2 sửa thước lớp 8 (L8-06), Huy xem lại lớp 3 đã sửa (L3-06) và hình mới của lớp 6 (L6-06)
+- **Việc tiếp theo:** Người 2 xem lại lớp 1 đã sửa (L1-06), cả hai duyệt bài mẫu (L1-07), duyệt CB-04, chốt CB-05, Người 2 review lớp 2 (L2-05), lớp 4 (L4-05), lớp 7 (L7-05) và lớp 9 (L9-05), Huy xem lại kết quả review lớp 5 (L5-05), lớp 8 (L8-05) rồi chốt, Người 2 sửa thước lớp 8 (L8-06), Huy tự xem lớp 3 đã sửa (L3-06) và hình mới của lớp 6 (L6-06) rồi chốt (Claude đã xem lại, cả hai Đạt)
 - **Cập nhật lần cuối:** 30/12/2026
 
 ## Mốc từng bài
@@ -79,6 +79,7 @@ Mỗi phiên thêm một dòng lên đầu.
 | 30/12/2026 | Huy | CB-01 | Chốt Blender 5.3, tạo `blender/mau/mau.blend` | Người 2 cần cài Blender 5.3. Bài mới: mở file mẫu rồi Save As |
 | 30/12/2026 | Claude | CB-02, CB-05 (một phần) | Sửa `xuat_glb.py`, `kiem_tra_glb.py`; thêm vật thể còn thiếu cho lớp 2, 3, 7, 8, 9; đưa dự án lên git | Báo người còn lại về tên mới và nhờ tải thử repo. Lớp 4 chưa chốt cách thể hiện nước đổi độ trong |
 | 30/12/2026 | Huy | L8-05 | Review lớp 8: Đạt, không có lỗi Chặn. Chi tiết trong `04_REVIEW_CODE.md` | Huy tự mở web thô xem lại rồi chốt. Người 2 sửa đầu thước thò ra ngoài bãi (L8-06); tay đòn khựng và dây đơ sau khi nhả đạn thì tùy |
+| 30/12/2026 | Huy | L3-06, L6-06 (xem lại) | Xem lại lớp 3 và lớp 6 sau khi Người 2 sửa: cả hai Đạt, các lỗi Nên sửa đã xử lí. Chi tiết trong `04_REVIEW_CODE.md` | Huy tự xem trên web thô, nhất là hình lớp 6, rồi chốt. Hai người thống nhất cho lớp 6 dùng Transmission (ngoài Rules mục 2.6) |
 
 ## Để sau (khi làm lại web)
 - Chuyển động phụ trong cảnh: xem `07_CHUYEN_DONG_LAM_SAU.md`
