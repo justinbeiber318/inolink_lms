@@ -4,7 +4,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 
 ## Đang ở đâu
 - **Đợt hiện tại:** Đợt 1, bài mẫu lớp 1
-- **Việc tiếp theo:** Người 2 xem lại lớp 1 đã sửa (L1-06), cả hai duyệt bài mẫu (L1-07), duyệt CB-04, chốt CB-05, Người 2 review lớp 2 (L2-05), lớp 4 (L4-05), lớp 7 (L7-05) và lớp 9 (L9-05), Huy review lớp 3 (L3-05) và lớp 5 (L5-05)
+- **Việc tiếp theo:** Người 2 xem lại lớp 1 đã sửa (L1-06), cả hai duyệt bài mẫu (L1-07), duyệt CB-04, chốt CB-05, Người 2 review lớp 2 (L2-05), lớp 4 (L4-05), lớp 7 (L7-05) và lớp 9 (L9-05), Huy review lớp 3 (L3-05), lớp 5 (L5-05) và lớp 6 (L6-05)
 - **Cập nhật lần cuối:** 30/12/2026
 
 ## Mốc từng bài
@@ -15,7 +15,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 | 1 | Lớp 1 – Đường đến trường (bài mẫu) | | x | x | x | | |
 | 2 | Lớp 3 – Hệ Mặt Trời | | x | x | x | | |
 | 2 | Lớp 5 – Trống đồng | | x | x | x | | |
-| 2 | Lớp 6 – Tế bào thực vật | | | | | | |
+| 2 | Lớp 6 – Tế bào thực vật | | x | x | x | | |
 | 3 | Lớp 4 – Bình lọc nước | | x | x | x | | |
 | 3 | Lớp 2 – Xe cứu hỏa, cứu thương | | x | x | x | | |
 | 3 | Lớp 9 – Vườn rau IoT | | x | x | x | | |
@@ -56,6 +56,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 Mỗi phiên thêm một dòng lên đầu.
 | Ngày | Người | Mã việc | Đã xong | Còn dở, lưu ý |
 |---|---|---|---|---|
+| 30/12/2026 | Người 2 (Claude) | L6-01 đến L6-04 | Dựng lớp 6 theo `anh-minh-hoa/lop-6/`: đủ 6 thành phần, hoạt ảnh `thao_roi` dài 9,5 giây, `kiem_tra_glb.py` ĐẠT (72.354 tam giác, 1,67 MB), đã phát trên web thô. Tự dựng hết bằng `dung_lop6.py`, không dùng model tải về | Chờ duyệt hình. Vài bào quan ngoài đặc tả (dải cam đỏ, túi cam, hạt vàng) theo ảnh mẫu, gộp trong `te_bao_chat`, không có tên riêng: cần người phụ trách nội dung duyệt. Thành tế bào là một khối, tháo rời theo tầng chứ không bung từng mảnh như ảnh mẫu. Thêm 6 màu vào bảng màu. Phần so với tế bào động vật để web làm. Web thô có góc nhìn riêng cho lớp 6 |
 | 30/12/2026 | Huy | L1-06 | Sửa hết lỗi trong review L1-05: bạn nhỏ bước chân và quay đầu, 4 bánh xe lăn khớp quãng đường, không co chân lúc chờ. Sửa thêm bàn chân lún xuống đất. `kiem_tra_glb.py` ĐẠT (79.852 tam giác, 4,88 MB), đã phát trên web thô. File lớp 1, 2, 4, 7 mở ra ở chế độ có màu | Chờ Người 2 xem lại. **`xuat_glb.py` đổi chế độ xuất** sang `ACTIONS` gộp theo NLA track: đã so từng kênh, lớp 2, 3, 4, 5, 7, 9 không đổi nên không cần xuất lại. `kiem_tra_glb.py` nay báo lỗi khi shape key đứng yên suốt. File lớp 3, 5 của Người 2 chưa đổi khung nhìn, muốn đổi thì chạy `blender/mau/khung_nhin.py`. Biển số ô tô còn chữ CICADA có sẵn trong model, trái quy định không có chữ, chưa sửa |
 | 30/12/2026 | Người 2 (Claude) | L5-01 đến L5-04 | Dựng lớp 5 theo `anh-minh-hoa/lop-5/`: đủ 9 vật thể, hoạt ảnh `tach_vanh` dài 9,5 giây, `kiem_tra_glb.py` ĐẠT (83.652 tam giác, 4,38 MB), đã phát trên web thô. Hoa văn lấy từ model Sketchfab (`lay_hoa_van.py` → `anh/` → `dung_lop5.py`) | Chờ duyệt hình. Ngôi sao 12 cánh; vành 1 chim lạc, vành 2 răng cưa, vành 3 vòng tròn nối nhau. Bỏ tượng cóc vì ảnh mẫu không có. Đường kính mô hình 4,12 m cho dễ nhìn, web tự ghi số đo thật. Thay bản nháp của Huy (bản cũ xem ở commit `28a74ad`); giữ ý tưởng `truc_giua` của Huy: trục vàng chỉ hiện khi tách vành. Làm trước khi bài mẫu lớp 1 được duyệt (L1-07). Web thô có thêm góc nhìn riêng và thẻ giới thiệu ý nghĩa trống đồng cho lớp 5; lời trong thẻ (`lop5_gioi_thieu.json`) cần người phụ trách nội dung duyệt |
 | 30/12/2026 | Người 2 (Claude) | L1-05 | Review lớp 1: Cần sửa, 1 lỗi Chặn. Chi tiết ở nhật ký trong `04_REVIEW_CODE.md`. Web thô hiện tên tác giả model tải về cho lớp 1, 2, 3, 4, 7. Cập nhật Excel: CB-02, CB-03 Xong; L3-01 đến L3-04 Chờ duyệt | Người 2 tự mở web thô xem lại rồi chốt kết quả. Lớp 2 và lớp 3 đã đổi người làm nên đổi luôn người review: Người 2 xem lớp 2, Huy xem lớp 3 |
