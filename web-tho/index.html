@@ -77,6 +77,37 @@ const den = new THREE.DirectionalLight(0xffffff, 1.5);
 const denDiem = new THREE.PointLight(0xffffff, 3.5, 0, 0);
 canh.add(den, denDiem);
 
+// Bầu trời cho bài có nguồn sáng riêng: sao và quầng sáng, chỉ để trang trí nên không nằm trong GLB
+const troi = new THREE.Group();
+canh.add(troi);
+{
+  const viTri = [], mau = [];
+  for (let i = 0; i < 1500; i++) {
+    const p = new THREE.Vector3().randomDirection().multiplyScalar(200), s = 0.25 + 0.75 * Math.random() ** 3;
+    viTri.push(p.x, p.y, p.z);
+    mau.push(s, s, s);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(viTri, 3));
+  g.setAttribute("color", new THREE.Float32BufferAttribute(mau, 3));
+  troi.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 2, sizeAttenuation: false, vertexColors: true })));
+}
+const tamQuang = document.createElement("canvas");
+tamQuang.width = tamQuang.height = 256;
+{
+  const c = tamQuang.getContext("2d"), m = c.createRadialGradient(128, 128, 0, 128, 128, 128);
+  m.addColorStop(0, "rgba(255,190,80,1)");
+  m.addColorStop(0.36, "rgba(255,160,50,0.75)");
+  m.addColorStop(0.55, "rgba(255,110,20,0.22)");
+  m.addColorStop(1, "rgba(255,80,0,0)");
+  c.fillStyle = m;
+  c.fillRect(0, 0, 256, 256);
+}
+const quang = new THREE.Sprite(new THREE.SpriteMaterial({
+  map: new THREE.CanvasTexture(tamQuang), blending: THREE.AdditiveBlending, depthWrite: false }));
+quang.material.map.colorSpace = THREE.SRGBColorSpace;
+troi.add(quang);
+
 const cam = new THREE.PerspectiveCamera(45, 1, 0.01, 1000);
 const xoay = new OrbitControls(cam, ve.domElement);
 
@@ -152,7 +183,7 @@ async function napBai(so) {
   }
   if (gltf.animations.length) themNut(nut, "■ Dừng", () => { mixer.stopAllAction(); baoTin("Đã dừng."); });
   baoTin(`Đã nạp ${duongDan}, ${gltf.animations.length} hoạt ảnh. Bấm vào vật thể để xem ${thongTin ? "thông tin" : "tên"}.` +
-    (thongTin ? "\n" + thongTin.ghi_chu + "." : ""));
+    (thongTin ? "\n" + thongTin.ghi_chu + ".\n" + thongTin.ghi_nguon + "." : ""));
   if (!thongTin) return;
   themNut(nutVat, "Toàn cảnh", () => { bang.hidden = true; datCamera(); });
   for (const [ten, tin] of Object.entries(thongTin.vat_the)) themNut(nutVat, tin.ten, () => xemThongTin(ten));
@@ -162,9 +193,14 @@ function datAnhSang(tenVatSang) {
   const vat = tenVatSang && gltf.scene.getObjectByName(tenVatSang);
   den.visible = !vat;
   denDiem.visible = !!vat;
-  if (vat) vat.getWorldPosition(denDiem.position);
-  canh.environmentIntensity = vat ? 0.06 : 0.7;
-  canh.background = new THREE.Color(vat ? 0x0b1020 : 0xe8e8e8);
+  troi.visible = !!vat;
+  if (vat) {
+    vat.getWorldPosition(denDiem.position);
+    quang.position.copy(denDiem.position);
+    quang.scale.setScalar(new THREE.Box3().setFromObject(vat).getSize(new THREE.Vector3()).x * 2.1);
+  }
+  canh.environmentIntensity = vat ? 0.14 : 0.7;
+  canh.background = new THREE.Color(vat ? 0x04060d : 0xe8e8e8);
 }
 
 function xemThongTin(ten) {
@@ -184,7 +220,12 @@ function xemThongTin(ten) {
   // Đứng chếch phía nguồn sáng để thấy cả nửa sáng lẫn nửa tối
   const huong = denDiem.position.clone().sub(viTriCu).setY(0);
   if (huong.lengthSq() < 1e-6) huong.set(0, 0, 1);
-  huong.normalize().applyAxisAngle(new THREE.Vector3(0, 1, 0), 1).setY(0.35).setLength(r * 3.5);
+  huong.normalize();
+  // Thử vài góc, lấy góc đầu tiên không bị thiên thể khác che (Mặt Trăng nằm sát Trái Đất)
+  const goc = [1, -1, 1.8, -1.8, 2.6].map(g =>
+    huong.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), g).setY(0.35).setLength(r * 3.5));
+  huong.copy(goc.find(h => !new THREE.Raycaster(viTriCu, h.clone().normalize(), 0, h.length() * 1.2)
+    .intersectObject(gltf.scene).some(c => tenVat(c.object) !== ten && thongTin.vat_the[tenVat(c.object)])) ?? goc[0]);
   cam.position.copy(viTriCu).add(huong);
   xoay.target.copy(viTriCu);
   xoay.update();
@@ -212,7 +253,7 @@ function datCamera() {
   const nuaGoc = THREE.MathUtils.degToRad(cam.fov / 2);
   const xa = r / Math.sin(Math.min(nuaGoc, Math.atan(Math.tan(nuaGoc) * cam.aspect)));
   // Mặt trước mô hình là -Y trong Blender, sang GLB thành +Z
-  cam.position.set(0.5, 0.5, 1).setLength(xa).add(giua);
+  cam.position.set(0.5, 0.5, 1).setLength(thongTin ? xa * 0.8 : xa).add(giua);
   cam.near = r / 1000;
   cam.far = r * 100;
   cam.updateProjectionMatrix();

@@ -1,5 +1,6 @@
 {
   "ghi_chu": "Kích thước và khoảng cách không theo tỉ lệ thật",
+  "ghi_nguon": "Mô hình: Solar System Custom của Alberto Benítez (Sketchfab), CC BY 4.0, đã chỉnh sửa. Ảnh Sao Kim, Sao Hỏa, vành Sao Thổ: Solar System Scope, CC BY 4.0",
   "nguon_so_lieu": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
   "vat_the": {
     "mat_troi": {"ten": "Mặt Trời", "mo_ta": "Ngôi sao ở giữa, chiếu sáng và sưởi ấm các hành tinh.", "so_lieu": {"Đường kính": "khoảng 1,39 triệu km"}},
@@ -8,6 +9,7 @@
     "trai_dat": {"ten": "Trái Đất", "mo_ta": "Ngôi nhà của chúng ta. Trái Đất tự quay nên có ngày và đêm. Chấm đỏ là Việt Nam.", "so_lieu": {"Thứ tự từ Mặt Trời": "3", "Đường kính": "12.756 km", "Cách Mặt Trời": "149,6 triệu km", "Một vòng quanh Mặt Trời": "khoảng 365 ngày", "Tự quay một vòng": "khoảng 24 giờ", "Mặt trăng": "1"}},
     "mat_trang": {"ten": "Mặt Trăng", "mo_ta": "Quay quanh Trái Đất. Mặt Trăng không tự phát sáng.", "so_lieu": {"Đường kính": "3.475 km", "Cách Trái Đất": "384 nghìn km", "Một vòng quanh Trái Đất": "27,3 ngày"}},
     "sao_hoa": {"ten": "Sao Hỏa", "mo_ta": "Hành tinh có màu đỏ cam, nhỏ hơn Trái Đất.", "so_lieu": {"Thứ tự từ Mặt Trời": "4", "Đường kính": "6.792 km", "Cách Mặt Trời": "228 triệu km", "Một vòng quanh Mặt Trời": "687 ngày", "Tự quay một vòng": "24,6 giờ", "Mặt trăng": "2"}},
+    "vanh_dai_tieu_hanh_tinh": {"ten": "Vành đai tiểu hành tinh", "mo_ta": "Rất nhiều khối đá nhỏ quay quanh Mặt Trời, nằm giữa Sao Hỏa và Sao Mộc.", "so_lieu": {}},
     "sao_moc": {"ten": "Sao Mộc", "mo_ta": "Hành tinh lớn nhất trong hệ Mặt Trời.", "so_lieu": {"Thứ tự từ Mặt Trời": "5", "Đường kính": "142.984 km", "Cách Mặt Trời": "778,5 triệu km", "Một vòng quanh Mặt Trời": "gần 12 năm", "Tự quay một vòng": "9,9 giờ", "Mặt trăng": "ít nhất 95"}},
     "sao_tho": {"ten": "Sao Thổ", "mo_ta": "Có vành đai rất lớn và dễ nhận ra.", "so_lieu": {"Thứ tự từ Mặt Trời": "6", "Đường kính": "120.536 km", "Cách Mặt Trời": "1.432 triệu km", "Một vòng quanh Mặt Trời": "hơn 29 năm", "Tự quay một vòng": "10,7 giờ", "Mặt trăng": "ít nhất 274"}},
     "sao_thien_vuong": {"ten": "Sao Thiên Vương", "mo_ta": "Trục quay nghiêng nhiều, trông như đang nằm ngang.", "so_lieu": {"Thứ tự từ Mặt Trời": "7", "Đường kính": "51.118 km", "Cách Mặt Trời": "2.867 triệu km", "Một vòng quanh Mặt Trời": "gần 84 năm", "Tự quay một vòng": "17,2 giờ", "Mặt trăng": "ít nhất 28"}},

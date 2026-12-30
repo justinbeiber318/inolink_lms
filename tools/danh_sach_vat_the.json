@@ -9,7 +9,7 @@
     "hoat_anh": ["ghep_cuu_hoa", "nang_thang", "cuu_hoa_chay", "ghep_cuu_thuong", "cuu_thuong_chay"]
   },
   "lop3": {
-    "vat_the": ["mat_troi", "sao_thuy", "sao_kim", "trai_dat", "mat_trang", "sao_hoa", "sao_moc", "sao_tho", "sao_thien_vuong", "sao_hai_vuong", "diem_danh_dau", "quy_dao"],
+    "vat_the": ["mat_troi", "sao_thuy", "sao_kim", "trai_dat", "mat_trang", "sao_hoa", "sao_moc", "sao_tho", "sao_thien_vuong", "sao_hai_vuong", "diem_danh_dau", "quy_dao", "vanh_dai_tieu_hanh_tinh"],
     "hoat_anh": ["tu_quay", "quay_quanh"]
   },
   "lop4": {
