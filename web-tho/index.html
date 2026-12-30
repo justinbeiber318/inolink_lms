@@ -273,7 +273,7 @@ function xemThongTin(ten) {
   huong.normalize();
   // Thử vài góc, lấy góc đầu tiên không bị thiên thể khác che (Mặt Trăng nằm sát Trái Đất)
   const goc = [1, -1, 1.8, -1.8, 2.6].map(g =>
-    huong.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), g).setY(0.35).setLength(r * 3.5));
+    huong.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), g).setY(0.35).setLength(r * 2.8));
   huong.copy(goc.find(h => !new THREE.Raycaster(viTriCu, h.clone().normalize(), 0, h.length() * 1.2)
     .intersectObject(gltf.scene).some(c => tenVat(c.object) !== ten && thongTin.vat_the[tenVat(c.object)])) ?? goc[0]);
   const p = cam.position.clone(), n = xoay.target.clone();
@@ -311,6 +311,14 @@ function bamTheo() {
   viTriCu.copy(viTriMoi);
   tranhVat();
   xoay.update();
+}
+
+// Lại gần một hành tinh thì đường quỹ đạo mờ đi, để không che hành tinh
+function moQuyDao() {
+  const vl = thongTin && gltf?.scene.getObjectByName("quy_dao")?.material;
+  if (!vl) return;
+  vl.transparent = true;
+  vl.opacity = THREE.MathUtils.mapLinear(THREE.MathUtils.clamp(cam.position.distanceTo(xoay.target), 1.5, 5), 1.5, 5, 0.08, 1);
 }
 
 // Camera sắp chui vào thiên thể nào thì đẩy ra ngoài bề mặt của nó
@@ -395,6 +403,7 @@ ve.setAnimationLoop(t => {
   mixer?.update(giay);
   if (bay) bayTiep(giay);
   else if (theo) bamTheo();
+  moQuyDao();
   ve.render(canh, cam);
 });
 
