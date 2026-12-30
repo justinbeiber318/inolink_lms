@@ -45,6 +45,7 @@
   "nuoc_loc":    {"hex": "5DBBF2", "nham": 0.05, "do_duc": 0.55},
   "dong_sang":   {"hex": "D9A560", "nham": 0.38, "kim_loai": 0.6},
   "go_sang":     {"hex": "D8A56A", "nham": 0.6},
+  "go_nhat":     {"hex": "D3B48E", "nham": 0.6},
   "vien_kinh":   {"hex": "CFEAF7", "nham": 0.05, "do_duc": 0.5},
   "nhua_trong":  {"hex": "E4F3FA", "nham": 0.05, "do_duc": 0.14},
   "nuoc_trong":  {"hex": "1E90E8", "nham": 0.05, "do_duc": 0.65},
