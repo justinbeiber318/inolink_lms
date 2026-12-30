@@ -36,7 +36,7 @@
 1. **Excel** là nơi giao việc, hạn và trạng thái từng việc. **`05_TIEN_DO.md`** là mốc từng bài và ghi chú bàn giao.
 2. File `.blend` không gộp được: mỗi file chỉ một người sửa tại một thời điểm. Người phụ trách bài giữ file, người kia cần sửa thì nhắn.
 3. Đổi tên vật thể: sửa `danh_sach_vat_the.json`, báo người kia, rồi mới đổi trong Blender.
-4. Nhánh git đặt theo mã việc, ví dụ `l4-02-hoan-thien`. Không đẩy thẳng lên `main`.
+4. Được đẩy thẳng lên `main`. Bài trên `main` chưa chắc đã duyệt: xem cột trạng thái trong Excel. Việc dễ đụng phần người kia (web thô, script chung) thì nên làm trên nhánh đặt theo mã việc, ví dụ `l4-02-hoan-thien`.
 5. File `.blend`, `.glb`, ảnh texture dùng Git LFS.
 6. Người viết không tự duyệt việc của mình.
 7. Vướng quá nửa ngày thì ghi vào "Đang vướng" và nhắn ngay.
