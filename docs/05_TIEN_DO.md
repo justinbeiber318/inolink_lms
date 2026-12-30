@@ -4,7 +4,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 
 ## Đang ở đâu
 - **Đợt hiện tại:** Đợt 1, bài mẫu lớp 1
-- **Việc tiếp theo:** Người 2 xem lại lớp 1 đã sửa (L1-06), cả hai duyệt bài mẫu (L1-07), duyệt CB-04, chốt CB-05, Người 2 xem lại kết quả review lớp 2 (L2-05) rồi chốt, Huy sửa giá đỡ thang lớp 2 (L2-06), Người 2 review lớp 4 (L4-05), lớp 7 (L7-05) và lớp 9 (L9-05), Huy xem lại kết quả review lớp 5 (L5-05), lớp 8 (L8-05) rồi chốt, Huy xem lại thước lớp 8 đã sửa (L8-06), Huy tự xem lớp 3 đã sửa (L3-06) rồi chốt (Claude đã xem lại, Đạt), Huy xem hình lớp 6 dựng lại (L6-06)
+- **Việc tiếp theo:** Người 2 xem lại lớp 1 đã sửa (L1-06), cả hai duyệt bài mẫu (L1-07), duyệt CB-04, chốt CB-05, Người 2 xem lại kết quả review lớp 2 (L2-05) rồi chốt, Huy sửa giá đỡ thang lớp 2 (L2-06), Người 2 xem lại kết quả review lớp 4 (L4-05) rồi chốt, Huy sửa lượng nước hứng và lớp bông lớp 4 (L4-06), Người 2 review lớp 7 (L7-05) và lớp 9 (L9-05), Huy xem lại kết quả review lớp 5 (L5-05), lớp 8 (L8-05) rồi chốt, Huy xem lại thước lớp 8 đã sửa (L8-06), Huy tự xem lớp 3 đã sửa (L3-06) rồi chốt (Claude đã xem lại, Đạt), Huy xem hình lớp 6 dựng lại (L6-06)
 - **Cập nhật lần cuối:** 30/12/2026
 
 ## Mốc từng bài
@@ -56,6 +56,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 Mỗi phiên thêm một dòng lên đầu.
 | Ngày | Người | Mã việc | Đã xong | Còn dở, lưu ý |
 |---|---|---|---|---|
+| 30/12/2026 | Người 2 | L4-05 | Review lớp 4: Đạt, không có lỗi Chặn, 2 lỗi Nên sửa. Chi tiết trong `04_REVIEW_CODE.md` | Người 2 tự mở web thô xem lại rồi chốt. Huy sửa lượng nước hứng và lớp bông khó thấy (L4-06). Excel chưa đổi trạng thái L4-05 sang "Chờ duyệt" vì file đang mở |
 | 30/12/2026 | Người 2 | L8-06 | Cắt thước lớp 8 còn 22 vạch, không còn thò ra ngoài mép bãi. ĐẠT, 23.331 tam giác, 1,01 MB. Các vật khác và hoạt ảnh `ban` không đổi | Huy xem lại rồi chốt. Ba Góp ý của L8-05 chưa làm |
 | 30/12/2026 | Người 2 | L6-06 | Dựng lại lớp 6 từ đầu theo kiểu mô hình giải phẫu vì bản trước vẫn giống đồ chơi (chi tiết trong `04_REVIEW_CODE.md`). Tên vật thể và `thao_roi` giữ nguyên. `kiem_tra_glb.py` ĐẠT, 97.984 tam giác, 4,82 MB; đã xem trên web thô, bấm đủ 6 thành phần | Huy xem lại hình. Sát trần cả tam giác lẫn 5 MB, đừng thêm chi tiết. Ảnh vân trong `blender/lop-6/anh/` do script tự vẽ, không tải về. Tế bào chất dùng Transmission, web chính thức cần giữ |
 | 30/12/2026 | Người 2 | L2-05 | Review lớp 2: Đạt, không có lỗi Chặn, 1 lỗi Nên sửa. Chi tiết trong `04_REVIEW_CODE.md`. Excel: đổi người ở L2-05 (Người 2) và L2-06 (Người 1) cho khớp thực tế | Người 2 tự mở web thô xem lại rồi chốt. Huy sửa giá đỡ thang không xoay theo thang (L2-06). Tách vật mới thì phải thêm tên vào `danh_sach_vat_the.json`; lớp 2 đang sát trần 100.000 tam giác |
