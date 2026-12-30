@@ -4,7 +4,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 
 ## Đang ở đâu
 - **Đợt hiện tại:** Đợt 1, bài mẫu lớp 1
-- **Việc tiếp theo:** Người 2 xem lại lớp 1 đã sửa (L1-06), cả hai duyệt bài mẫu (L1-07), duyệt CB-04, chốt CB-05, Người 2 review lớp 2 (L2-05), lớp 4 (L4-05), lớp 7 (L7-05) và lớp 9 (L9-05), Huy xem lại kết quả review lớp 3 (L3-05), lớp 5 (L5-05) rồi chốt, Người 2 sửa 2 lỗi Nên sửa của lớp 3 (L3-06), Huy review lớp 6 (L6-05)
+- **Việc tiếp theo:** Người 2 xem lại lớp 1 đã sửa (L1-06), cả hai duyệt bài mẫu (L1-07), duyệt CB-04, chốt CB-05, Người 2 review lớp 2 (L2-05), lớp 4 (L4-05), lớp 7 (L7-05) và lớp 9 (L9-05), Huy xem lại kết quả review lớp 3 (L3-05), lớp 5 (L5-05), lớp 6 (L6-05) rồi chốt, Người 2 sửa lỗi Nên sửa của lớp 3 (L3-06) và lớp 6 (L6-06)
 - **Cập nhật lần cuối:** 30/12/2026
 
 ## Mốc từng bài
@@ -56,6 +56,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 Mỗi phiên thêm một dòng lên đầu.
 | Ngày | Người | Mã việc | Đã xong | Còn dở, lưu ý |
 |---|---|---|---|---|
+| 30/12/2026 | Huy | L6-05 | Review lớp 6: Đạt, không có lỗi Chặn. Chi tiết trong `04_REVIEW_CODE.md`. Excel: đổi lại người ở L3-05 (Người 1) và L3-06 (Người 2) cho khớp thực tế | Huy tự mở web thô xem lại rồi chốt. Người 2 sửa mép không bào bị răng cưa (L6-06). Các bào quan ngoài đặc tả cần người phụ trách nội dung duyệt |
 | 30/12/2026 | Huy | L1-06, L3-05, L5-05 | Xóa chữ CICADA trên biển số trước và sau của ô tô lớp 1 (cả `tai_ve.blend` lẫn `lop1.blend`), xuất lại `lop1.glb`: ĐẠT, 4,88 MB. Review lớp 3 và lớp 5: cả hai Đạt, không có lỗi Chặn. Chi tiết trong `04_REVIEW_CODE.md` | Huy tự mở web thô xem lại rồi chốt. Lớp 3 có 2 lỗi Nên sửa cho Người 2: Mặt Trăng quay quá nhanh, ảnh Trái Đất 2048 px. Nội dung thêm ngoài đặc tả của hai bài cần người phụ trách nội dung duyệt |
 | 30/12/2026 | Người 2 (Claude) | L6-01 đến L6-04 | Dựng lớp 6 theo `anh-minh-hoa/lop-6/`: đủ 6 thành phần, hoạt ảnh `thao_roi` dài 9,5 giây, `kiem_tra_glb.py` ĐẠT (72.354 tam giác, 1,67 MB), đã phát trên web thô. Tự dựng hết bằng `dung_lop6.py`, không dùng model tải về | Chờ duyệt hình. Vài bào quan ngoài đặc tả (dải cam đỏ, túi cam, hạt vàng) theo ảnh mẫu, gộp trong `te_bao_chat`, không có tên riêng: cần người phụ trách nội dung duyệt. Thành tế bào là một khối, tháo rời theo tầng chứ không bung từng mảnh như ảnh mẫu. Thêm 6 màu vào bảng màu. Phần so với tế bào động vật để web làm. Web thô có góc nhìn riêng cho lớp 6 |
 | 30/12/2026 | Huy | L1-06 | Sửa hết lỗi trong review L1-05: bạn nhỏ bước chân và quay đầu, 4 bánh xe lăn khớp quãng đường, không co chân lúc chờ. Sửa thêm bàn chân lún xuống đất. `kiem_tra_glb.py` ĐẠT (79.852 tam giác, 4,88 MB), đã phát trên web thô. File lớp 1, 2, 4, 7 mở ra ở chế độ có màu | Chờ Người 2 xem lại. **`xuat_glb.py` đổi chế độ xuất** sang `ACTIONS` gộp theo NLA track: đã so từng kênh, lớp 2, 3, 4, 5, 7, 9 không đổi nên không cần xuất lại. `kiem_tra_glb.py` nay báo lỗi khi shape key đứng yên suốt. File lớp 3, 5 của Người 2 chưa đổi khung nhìn, muốn đổi thì chạy `blender/mau/khung_nhin.py`. |
