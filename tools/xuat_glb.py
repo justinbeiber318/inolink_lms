@@ -68,6 +68,9 @@ def main():
         export_morph_normal=False,  # pháp tuyến của shape key rất nặng, bóng đổ hầu như không khác
         # Các NLA track trùng tên ở nhiều vật thể được gộp thành một hoạt ảnh
         export_animation_mode="NLA_TRACKS",
+        export_anim_slide_to_zero=True,  # hoạt ảnh nào cũng bắt đầu từ giây 0
+        # Giữ cả kênh đứng yên, nếu không vật sẽ nhảy về tư thế gốc khi phát hoạt ảnh
+        export_optimize_animation_keep_anim_object=True,
     )
     print("Đã xuất:", dich)
 

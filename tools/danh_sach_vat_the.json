@@ -5,7 +5,7 @@
     "hoat_anh": ["qua_duong"]
   },
   "lop2": {
-    "vat_the": ["cuu_hoa_than", "cuu_hoa_cabin", "thang", "cuu_hoa_banh_1", "cuu_hoa_banh_2", "cuu_hoa_banh_3", "cuu_hoa_banh_4", "cuu_thuong_than", "cuu_thuong_cabin", "cuu_thuong_cua_sau", "cuu_thuong_den", "cuu_thuong_banh_1", "cuu_thuong_banh_2", "cuu_thuong_banh_3", "cuu_thuong_banh_4", "benh_vien", "nha_chay", "khoi_nha_chay"],
+    "vat_the": ["cuu_hoa_khung", "cuu_hoa_than", "cuu_hoa_cabin", "thang", "cuu_hoa_banh_1", "cuu_hoa_banh_2", "cuu_hoa_banh_3", "cuu_hoa_banh_4", "cuu_thuong_khung", "cuu_thuong_than", "cuu_thuong_cabin", "cuu_thuong_cua_sau", "cuu_thuong_den", "cuu_thuong_banh_1", "cuu_thuong_banh_2", "cuu_thuong_banh_3", "cuu_thuong_banh_4", "benh_vien", "nha_chay", "khoi_nha_chay"],
     "hoat_anh": ["ghep_cuu_hoa", "nang_thang", "cuu_hoa_chay", "ghep_cuu_thuong", "cuu_thuong_chay"]
   },
   "lop3": {

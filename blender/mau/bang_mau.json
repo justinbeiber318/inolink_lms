@@ -22,6 +22,8 @@
   "tuong_vang":  {"hex": "F3CB74", "nham": 0.9},
   "xanh_son":    {"hex": "3F7FAE", "nham": 0.45},
   "gach_he":     {"hex": "C9C3B8", "nham": 0.9},
+  "da_nguoi":    {"hex": "F0B08A", "nham": 0.6},
+  "khoi":        {"hex": "5B5E66", "nham": 1.0},
   "ngoi":        {"hex": "B5472F", "nham": 0.75},
   "nhua_duong":  {"hex": "42474F", "nham": 0.95},
   "cao_su":      {"hex": "191A1D", "nham": 0.85},
@@ -35,6 +37,7 @@
   "den_do_sang":   {"hex": "FF2B2B", "nham": 0.3, "phat_sang": 0.9},
   "den_vang_sang": {"hex": "FFB400", "nham": 0.3, "phat_sang": 0.9},
   "den_xanh_sang": {"hex": "19D65C", "nham": 0.3, "phat_sang": 0.9},
+  "den_xanh_duong": {"hex": "1F7BFF", "nham": 0.3, "phat_sang": 0.8},
   "nhua_trong":  {"hex": "E4F3FA", "nham": 0.05, "do_duc": 0.14},
   "nuoc_trong":  {"hex": "1E90E8", "nham": 0.05, "do_duc": 0.65},
   "nuoc_duc":    {"hex": "6E4510", "nham": 0.3, "do_duc": 0.96}

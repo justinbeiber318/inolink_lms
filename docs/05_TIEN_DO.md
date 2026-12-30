@@ -4,7 +4,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 
 ## Đang ở đâu
 - **Đợt hiện tại:** Đợt 1, bài mẫu lớp 1
-- **Việc tiếp theo:** CB-02 (chờ người 2 tải thử repo), duyệt CB-04, Người 2 review lớp 1 (L1-05)
+- **Việc tiếp theo:** CB-02 (chờ người 2 tải thử repo), duyệt CB-04, Người 2 review lớp 1 (L1-05), review lớp 2 (L2-05)
 - **Cập nhật lần cuối:** 30/12/2026
 
 ## Mốc từng bài
@@ -17,7 +17,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 | 2 | Lớp 5 – Trống đồng | | | | | | |
 | 2 | Lớp 6 – Tế bào thực vật | | | | | | |
 | 3 | Lớp 4 – Bình lọc nước | | | | | | |
-| 3 | Lớp 2 – Xe cứu hỏa, cứu thương | | | | | | |
+| 3 | Lớp 2 – Xe cứu hỏa, cứu thương | | x | x | x | | |
 | 3 | Lớp 9 – Vườn rau IoT | | | | | | |
 | 4 | Lớp 7 – Xe tránh vật cản | | | | | | |
 | 4 | Lớp 8 – Trebuchet | | | | | | |
@@ -55,6 +55,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 Mỗi phiên thêm một dòng lên đầu.
 | Ngày | Người | Mã việc | Đã xong | Còn dở, lưu ý |
 |---|---|---|---|---|
+| 30/12/2026 | Huy | L2-01 đến L2-04 | Dựng lớp 2 theo `anh-minh-hoa/lop-2/`, đủ 5 hoạt ảnh, `kiem_tra_glb.py` ĐẠT (81.732 tam giác, 3,03 MB), đã phát trên web thô, hai xe không va chạm | Việc vốn của Người 2, Huy làm trước, nên Người 2 review thay. Thêm tên `cuu_hoa_khung`, `cuu_thuong_khung` (khung gầm, vật cha của cả xe). Chữ thập màu xanh vì chữ thập đỏ là biểu tượng được bảo hộ. Biển bệnh viện để trống cho web ghi chữ. `xuat_glb.py` nay giữ kênh đứng yên và cho mọi hoạt ảnh bắt đầu từ giây 0; `lop1.glb`, `lop3.glb` chưa xuất lại |
 | 30/12/2026 | Huy | L1-03, L1-04 | Hoạt ảnh `qua_duong` dài 10,7 giây, `kiem_tra_glb.py` ĐẠT (4,86 MB), đã phát trên web thô | Chờ Người 2 review. `xuat_glb.py` bỏ pháp tuyến của shape key cho nhẹ. Ảnh tham khảo chuyển sang `anh-minh-hoa/lop-N/` |
 | 30/12/2026 | Huy | L1-01, L1-02 | Dựng xong hình lớp 1 theo `anh-minh-hoa/lop-1/lop1.png`, GLB nháp đạt kiểm tra `--nhap` (79.852 tam giác, 4,46 MB) | Chờ duyệt hình. Chưa có hoạt ảnh. Chữ trên cổng để web làm. Thêm 4 bánh xe vào danh sách vật thể, cần báo Người 2 |
 | 30/12/2026 | Claude | L3 (bản thử) | `blender/lop-3/` và `lop3.glb`: đủ vật thể, 2 hoạt ảnh, `kiem_tra_glb.py` ĐẠT. Web thô thêm bảng thông tin hành tinh, đọc từ `lop3_thong_tin.json` | Làm trước bài mẫu lớp 4 theo yêu cầu. Cần duyệt: lời giới thiệu và số liệu hành tinh; `quay_quanh` dài 20 giây (quy định khoảng 3–10) để cả 8 hành tinh về chỗ cũ, lặp không giật; dùng ảnh texture thay màu phẳng |

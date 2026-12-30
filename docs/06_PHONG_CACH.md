@@ -60,6 +60,9 @@ Vật liệu có sẵn trong `blender/mau/mau.blend`. Chọn theo tên, không t
 | `mau_tuong_vang` | #F3CB74 | 0.9 | Tường trường học |  |
 | `mau_xanh_son` | #3F7FAE | 0.45 | Cửa, hàng rào, cổng |  |
 | `mau_gach_he` | #C9C3B8 | 0.9 | Gạch vỉa hè, bậc thềm |  |
+| `mau_da_nguoi` | #F0B08A | 0.6 | Bàn tay nhân vật |  |
+| `mau_khoi` | #5B5E66 | 1.0 | Khói đám cháy |  |
+| `mau_den_xanh_duong` | #1F7BFF | 0.3 | Đèn ưu tiên của xe cứu hỏa, cứu thương | phát sáng 0.8 |
 
 ## Lưu ý
 - **Ánh sáng trên web:** kính, sơn và kim loại cần có môi trường để phản chiếu. Web phải đặt environment map (three.js: `RoomEnvironment`) và một đèn nắng có bóng đổ. Thiếu thì kim loại bị đen, hình bị phẳng.
