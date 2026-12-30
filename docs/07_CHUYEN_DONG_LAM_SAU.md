@@ -20,3 +20,4 @@ Những chỗ trong cảnh nên tự chuyển động cho sinh động (khói ba
 | Lớp 9 | Lá rau, hoa hướng dương, tán cây | `cay_rau`, `bon_hoa`, `cay_1`, `cay_2` | Đung đưa nhẹ theo gió | Rau đã có shape key rũ, vươn nên phải ghép chung. Hoa đang gộp trong `bon_hoa`, phải tách ra. File sát trần 5 MB nên hạn chế thêm shape key | |
 | Lớp 9 | Mặt nước trong bể | `nuoc_trong_be` | Gợn sóng nhẹ khi đang tưới | Vật này đã có hoạt ảnh scale, đừng thêm shape key chung vì lên web sẽ mất; tách mặt nước thành vật riêng | |
 | Lớp 9 | Máy bơm | `may_bom` | Rung nhẹ khi đang tưới | Gốc đã ở chân máy, dùng di chuyển hoặc scale rất nhỏ | |
+| Lớp 8 | Tán cây, bụi cây, khóm cỏ | `san_ban` | Đung đưa nhẹ theo gió | Đang gộp trong `san_ban`, phải tách ra | |
