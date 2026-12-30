@@ -51,6 +51,7 @@ Chưa kiểm tra được: ...
 | 30/12/2026 | L5-05 | Huy (Claude chạy hộ, chờ Huy tự xem lại) | Đạt | 0 |
 | 30/12/2026 | L6-05 | Huy (Claude chạy hộ) | Cần sửa | 0 |
 | 30/12/2026 | L2-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
+| 30/12/2026 | L8-05 | Huy (Claude chạy hộ, chờ Huy tự xem lại) | Đạt | 0 |
 
 ### L1-05 – Lớp 1, 30/12/2026
 - **[Chặn]** `web-tho/models/lop1.glb`, `ban_nho` – bạn nhỏ trượt qua đường, chân tay không cử động, cũng không quay đầu nhìn hai bên. Kênh `weights` trong GLB chỉ có 2 khung, toàn số 0, dù `lop1.blend` có đủ keyframe. Do chế độ `NLA_TRACKS` trong `tools/xuat_glb.py` không xuất được shape key. Đã thử đổi thành `export_animation_mode="ACTIONS", export_merge_animation="NLA_TRACK"`: ra đủ 258 khung; lớp 1, 2, 3 vẫn đủ tên hoạt ảnh và báo ĐẠT.
@@ -114,3 +115,14 @@ Kết luận: **Cần sửa**. Không có lỗi Chặn, nhưng Huy đã tự xem
 
 Đã kiểm tra: `kiem_tra_glb.py` ĐẠT; đủ 6 thành phần, mỗi thành phần một vật thể; thứ tự lớp từ ngoài vào đúng (thành → màng → tế bào chất); `thao_roi` tách theo tầng rồi về đúng chỗ cũ, các lớp không xuyên nhau ngoài chỗ chạm nhẹ đã ghi; phát lượt hai vẫn đúng; nhìn trên, dưới, các phía không thủng; cao nhất khoảng 6 m, nằm trong khung 10 m; console không có lỗi đỏ; `dung_lop6.py` chạy lại ra hình giống hệt (chỉ khác thứ tự tam giác trong file); không dùng model tải về; không có đường dẫn máy cá nhân.
 Chưa kiểm tra được: nhìn trên máy chiếu.
+
+### L8-05 – Lớp 8, 30/12/2026
+Kết luận: **Đạt**, không có lỗi Chặn.
+- **[Nên sửa]** `vach_do` (`blender/lop-8/dung_lop8.py`, hàm `vach_do`) – đầu phải của thước thò ra ngoài mép bãi khoảng 20 cm, lơ lửng, thấy ngay ở góc nhìn mặc định. Thước kéo tới x = 5,16 m, bãi ở chỗ đó chỉ tới khoảng 4,9 m. Thu ngắn mỗi ô hoặc nới góc bãi, miễn là vạch đỏ thứ 20 vẫn thẳng hàng với bia.
+- **[Góp ý]** Tay đòn khựng lại khoảng 0,3 giây sau khi nhả đạn (khung 94 đến 104, còn hơi lùi) rồi mới quay tiếp. Do hàm `sau_khi_nem` trong `mo_phong.py` đặt lực cản 60 ngay khi rời dây; giảm số này hoặc cho tăng dần thì tay đòn vung tiếp mượt hơn.
+- **[Góp ý]** Sau khi nhả đạn, `day_nem` vẫn thẳng đơ và chìa ngang như que, tới gần cuối mới rũ xuống. Cho rũ nhanh hơn, hoặc thêm shape key để dây chùng.
+- **[Góp ý]** Lúc văng, viên đạn ra tới x = -5,38 m, quá khung 10 × 10 m khoảng 0,4 m trong chốc lát. Không ảnh hưởng khi xem.
+- **Lưu ý khi làm web chính thức:** vạch 0 của thước nằm ngay trước khung máy, không phải ở trục quay hay chỗ nhả đạn. Tầm bắn hiện trên web phải tính từ vạch 0 này.
+
+Đã kiểm tra: `kiem_tra_glb.py` ĐẠT; đủ 8 vật thể, đối chiếu ảnh minh họa; trục quay nằm giữa tay đòn, tâm quay của tay đòn, thùng và dây đều đúng chỗ; đối trọng rơi thì đầu dài vung lên, đạn bay theo đường cong, trúng tâm bia ở khung 157, bật ra rồi lăn dừng; thùng không chạm khung, đạn không xuyên tay đòn hay bia; phát lượt hai vẫn đúng; nhìn trên, dưới, trước, sau không thủng; console không có lỗi đỏ; `dung_lop8.py` chạy lại ra file GLB giống hệt từng byte; đích là bia, không có hình người hay con vật; không có linh kiện, không có đường dẫn máy cá nhân.
+Chưa kiểm tra được: nhìn trên máy chiếu; so màu trực tiếp với Blender.
