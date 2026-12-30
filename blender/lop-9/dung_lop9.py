@@ -218,9 +218,9 @@ def huong_duong(k, vt, cao, rd):
 
 
 # ---------- Luống đất ----------
-def anh_dat(ten, moc, nut):
+def anh_dat(ten, moc, nut, tl=1):
     """Ảnh mặt đất. nut > 0 thì có vết nứt chân chim."""
-    H, W = 240, 384
+    H, W = 240 // tl, 384 // tl
     rd = np.random.default_rng(9)
     y, x = np.mgrid[0:H, 0:W]
     hat = rd.normal(0, 1, (H, W))
@@ -278,7 +278,7 @@ def luong():
     k.xong(C)
 
     kho = anh_dat("dat_kho", [(-0.3, "4A3320"), (0.1, "84633F"), (0.5, "A27E55"), (0.95, "BA966A")], 0.75)
-    uot = anh_dat("dat_uot", [(0, "24150C"), (0.5, "3D2616"), (1, "553722")], 0)
+    uot = anh_dat("dat_uot", [(0, "24150C"), (0.5, "3D2616"), (1, "553722")], 0, 2)
     next(n for n in uot.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Roughness"].default_value = 0.55
     mat_dat("dat_kho", kho, lambda a, b: 0)
 
@@ -304,10 +304,10 @@ def vat_lieu_la():
     e = abs(2 * u - 1)
     gan = np.clip(1 - e / (0.13 * (1.15 - v)), 0, 1) + 0.45 * np.clip(1 - abs(((v * 7 - e * 1.6) % 1) - 0.5) / 0.1, 0, 1) * (1 - e) * (v > 0.12)
     dai = []
-    for moc, sang in (([(0, "E9F2C4"), (0.25, "A9D45C"), (0.6, "63B02F"), (1, "4C9A26")], "D8EFA0"),
-                      ([(0, "EEF6D2"), (0.3, "B9DE85"), (0.65, "86C153"), (1, "5FA43A")], "E6F5C4"),
-                      ([(0, "D9EDB4"), (0.28, "8CC257"), (0.42, "3F8F30"), (1, "2C7528")], "A5D27A"),
-                      ([(0, "8FC24A"), (0.5, "5DAA35"), (1, "4A9A2C")], "A9D777")):
+    for moc, sang in (([(0, "F0F7C0"), (0.25, "B4E04E"), (0.6, "6CC526"), (1, "4DAE1E")], "D8EFA0"),
+                      ([(0, "EEF6D2"), (0.3, "BEE87E"), (0.65, "88D048"), (1, "5CB52F")], "E6F5C4"),
+                      ([(0, "D9EDB4"), (0.28, "8ED04E"), (0.42, "3BA02C"), (1, "268A26")], "A5D27A"),
+                      ([(0, "9AD545"), (0.5, "5FBE2C"), (1, "46AB22")], "A9D777")):
         nen = _dai(v + 0.10 * e * (v > 0.2), moc)
         g = np.array([int(sang[i:i + 2], 16) / 255 for i in (0, 2, 4)])
         dai.append(nen + (g - nen) * np.clip(0.5 * gan, 0, 0.7)[..., None])
@@ -606,46 +606,140 @@ def bang_so_lieu():
     k.xong((3.35, 2.75, 0))
 
 
+def tu_sang(ten, mang, mau_solid):
+    """Vật liệu tự sáng lấy màu từ ảnh, không phụ thuộc đèn."""
+    vl = _vat_lieu(ten, sang=_anh(ten, _them_kenh(mang)))
+    next(n for n in vl.node_tree.nodes if n.type == "BSDF_PRINCIPLED").inputs["Specular IOR Level"].default_value = 0
+    vl.diffuse_color = mau_solid
+    return vl
+
+
+MAT_TROI = Vector((-0.75, 3.3, 3.95))
+
+
 def mat_troi():
+    """Mặt Trời cười: thân tròn dẹt, tia bo tròn hai lớp to nhỏ xen kẽ."""
+    R = 0.66
     k = Khoi("mat_troi")
-    R = 0.5                                          # dựng theo cỡ này rồi phóng to ở cuối
     bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=24, radius=R)
+    bmesh.ops.create_uvsphere(bm, u_segments=36, v_segments=20, radius=R)
     k.them(bm, "phat_sang")
-    for i in range(12):                              # tia nắng hình tam giác, to nhỏ xen kẽ
-        h, w = (0.27, 0.13) if i % 2 == 0 else (0.18, 0.1)
-        bm = bmesh.new()
-        ds = [bm.verts.new(p) for p in ((-w, 0, 0.47), (0, -0.09, 0.47), (w, 0, 0.47), (0, 0.09, 0.47), (0, 0, 0.5 + h))]
-        for a, b in ((0, 1), (1, 2), (2, 3), (3, 0)):
-            bm.faces.new((ds[a], ds[b], ds[4]))
-        bm.faces.new(ds[3::-1])
-        k.them(bm, "vang", Matrix.Rotation(i * PI / 6, 4, "Y"))
+    n_than = len(k.bm.faces)
+    for i in range(16):
+        dai, rong = (0.36, 0.15) if i % 2 == 0 else (0.23, 0.115)
+        M = Matrix.Rotation(i * PI / 8, 4, "Y") @ DAT((0, 0.03, R * 0.93)) @ Matrix.Diagonal((1, 0.55, 1, 1))
+        bien = [(rong * math.cos(t) ** 0.75 if t < PI / 2 else 0, dai * math.sin(t) ** 1.25) for t in np.linspace(0, PI / 2, 6)]
+        k.tien("cam" if i % 2 else "vang", [(0, -0.02)] + bien, canh=8, M=M)
+    n_tia = len(k.bm.faces)
 
     def tren_mat(x, z, nho=0.0):
         return Vector((x, -math.sqrt(R * R - x * x - z * z) - nho, z))
 
     def net(mau, diem, r):
         for p, q in zip(diem, diem[1:]):
-            ong(k, mau, tren_mat(*p), tren_mat(*q), r, 10)
+            ong(k, mau, tren_mat(*p), tren_mat(*q), r, 8)
     for b in (-1, 1):                                # mắt cười, má hồng
-        net("nau", [(b * 0.17 + 0.07 * math.cos(a), 0.07 + 0.07 * math.sin(a)) for a in np.linspace(0.15, PI - 0.15, 9)], 0.016)
-        p = tren_mat(b * 0.29, -0.06, -0.004)
-        k.tien("cam", [(0.055, 0), (0.045, 0.008), (0, 0.011)], canh=20, M=DAT(p) @ p.to_track_quat("Z", "Y").to_matrix().to_4x4())
-    # Miệng cười: mảng bám theo mặt cầu
-    bm, n, m = bmesh.new(), 14, 5
-    luoi = []
-    for i in range(n + 1):
-        x = -0.13 + 0.26 * i / n
-        day = -0.05 - 0.125 * math.sqrt(max(0, 1 - (x / 0.13) ** 2))
-        luoi.append([bm.verts.new(tren_mat(x, -0.05 + (day + 0.05) * j / m - 0.0005 * j, 0.006)) for j in range(m + 1)])
-    for a, b in zip(luoi, luoi[1:]):
-        for j in range(m):
-            bm.faces.new((a[j], b[j], b[j + 1], a[j + 1]))
-    k.them(bm, "nau")
-    k.bm.faces.ensure_lookup_table()
-    bmesh.ops.reverse_faces(k.bm, faces=[f for f in k.bm.faces[-n * m:] if f.normal.y > 0])
-    bmesh.ops.scale(k.bm, vec=(1.3,) * 3, verts=k.bm.verts)
-    k.xong((-0.75, 3.3, 3.95))
+        net("nau", [(b * 0.21 + 0.095 * math.cos(a), 0.09 + 0.1 * math.sin(a)) for a in np.linspace(0.1, PI - 0.1, 8)], 0.021)
+        p = tren_mat(b * 0.37, -0.07, -0.006)
+        k.tien("hong", [(0.085, 0), (0.07, 0.01), (0, 0.014)], canh=20, M=DAT(p) @ p.to_track_quat("Z", "Y").to_matrix().to_4x4() @ Matrix.Diagonal((1, 0.75, 1, 1)))
+
+    def mang(mau, rong, tren, duoi, nho, n=14, m=4):
+        """Mảng cong bám mặt cầu; tren(x), duoi(x) là mép trên, mép dưới, x từ -1 đến 1."""
+        bm, luoi = bmesh.new(), []
+        for i in range(n + 1):
+            x = -1 + 2 * i / n
+            a, b = tren(x), duoi(x)
+            luoi.append([bm.verts.new(tren_mat(x * rong, a + (b - a) * j / m - 0.0003 * j, nho)) for j in range(m + 1)])
+        for a, b in zip(luoi, luoi[1:]):
+            for j in range(m):
+                bm.faces.new((a[j], b[j], b[j + 1], a[j + 1]))
+        k.them(bm, mau)
+        k.bm.faces.ensure_lookup_table()
+        k.bm.normal_update()
+        bmesh.ops.reverse_faces(k.bm, faces=[f for f in k.bm.faces[-n * m:] if f.normal.y > 0])
+
+    def cung(x):
+        return math.sqrt(max(0, 1 - x * x))
+    mang("nau", 0.2, lambda x: -0.075 + 0.025 * x * x, lambda x: -0.076 + 0.025 * x * x - 0.19 * cung(x), 0.007)
+    mang("do", 0.115, lambda x: -0.215 + 0.045 * cung(x), lambda x: -0.216 - 0.042 * cung(x), 0.013, 10, 2)
+    bmesh.ops.scale(k.bm, vec=(1, 0.7, 1), verts=k.bm.verts)
+    o = k.xong(MAT_TROI)
+
+    # Thân và tia dùng chung một ảnh: nửa trái là thân sáng ở giữa, nửa phải là tia vàng, cam
+    y, x = np.mgrid[0:64, 0:64] / 63 * 2 - 1
+    than = _dai(np.hypot(x + 0.22, y - 0.28), [(0, "FFF08A"), (0.45, "FFDC45"), (0.9, "FFC425"), (1.25, "FFAE1A")])
+    tia = _dai((y + 1) / 2, [(0, "FFB11F"), (0.6, "FFC93A"), (1, "FFDF6B")])
+    vl = tu_sang("mat_troi", np.concatenate([than, tia], 1), (1, 0.55, 0.04, 1))
+    me = o.data
+    chi_so = len(me.materials)
+    me.materials.append(vl)
+    lop = me.uv_layers.new(name="UVMap")
+    for p in me.polygons:
+        if p.index >= n_tia:
+            continue
+        p.material_index = chi_so
+        for li, vi in zip(p.loop_indices, p.vertices):
+            c = me.vertices[vi].co
+            if p.index < n_than:
+                lop.uv[li].vector = (0.25 + 0.24 * c.x / R, 0.5 + 0.48 * c.z / R)
+            else:
+                lop.uv[li].vector = (0.75, max(0.02, min(0.98, (math.hypot(c.x, c.z) - 0.9 * R) / 0.4)))
+    for m in ("hong", "do", "nau"):                  # mặt Trời tự sáng nên nét mặt cũng không để tối đen
+        i = me.materials.find("mau_" + m)
+        vl2 = me.materials[i].copy()
+        vl2.name = "mat_troi_" + m
+        n = next(n for n in vl2.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        n.inputs["Emission Color"].default_value = n.inputs["Base Color"].default_value
+        n.inputs["Emission Strength"].default_value = 0.45
+        me.materials[i] = vl2
+
+
+def bau_troi():
+    """Phông trời cong sau vườn. Chỉ thấy từ phía trong, nhìn từ sau hoặc bên hông thì không che cảnh."""
+    X, Y, B, CAO = 4.94, 4.68, 2.2, 5.6
+    duong = [(-X, 0.2), (-X, 1.3)] + [(-X + B - B * math.cos(a), Y - B + B * math.sin(a)) for a in np.linspace(0, PI / 2, 12)]
+    duong += [(x, Y) for x in np.linspace(-X + B, 0, 6)[1:]]
+    duong += [(-x, y) for x, y in duong[-2::-1]]
+    dai = [0.0]
+    for p, q in zip(duong, duong[1:]):
+        dai.append(dai[-1] + math.dist(p, q))
+    H, W = 256, 640
+    v, u = np.mgrid[0:H, 0:W] / np.array([H - 1, W - 1]).reshape(2, 1, 1)
+    anh = _dai(v, [(0, "D9F3FF"), (0.25, "BFE9FD"), (0.6, "84D0F7"), (1, "4FB4EF")])
+    xm, zm = u * dai[-1], v * CAO                    # toạ độ thật trên phông, mét
+    s_mt = dai[-1] / 2 + MAT_TROI.x                  # quầng sáng sau Mặt Trời
+    sang = np.exp(-((np.hypot(xm - s_mt, zm - MAT_TROI.z - 0.15) / 1.25) ** 2))[..., None]
+    anh = anh + (np.array([1, 0.97, 0.74]) - anh) * 0.85 * sang
+    rd = random.Random(5)
+    for cx, cz, to in ((2.0, 3.5, 0.8), (5.0, 4.6, 0.7), (s_mt + 2.9, 4.75, 0.85), (s_mt + 5.0, 3.6, 0.75), (dai[-1] - 1.0, 4.3, 0.7), (s_mt - 2.4, 3.2, 0.5)):
+        d = np.full((H, W), 9.0)
+        for i in range(7):                           # mây gồm nhiều cụm tròn, đáy phẳng
+            t = -1 + i / 3
+            r = to * (0.5 - 0.26 * abs(t) + rd.uniform(-0.05, 0.05))
+            d = np.minimum(d, np.hypot(xm - cx - t * to * 1.05, zm - cz - r * 0.55) - r)
+        a = np.clip(-d / 0.05, 0, 1) * np.clip((zm - cz + 0.12) / 0.1, 0, 1)
+        bong = np.clip((zm - cz) / (0.75 * to), 0, 1)[..., None]
+        anh = anh + (np.array([0.86, 0.94, 0.99]) * (1 - bong) + bong - anh) * (a * 0.95)[..., None]
+    for goc, bien, pha, mau in ((1.35, 0.32, 0.4, "A9DDA0"), (0.95, 0.26, 2.2, "86CB72")):   # hai lớp đồi xa
+        doi = goc + bien * np.sin(xm * 0.75 + pha) + 0.1 * np.sin(xm * 1.9 + pha * 3)
+        c = np.array([int(mau[i:i + 2], 16) / 255 for i in (0, 2, 4)])
+        anh = anh + (c * (0.93 + 0.1 * np.clip(zm / 1.6, 0, 1))[..., None] - anh) * np.clip((doi - zm) / 0.03, 0, 1)[..., None]
+    vl = tu_sang("bau_troi", np.round(np.clip(anh, 0, 1) * 127) / 127, (0.25, 0.6, 0.9, 1))
+    vl.use_backface_culling = True
+    n = len(duong)
+    cao = [CAO - 1.9 * max(0, (2.4 - y) / 2.2) ** 1.5 for _, y in duong]
+    me = bpy.data.meshes.new("bau_troi")
+    me.from_pydata([(x, y, 0) for x, y in duong] + [(x, y, h) for (x, y), h in zip(duong, cao)], [],
+                   [(i + 1, i, n + i, n + i + 1) for i in range(n - 1)])
+    if me.polygons[n // 2].normal.y > 0:
+        me.flip_normals()
+    me.materials.append(vl)
+    me.shade_smooth()
+    lop = me.uv_layers.new(name="UVMap")
+    for lp in me.loops:
+        i = lp.vertex_index
+        lop.uv[lp.index].vector = (dai[i % n] / dai[-1], (cao[i - n] if i >= n else 0) / CAO)
+    bpy.context.scene.collection.objects.link(bpy.data.objects.new("bau_troi", me))
 
 
 # ---------- Hoạt ảnh tuoi_nuoc ----------
@@ -735,6 +829,9 @@ def dung():
     khoi_dieu_khien()
     bang_so_lieu()
     mat_troi()
+    bau_troi()
+    for ten, mau in (("la_rau", (0.13, 0.42, 0.04, 1)), ("dat_kho", (0.36, 0.2, 0.09, 1)), ("dat_uot", (0.05, 0.02, 0.01, 1))):
+        bpy.data.materials[ten].diffuse_color = mau
     hoat_anh(uot, cay, nuoc, tia)
 
 
