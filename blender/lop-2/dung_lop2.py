@@ -31,7 +31,7 @@ BAT_DAU = {"cuu_hoa": (-3.2, -2.1), "cuu_thuong": (-0.35, -3.65)}
 DUONG_CHAY = {"cuu_hoa": (2.0, 1.975, 1.7, 0), "cuu_thuong": (1.7, 1.95, -1.9, 0.35)}  # x tâm cua, bán kính, x đích, tấp lề
 # Vị trí khối khi chưa ghép: lệch so với chỗ đã ghép
 TACH = {
-    "cuu_hoa": {"than": (0, 0, 0.8), "cabin": (0.32, 0, 0.8), "thang": (0, 0, 1.3)},
+    "cuu_hoa": {"than": (0, 0, 0.8), "cabin": (0.32, 0, 0.8), "thang": (0, 0, 1.3), "mam_xoay": (0, 0, 1.3)},
     "cuu_thuong": {"than": (0, 0, 0.7), "cabin": (0.32, 0, 0.7), "cua_sau": (-0.45, 0, 0.7), "den": (0, 0, 1.3)},
 }
 TACH_BANH = 0.36
@@ -169,11 +169,6 @@ def xe_cuu_hoa():
     k.tru("xam", 0.05, 0.1, (SUNG[0], SUNG[1], 1.46), 14)
     k.tien("vang", [(0, -0.07), (0.045, -0.07), (0.04, 0.05), (0.028, 0.16), (0.036, 0.2), (0, 0.2)], canh=14,
            M=DAT((SUNG[0], SUNG[1], SUNG[2])) @ xoay_x(PI / 2 - 0.25))
-    # Mâm xoay đỡ thang, bản lề ở (-0.95, 0, 1.66)
-    k.tien("xam", [(0.27, 0), (0.27, 0.05), (0.22, 0.06), (0, 0.06)], (-0.9, 0, 1.43), 32)
-    for s in (-1, 1):
-        k.dun("vang", [(-1.12, 1.48), (-0.72, 1.48), (-0.86, 1.72), (-1.02, 1.72)], 0.05, DAT((0, s * 0.225, 0)))
-        k.tien("xam_nhat", [(0.045, 0), (0.045, 0.02), (0, 0.025)], canh=16, M=nam_ngang(-0.95, s * 0.25, 1.66, s))
     vat["than"] = k
 
     k = Khoi("cuu_hoa_cabin")
@@ -203,6 +198,14 @@ def xe_cuu_hoa():
         k.hop(m, (0.14, 0.22, 0.09), (0.85, y, 1.48), 0.035, doan=3)
     vat["cabin"] = k
 
+    # Mâm xoay và hai má đỡ thang. Gốc ở tâm mâm, thẳng dưới bản lề, để mâm và thang xoay ngang cùng một trục
+    k = Khoi("mam_xoay")
+    k.tien("xam", [(0.27, 0), (0.27, 0.05), (0.22, 0.06), (0, 0.06)], (0, 0, 0), 32)
+    for s in (-1, 1):
+        k.dun("vang", [(-0.15, 0.05), (0.15, 0.05), (0.07, 0.29), (-0.07, 0.29)], 0.05, DAT((0, s * 0.225, 0)))
+        k.tien("xam_nhat", [(0.045, 0), (0.045, 0.02), (0, 0.025)], canh=16, M=nam_ngang(0, s * 0.25, 0.23, s))
+    vat["mam_xoay"] = k
+
     # Thang: gốc ở bản lề, nằm dọc theo +X
     k = Khoi("thang")
     def doan_thang(x1, x2, rong, z, cao, n, r=0.018):
@@ -224,7 +227,7 @@ def xe_cuu_hoa():
     k.tien("xam_nhat", [(0, -0.24), (0.03, -0.24), (0.03, 0.24), (0, 0.24)], canh=14, M=xoay_x(PI / 2))
     k.hop("xam", (0.06, 0.3, 0.1), (2.17, 0, 0.05), 0.012)
     vat["thang"] = k
-    return lap_xe("cuu_hoa", vat, (x0, y0), {"thang": (-0.95, 0, 1.66)}, "xam_nhat")
+    return lap_xe("cuu_hoa", vat, (x0, y0), {"thang": (-0.95, 0, 1.66), "mam_xoay": (-0.95, 0, 1.43)}, "xam_nhat")
 
 
 # ---------- Xe cứu thương ----------
@@ -339,7 +342,7 @@ def lap_xe(xe, vat, vi_tri, goc_khoi, mau_mam):
     return kq
 
 
-SUNG = (-1.02, -0.3, 1.56)             # súng phun trên nóc xe, theo toạ độ riêng của xe
+SUNG = (-1.02, -0.36, 1.56)             # súng phun trên nóc xe, theo toạ độ riêng của xe
 
 
 # ---------- Mặt đất ----------
@@ -648,6 +651,8 @@ def ghep(xe, khoi, ten, dau):
         lau = 10 if n.startswith("banh") else 18
         moc[n] = (t, t + lau)
         t += lau + (1 if n.startswith("banh") else 2)
+    if xe == "cuu_hoa":
+        moc["mam_xoay"] = moc["thang"]               # mâm và thang vào cùng nhau
     dai = t + 8
     for n, (o, chuan, tach) in khoi.items():
         if n == "khung":
@@ -774,9 +779,11 @@ def chay(xe, khoi, ten, dau, khoi_lua=None):
         c = chay_het - f
         return tong - v * c * c / (2 * g)
     khung_hinh = [*range(chay_het + 1), dai]
-    xoay_thang = {0: (0, 0, 0), dai: (0, 0, 0)}
+    dung_yen = {0: (0, 0, 0), dai: (0, 0, 0)}
+    xoay = {}
     if khoi_lua:                                     # tới nơi thì nâng thang lên rồi xoay về phía nhà
-        xoay_thang = {0: (0, 0, 0), **{chay_het + i: goc_thang(i) for i in range(35)}, dai: goc_thang(34)}
+        xoay["thang"] = {0: (0, 0, 0), **{chay_het + i: goc_thang(i) for i in range(35)}, dai: goc_thang(34)}
+        xoay["mam_xoay"] = {f: (0, 0, g[2]) for f, g in xoay["thang"].items()}
     for n, (o, chuan, _) in khoi.items():
         if n == "khung":
             vt = {f: tai(quang(f)) for f in khung_hinh}
@@ -787,7 +794,7 @@ def chay(xe, khoi, ten, dau, khoi_lua=None):
                                      "rotation_euler": {f: (0, quang(f) / R_BANH, 0) for f in khung_hinh}})
         else:
             them_track(o, ten, dau, {"location": {0: chuan, dai: chuan},
-                                     "rotation_euler": xoay_thang if n == "thang" else {0: (0, 0, 0), dai: (0, 0, 0)}})
+                                     "rotation_euler": xoay.get(n, dung_yen)})
     if khoi_lua:
         chua_chay(khoi, khoi_lua, ten, dau, chay_het, dai, tai(tong))
     return dai

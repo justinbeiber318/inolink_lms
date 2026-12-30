@@ -52,6 +52,7 @@ Chưa kiểm tra được: ...
 | 30/12/2026 | L6-05 | Huy (Claude chạy hộ) | Cần sửa | 0 |
 | 30/12/2026 | L2-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
 | 30/12/2026 | L8-05 | Huy (Claude chạy hộ, chờ Huy tự xem lại) | Đạt | 0 |
+| 30/12/2026 | L6-06 (bản dựng lại) | Huy (Claude chạy hộ, chờ Huy tự xem hình) | Đạt | 0 |
 | 30/12/2026 | L3-06 (xem lại) | Huy (Claude chạy hộ, chờ Huy tự xem lại) | Đạt | 0 |
 | 30/12/2026 | L6-06 (xem lại) | Huy (Claude chạy hộ, chờ Huy tự xem hình) | Đạt | 0 |
 | 30/12/2026 | L4-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
@@ -75,6 +76,8 @@ Kết luận: **Đạt**, không có lỗi Chặn.
 - **[Góp ý]** `hoi_nuoc_1`, `hoi_nuoc_2` là các quả cầu trắng đục, nhìn gần giống bông gòn hơn hơi nước. Cho hơi trong hoặc gồ ghề như cột khói thì dễ nhận hơn.
 - **[Góp ý]** Ở góc nhìn mặc định trên web, xe cứu thương che gần hết xe cứu hỏa, nên lúc phát `ghep_cuu_hoa` khó đếm đủ 4 bánh. Nhìn thẳng từ phía trước thì không bị che. Đặt góc nhìn riêng cho lớp 2 trên web là đủ, không cần sửa mô hình (phần web, Người 2 làm).
 - **[Góp ý]** `cuu_hoa_chay` dài 11,8 giây, hướng dẫn là 3–10 giây. Lí do hợp lí (chạy tới nơi rồi mới dập lửa), giữ được nếu cả hai đồng ý.
+
+**Đã sửa 30/12/2026 (L2-06, Huy), chờ Người 2 xem lại:** lỗi Nên sửa. Mâm xoay và hai má đỡ tách thành `mam_xoay`, xoay ngang cùng thang quanh đúng một trục nên thang không tuột khỏi chốt nữa. Má đỡ còn quệt vào súng phun nên thu má đỡ nhỏ lại và dịch súng ra 6 cm; đo lại từ lúc xe dừng tới hết không còn chạm. Bốn Góp ý chưa sửa.
 
 Đã kiểm tra: `kiem_tra_glb.py` ĐẠT (98.404 tam giác, 3,53 MB); đủ vật thể và 5 hoạt ảnh đúng tên; cảnh nằm trong khung 10 m; bánh xe quay đúng chiều, khớp quãng đường; hai xe không chạm nhau, không chạm nhà, cây, người suốt 5 hoạt ảnh; hai tia nước tới đúng chỗ cháy, lửa tắt trước, khói tan sau; phát lượt hai vẫn đúng từ đầu; nhìn các phía và từ trên không thủng; console không có lỗi của trang; `dung_lop2.py` chạy lại ra hình và hoạt ảnh giống hệt; không có đường dẫn máy cá nhân; có ghi nguồn và hiện tên tác giả phần đầu nhân vật; không có chữ, linh kiện hay mạch điện.
 Chưa kiểm tra được: nhìn trên máy chiếu.
@@ -133,6 +136,12 @@ Kết luận: **Cần sửa**. Không có lỗi Chặn, nhưng Huy đã tự xem
 - **[Góp ý]** Vật liệu `te_bao_te_bao_chat` dùng Transmission, chưa có trong danh sách ở Rules mục 2.6. Web thô hiện đúng. Hai người thống nhất cho lớp 6 là ngoại lệ, và nhớ khi làm web chính thức.
 
 **Dựng lại 30/12/2026 (L6-06, Người 2), chờ Huy xem lại hình:** Huy thấy bản sửa trên vẫn giống đồ chơi nên dựng lại từ đầu theo kiểu mô hình giải phẫu. Thành thẳng cạnh, thấy các lớp ở mặt cắt, có vân sợi, khoét một ô phía trước để nhìn vào trong. Tế bào chất trong như thạch. Nhân có màng kép và lỗ nhân. Lục lạp có nhiều chồng đĩa mỏng nối nhau. Mọi bề mặt có vân và bóng khe. **Cần người phụ trách nội dung duyệt:** lưới nội chất, bộ máy Golgi, ti thể, ribôxôm vẽ rõ hơn bản cũ nhưng không có trong đặc tả, bấm vào chỉ hiện `te_bao_chat`.
+
+**Xem lại 30/12/2026 (Huy, Claude chạy hộ): Đạt về kĩ thuật, chờ Huy tự xem hình.** Không có lỗi Chặn. Hết hẳn vẻ đồ chơi: nhân thấy màng kép và hạch nhân, lục lạp có chồng đĩa rõ, thành có lớp và vân sợi, mép không bào hết răng cưa. `kiem_tra_glb.py` ĐẠT (97.984 tam giác, 4,82 MB); lúc tháo rời các bộ phận không chạm nhau, về đúng chỗ cũ; nhìn trên, dưới, các phía không thủng; console không có lỗi đỏ; `dung_lop6.py` chạy lại ra hình như cũ (lệch dưới 0,1 mm), ảnh vân giống hệt.
+- **[Nên sửa]** `khong_bao` – trên web nhạt và ngả xanh lá, gần lẫn vào tế bào chất khi chưa tháo rời, nhìn xa khó nhận ra. Đây là bộ phận to nhất và là đặc điểm riêng của tế bào thực vật, ảnh minh họa là xanh dương rõ. Tăng độ đục (đang 0,42) hoặc cho màu xanh dương đậm hơn trong `CHAT`.
+- **[Nên sửa]** Ô khoét phía trước `thanh_te_bao` – nhìn vào chỉ thấy một tấm phẳng màu be, trống trơn, dễ tưởng là miếng bìa dán. Đó là màng nằm trước tế bào chất. Cho thấy được bên trong (tế bào chất trong hơn, có vài bào quan ở mặt này), hoặc bỏ ô khoét.
+- **[Góp ý]** Lại gần, dưới mép trước của nhân có một vệt bầu dục mờ, là phần đáy nhân nhìn xuyên qua tế bào chất.
+- **[Góp ý]** File sát trần cả hai mức (97.984/100.000 tam giác, 4,82/5 MB), sửa tiếp thì đừng thêm chi tiết.
 
 Đã kiểm tra: `kiem_tra_glb.py` ĐẠT; đủ 6 thành phần, mỗi thành phần một vật thể; thứ tự lớp từ ngoài vào đúng (thành → màng → tế bào chất); `thao_roi` tách theo tầng rồi về đúng chỗ cũ, các lớp không xuyên nhau ngoài chỗ chạm nhẹ đã ghi; phát lượt hai vẫn đúng; nhìn trên, dưới, các phía không thủng; cao nhất khoảng 6 m, nằm trong khung 10 m; console không có lỗi đỏ; `dung_lop6.py` chạy lại ra hình giống hệt (chỉ khác thứ tự tam giác trong file); không dùng model tải về; không có đường dẫn máy cá nhân.
 Chưa kiểm tra được: nhìn trên máy chiếu.
