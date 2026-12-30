@@ -8,6 +8,8 @@
 | Solar System Custom (Mặt Trời, 8 hành tinh, Mặt Trăng, đá vành đai) | Lớp 3 | Alberto Benítez | https://sketchfab.com/3d-models/solar-system-custom-c4d55b801842497c9900c7dbcea1727c | CC-BY 4.0 | 30/12/2026 |
 | Ảnh bề mặt Sao Kim, Sao Hỏa, vành Sao Thổ (đã thu nhỏ còn 1024 px) | Lớp 3 | Solar System Scope (INOVE), dựa trên dữ liệu NASA | https://www.solarsystemscope.com/textures/ | CC BY 4.0, phải ghi nguồn khi dùng | 30/12/2026 |
 | Số liệu hành tinh (`lop3_thong_tin.json`) | Lớp 3 | NASA NSSDCA | https://nssdc.gsfc.nasa.gov/planetary/factsheet/ | Số liệu tra cứu | 30/12/2026 |
+| Trống đồng Đông Sơn - Việt Nam (hoa văn mặt và thân trống) | Lớp 5 | ndnguyen3d | https://sketchfab.com/3d-models/trong-ong-ong-son-viet-nam-21e418a517a74b49a17ebbad94ba26c0 | CC-BY 4.0 | 30/12/2026 |
+| Nội dung thẻ giới thiệu trống đồng (`lop5_gioi_thieu.json`) | Lớp 5 | Wikipedia tiếng Anh và tiếng Việt, viết lại bằng lời của mình | https://en.wikipedia.org/wiki/Dong_Son_drum, https://vi.wikipedia.org/wiki/Trống_đồng_Đông_Sơn | Kiến thức tra cứu, cần đối chiếu sách giáo khoa | 30/12/2026 |
 
 ## Đã chỉnh sửa gì
 Giấy phép CC-BY yêu cầu ghi tên tác giả và nói rõ đã chỉnh sửa. Bản đã chỉnh nằm trong `tai_ve.blend` ở thư mục của từng lớp.
@@ -15,3 +17,4 @@ Giấy phép CC-BY yêu cầu ghi tên tác giả và nói rõ đã chỉnh sử
 - **Ô tô:** đổi màu sơn, bỏ mặt bóng đổ, gộp thân xe, tách 4 bánh, nén ảnh màu.
 - **Xe lớp 7:** sơn xanh có sọc trắng, kính tối màu, bỏ nội thất, gầm, biển số và logo, gộp thân xe, đặt lại tâm 4 bánh, thu nhỏ ảnh.
 - **Hệ Mặt Trời:** đổi kích thước và khoảng cách, xếp lại đúng thứ tự Sao Thiên Vương và Sao Hải Vương, trả màu cho Sao Thiên Vương, thay ảnh Sao Kim và Sao Hỏa, thay vành Sao Thổ, hạ tia lửa Mặt Trời, làm sáng ảnh Trái Đất, Mặt Trăng, Sao Thủy, rải lại vành đai, bỏ Sao Diêm Vương, nén ảnh. Tự thêm hoạt ảnh.
+- **Trống đồng:** chỉ lấy hoa văn (chim, hươu, thuyền, người múa, răng cưa, vòng tròn), chuyển thành ảnh màu và ảnh nổi, xếp lại theo từng vành. Hình trống, quai, ngôi sao 12 cánh, màu và hoạt ảnh tự dựng. Ảnh đã chuyển nằm trong `blender/lop-5/anh/`.
