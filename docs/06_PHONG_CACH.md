@@ -78,5 +78,6 @@ Vật liệu có sẵn trong `blender/mau/mau.blend`. Chọn theo tên, không t
 ## Lưu ý
 - **Ánh sáng trên web:** kính, sơn và kim loại cần có môi trường để phản chiếu. Web phải đặt environment map (three.js: `RoomEnvironment`) và một đèn nắng có bóng đổ. Thiếu thì kim loại bị đen, hình bị phẳng.
 - Vật trong suốt chỉ dùng cho chai, cốc, nước, vùng sóng. Lồng nhiều lớp thì phải xem thử trên web vì dễ hiện sai thứ tự.
+- File mẫu mở lên ở chế độ **Material Preview** với nền trời sáng. Chế độ Solid không cho thấy đúng màu, đừng dùng để đánh giá hình. File lớp 1 đến lớp 7 dựng trước đó vẫn mở ở Solid.
 - Để View Transform là **Standard** (file mẫu đã đặt sẵn) thì màu trong Blender mới gần với web.
 - Thiếu màu: thêm vào `blender/mau/bang_mau.json`, chạy lại `tao_file_mau.py` rồi báo người còn lại. File bài đã tạo trước đó không tự cập nhật theo.
