@@ -59,6 +59,7 @@ Chưa kiểm tra được: ...
 | 30/12/2026 | L4-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
 | 30/12/2026 | L7-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
 | 30/12/2026 | L9-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
+| 30/12/2026 | L1-06 (xem lại) | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
 
 ### L1-05 – Lớp 1, 30/12/2026
 - **[Chặn]** `web-tho/models/lop1.glb`, `ban_nho` – bạn nhỏ trượt qua đường, chân tay không cử động, cũng không quay đầu nhìn hai bên. Kênh `weights` trong GLB chỉ có 2 khung, toàn số 0, dù `lop1.blend` có đủ keyframe. Do chế độ `NLA_TRACKS` trong `tools/xuat_glb.py` không xuất được shape key. Đã thử đổi thành `export_animation_mode="ACTIONS", export_merge_animation="NLA_TRACK"`: ra đủ 258 khung; lớp 1, 2, 3 vẫn đủ tên hoạt ảnh và báo ĐẠT.
@@ -68,6 +69,15 @@ Chưa kiểm tra được: ...
 - **[Góp ý]** `tools/kiem_tra_glb.py` vẫn báo ĐẠT khi kênh hoạt ảnh đứng yên. Nên cảnh báo khi kênh shape key toàn số 0.
 
 **Đã sửa 30/12/2026 (L1-06, Huy), chờ Người 2 xem lại:** cả lỗi Chặn, hai lỗi Nên sửa của `hoat_anh_lop1.py` và Góp ý. Đã chạy lại `hoat_anh_lop1.py` được.
+
+**Xem lại 30/12/2026 (L1-06, Người 2): Đạt**, không còn lỗi Chặn hay Nên sửa.
+- Các lỗi cũ đều đã hết: bạn nhỏ bước chân, vung tay, nhìn đủ hai bên và đứng yên lúc chờ; 4 bánh xe lăn khớp quãng đường.
+- Đèn đi bộ mới chạy đúng thứ tự: đèn xe đỏ (khung 55) → xe dừng hẳn (66) → đèn đi bộ xanh (70) → bạn nhỏ nhìn hai bên (74) → bước xuống đường (98).
+- **[Góp ý]** `ban_nho` – khung 210–211, mũi giày trái lún vào mép vỉa hè phía trường tới gần 10 cm. Chỉ khoảng 0,1 giây, phóng to mới thấy. Nâng người sớm hơn khoảng 2 khung trong hàm `do_cao` là hết.
+- **[Góp ý]** `cot_den` – đèn cho xe quay mặt về phía người xem, gần như song song với đường, nên người lái không nhìn thấy đèn. Giữ vậy thì học sinh dễ nhìn; hai người chốt khi duyệt bài mẫu (L1-07).
+
+Đã kiểm tra: `kiem_tra_glb.py` ĐẠT (81.516 tam giác, 4,96 MB); đủ vật thể; xe dừng trước vạch, không chạm bạn nhỏ hay vật nào; phát lượt hai vẫn đúng từ đầu; nhìn các phía và từ trên không thủng; hai script chạy lại ra hình và hoạt ảnh giống hệt, xuất lại ra đúng file GLB đang dùng.
+Chưa kiểm tra được: nhìn trên máy chiếu.
 
 Đã kiểm tra: đủ vật thể, `kiem_tra_glb.py` ĐẠT, nhìn đủ bốn phía và từ trên xuống không thấy thủng hay nhấp nháy, console không có lỗi của trang, đèn đổi xanh → vàng → đỏ, xe dừng trước vạch, bạn nhỏ chỉ đi khi đèn đỏ, lặp lại vẫn đúng từ đầu, `dung_lop1.py` chạy lại được, không có linh kiện hay mạch điện.
 Chưa kiểm tra được: nhìn trên máy chiếu; so màu trực tiếp với Blender; chạy lại `hoat_anh_lop1.py`.

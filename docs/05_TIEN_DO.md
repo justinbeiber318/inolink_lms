@@ -4,7 +4,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 
 ## Đang ở đâu
 - **Đợt hiện tại:** Đợt 1, bài mẫu lớp 1
-- **Việc tiếp theo:** Người 2 xem lại lớp 1 đã sửa (L1-06), cả hai duyệt bài mẫu (L1-07), duyệt CB-04, chốt CB-05, Người 2 xem lại kết quả review lớp 2 (L2-05) rồi chốt, Người 2 xem lại giá đỡ thang lớp 2 đã sửa (L2-06), Người 2 xem lại kết quả review lớp 4 (L4-05), lớp 7 (L7-05), lớp 9 (L9-05) rồi chốt, Huy sửa lớp 4 (L4-06), lớp 7 (L7-06), lớp 9 (L9-06), Huy xem hình lớp 6 đã sửa không bào và ô khoét (L6-06)
+- **Việc tiếp theo:** Người 2 tự xem hình lớp 1 rồi chốt (L1-06), cả hai duyệt bài mẫu (L1-07), duyệt CB-04, chốt CB-05, Người 2 xem lại kết quả review lớp 2 (L2-05) rồi chốt, Người 2 xem lại giá đỡ thang lớp 2 đã sửa (L2-06), Người 2 xem lại kết quả review lớp 4 (L4-05), lớp 7 (L7-05), lớp 9 (L9-05) rồi chốt, Huy sửa lớp 4 (L4-06), lớp 7 (L7-06), lớp 9 (L9-06), Huy xem hình lớp 6 đã sửa không bào và ô khoét (L6-06)
 - **Cập nhật lần cuối:** 30/12/2026
 
 ## Mốc từng bài
@@ -56,6 +56,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 Mỗi phiên thêm một dòng lên đầu.
 | Ngày | Người | Mã việc | Đã xong | Còn dở, lưu ý |
 |---|---|---|---|---|
+| 30/12/2026 | Người 2 | L1-06 (xem lại) | Xem lại lớp 1 Huy đã sửa: Đạt, các lỗi của L1-05 đã hết, đèn đi bộ mới chạy đúng thứ tự. Chi tiết trong `04_REVIEW_CODE.md` | Người 2 tự mở web thô xem lại rồi chốt, sau đó hai người duyệt bài mẫu (L1-07). Còn 2 Góp ý, sửa hay không tùy Huy; lớp 1 sát trần 5 MB |
 | 30/12/2026 | Người 2 | L6-06 | Sửa hai lỗi Huy ghi khi xem lại lớp 6: không bào xanh dương rõ hơn; ô khoét phía trước lõm vào, thấy lục lạp, ti thể, lưới nội chất bên trong. ĐẠT, 99.432 tam giác, 4,91 MB. Tên vật thể và `thao_roi` không đổi, đã xem trên web thô | Huy xem lại hình rồi chốt. **Sát trần cả hai mức**, muốn thêm gì phải bớt chỗ khác. Ti thể, lưới nội chất vẫn chờ người phụ trách nội dung duyệt |
 | 30/12/2026 | Người 2 | L7-05, L9-05 | Review lớp 7 và lớp 9: cả hai Đạt, không có lỗi Chặn, mỗi bài 1 lỗi Nên sửa. Chi tiết trong `04_REVIEW_CODE.md`. Excel: L4-05, L7-05, L9-05 sang "Chờ duyệt" | Người 2 tự mở web thô xem lại rồi chốt. Huy sửa màu sóng lớp 7 (L7-06) và thước đo bể lớp 9 (L9-06); lớp 9 sát trần 100.000 tam giác và 5 MB |
 | 30/12/2026 | Người 2 | L4-05 | Review lớp 4: Đạt, không có lỗi Chặn, 2 lỗi Nên sửa. Chi tiết trong `04_REVIEW_CODE.md` | Người 2 tự mở web thô xem lại rồi chốt. Huy sửa lượng nước hứng và lớp bông khó thấy (L4-06) |
