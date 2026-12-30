@@ -17,6 +17,7 @@
   #bang h2, #bang p { margin: 0 0 8px; }
   #bang dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; }
   #bang dd { margin: 0; font-weight: 600; }
+  #bang h3 { margin: 12px 0 2px; font-size: 16px; }
   canvas { display: block; }
 </style>
 <script type="importmap">
@@ -64,12 +65,17 @@ const BAI = [
 ];
 // Bài nằm trong đây có thêm file models/lopN_thong_tin.json và nguồn sáng đặt tại một vật thể
 const CO_THONG_TIN = { 3: { denTai: "mat_troi" } };
+// Bài có thẻ giới thiệu, nội dung ở models/lopN_gioi_thieu.json
+const CO_GIOI_THIEU = [5];
 // Giấy phép CC-BY bắt buộc hiện tên tác giả. Lấy từ docs/NGUON_TAI_NGUYEN.md; lớp 3 ghi trong lop3_thong_tin.json
 const NGUON = {
   1: "Bạn nhỏ: shrikantkumar8498; ô tô: Cicada - Retro Cartoon Car của RCC Design (Sketchfab), CC BY, đã chỉnh sửa",
   2: "Đầu nhân vật: shrikantkumar8498 (Sketchfab), CC BY, đã chỉnh sửa",
   4: "Đầu nhân vật: shrikantkumar8498 (Sketchfab), CC BY, đã chỉnh sửa",
+  5: "Hoa văn lấy từ mô hình Trống đồng Đông Sơn của ndnguyen3d (Sketchfab), CC BY 4.0, đã chỉnh sửa. Hoa văn đã đơn giản hóa, không phải bản sao của một chiếc trống cụ thể",
 };
+// Góc nhìn riêng. them: chừa thêm chỗ phía trên (mét) cho vật bay lên; doc: độ chếch từ trên xuống
+const GOC_NHIN = { 5: { them: 1.4, doc: 0.8 } };
 const nguon = document.getElementById("nguon");
 const khung = document.getElementById("khung");
 const chon = document.getElementById("chon");
@@ -122,7 +128,7 @@ const cam = new THREE.PerspectiveCamera(45, 1, 0.01, 1000);
 const xoay = new OrbitControls(cam, ve.domElement);
 
 let gltf = null, mixer = null, luotNap = 0;
-let thongTin = null, theo = null; // theo: vật mà camera đang bám
+let gioiThieu = null, thongTin = null, theo = null; // theo: vật mà camera đang bám
 const viTriCu = new THREE.Vector3(), viTriMoi = new THREE.Vector3();
 
 function goBai() {
@@ -174,9 +180,11 @@ async function napBai(so) {
   try {
     const moi = await new GLTFLoader().parseAsync(await taiFile(duongDan), "models/");
     const tin = CO_THONG_TIN[so] ? await (await fetch(`models/lop${so}_thong_tin.json`, { cache: "no-store" })).json() : null;
+    const gt = CO_GIOI_THIEU.includes(+so) ? await (await fetch(`models/lop${so}_gioi_thieu.json`, { cache: "no-store" })).json() : null;
     if (luot !== luotNap) return; // đã chọn bài khác trong lúc chờ
     gltf = moi;
     thongTin = tin;
+    gioiThieu = gt;
   } catch (e) {
     if (luot === luotNap) baoTin(`Không nạp được ${duongDan}\n${e.message}`, true);
     return;
@@ -184,7 +192,7 @@ async function napBai(so) {
   canh.add(gltf.scene);
   mixer = new THREE.AnimationMixer(gltf.scene);
   datAnhSang(CO_THONG_TIN[so]?.denTai);
-  datCamera();
+  datCamera(GOC_NHIN[so]);
   for (const clip of gltf.animations) {
     themNut(nut, "▶ " + clip.name, () => {
       mixer.stopAllAction();
@@ -196,6 +204,10 @@ async function napBai(so) {
   baoTin(`Đã nạp ${duongDan}, ${gltf.animations.length} hoạt ảnh. Bấm vào vật thể để xem ${thongTin ? "thông tin" : "tên"}.` +
     (thongTin ? "\n" + thongTin.ghi_chu + "." : ""));
   nguon.textContent = thongTin?.ghi_nguon ?? NGUON[so] ?? "";
+  if (gioiThieu) {
+    themNut(nutVat, gioiThieu.nut, () => { if (bang.hidden) hienGioiThieu(); else bang.hidden = true; });
+    if (khung.clientWidth >= 1000) hienGioiThieu(); // màn hình hẹp thì thẻ che mô hình, để người xem tự bấm
+  }
   if (!thongTin) return;
   themNut(nutVat, "Toàn cảnh", () => { bang.hidden = true; datCamera(); });
   for (const [ten, tin] of Object.entries(thongTin.vat_the)) themNut(nutVat, tin.ten, () => xemThongTin(ten));
@@ -213,6 +225,17 @@ function datAnhSang(tenVatSang) {
   }
   canh.environmentIntensity = vat ? 0.14 : 0.7;
   canh.background = new THREE.Color(vat ? 0x04060d : 0xe8e8e8);
+}
+
+function hienGioiThieu() {
+  const them = (the, chu) => { const e = document.createElement(the); e.textContent = chu; bang.append(e); };
+  bang.replaceChildren();
+  them("h2", gioiThieu.tieu_de);
+  them("p", gioiThieu.mo_dau);
+  for (const [ten, chu] of gioiThieu.y) { them("h3", ten); them("p", chu); }
+  themNut(bang, "Đóng", () => { bang.hidden = true; });
+  bang.hidden = false;
+  bang.scrollTop = 0;
 }
 
 function xemThongTin(ten) {
@@ -250,9 +273,10 @@ function themNut(cho, chu, lam) {
   cho.append(b, " ");
 }
 
-function datCamera() {
+function datCamera({ them = 0, doc = 0.5 } = {}) {
   theo = null;
   const giua = new THREE.Box3().setFromObject(gltf.scene).getCenter(new THREE.Vector3());
+  giua.y += them / 2;
   // Đo theo từng đỉnh, vì cầu bao của hộp rộng hơn mô hình thật nhiều
   let r = 0;
   const dinh = new THREE.Vector3();
@@ -265,7 +289,7 @@ function datCamera() {
   const nuaGoc = THREE.MathUtils.degToRad(cam.fov / 2);
   const xa = r / Math.sin(Math.min(nuaGoc, Math.atan(Math.tan(nuaGoc) * cam.aspect)));
   // Mặt trước mô hình là -Y trong Blender, sang GLB thành +Z
-  cam.position.set(0.5, 0.5, 1).setLength(thongTin ? xa * 0.8 : xa).add(giua);
+  cam.position.set(0.5, doc, 1).setLength(thongTin ? xa * 0.8 : xa).add(giua);
   cam.near = r / 1000;
   cam.far = r * 100;
   cam.updateProjectionMatrix();
