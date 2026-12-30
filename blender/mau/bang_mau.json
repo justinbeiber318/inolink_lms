@@ -38,6 +38,13 @@
   "den_vang_sang": {"hex": "FFB400", "nham": 0.3, "phat_sang": 0.9},
   "den_xanh_sang": {"hex": "19D65C", "nham": 0.3, "phat_sang": 0.9},
   "den_xanh_duong": {"hex": "1F7BFF", "nham": 0.3, "phat_sang": 0.8},
+  "xam_than":    {"hex": "3A3F47", "nham": 0.45},
+  "da_nau":      {"hex": "A08468", "nham": 0.6},
+  "xanh_dam":    {"hex": "23406E", "nham": 0.8},
+  "nuoc_duc_loang": {"hex": "8A6430", "nham": 0.1, "do_duc": 0.72},
+  "nuoc_loc":    {"hex": "5DBBF2", "nham": 0.05, "do_duc": 0.55},
+  "go_sang":     {"hex": "D8A56A", "nham": 0.6},
+  "vien_kinh":   {"hex": "CFEAF7", "nham": 0.05, "do_duc": 0.5},
   "nhua_trong":  {"hex": "E4F3FA", "nham": 0.05, "do_duc": 0.14},
   "nuoc_trong":  {"hex": "1E90E8", "nham": 0.05, "do_duc": 0.65},
   "nuoc_duc":    {"hex": "6E4510", "nham": 0.3, "do_duc": 0.96}

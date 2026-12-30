@@ -62,6 +62,13 @@ Vật liệu có sẵn trong `blender/mau/mau.blend`. Chọn theo tên, không t
 | `mau_gach_he` | #C9C3B8 | 0.9 | Gạch vỉa hè, bậc thềm |  |
 | `mau_da_nguoi` | #F0B08A | 0.6 | Bàn tay nhân vật |  |
 | `mau_khoi` | #5B5E66 | 1.0 | Khói đám cháy |  |
+| `mau_xam_than` | #3A3F47 | 0.45 | Hạt than hoạt tính sáng hơn |  |
+| `mau_da_nau` | #A08468 | 0.6 | Sỏi, đá nâu |  |
+| `mau_xanh_dam` | #23406E | 0.8 | Quần đồng phục |  |
+| `mau_nuoc_duc_loang` | #8A6430 | 0.1 | Nước đục đọng trên sỏi | độ đục 0.72 |
+| `mau_nuoc_loc` | #5DBBF2 | 0.05 | Nước đã lọc, trong hơn | độ đục 0.55 |
+| `mau_go_sang` | #D8A56A | 0.6 | Mặt bàn gỗ sáng |  |
+| `mau_vien_kinh` | #CFEAF7 | 0.05 | Viền miệng cốc, chai, vệt bóng | độ đục 0.5 |
 | `mau_den_xanh_duong` | #1F7BFF | 0.3 | Đèn ưu tiên của xe cứu hỏa, cứu thương | phát sáng 0.8 |
 
 ## Lưu ý

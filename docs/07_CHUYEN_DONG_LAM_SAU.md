@@ -10,3 +10,6 @@ Những chỗ trong cảnh nên tự chuyển động cho sinh động (khói ba
 | Lớp 2 | Cột khói trên mái | `khoi_nha_chay` | Cuộn và bay lên, to dần, nhạt dần rồi tan | Khói và lửa đang chung một vật thể, nên tách ra. Hết cháy trong `cuu_hoa_chay` thì cả hai phải tắt | |
 | Lớp 2 | Lửa ở hai cửa sổ và trên mái | `khoi_nha_chay` | Lưỡi lửa lay, cao thấp liên tục | Như trên | |
 | Lớp 2 | Đèn ưu tiên của hai xe | `cuu_hoa_cabin`, `cuu_thuong_den` | Đỏ, xanh nháy luân phiên khi xe chạy | Không đổi màu vật liệu được, phải tách đèn thành vật riêng rồi thu nhỏ, phóng to | |
+| Lớp 4 | Hơi nước trên nồi | chưa có | Bay lên từ nắp, mờ dần, lặp liên tục | Phải dựng thêm vật thể hơi nước, làm giống khói lớp 2 | |
+| Lớp 4 | Nước sôi trong nồi | `bep_dun` | Sủi bọt, nắp rung nhẹ | Nắp đang gộp trong `bep_dun`, phải tách ra | |
+| Lớp 4 | Mặt nước trong cốc hứng | `nuoc_trong_coc` | Gợn sóng tròn lan ra chỗ dòng nước rơi | Đã có hoạt ảnh nước dâng, phải ghép chung | |
