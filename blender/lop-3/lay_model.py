@@ -18,7 +18,7 @@ THU_MUC = Path(__file__).resolve().parent
 CAU = {
     "mercurio_mercurio_0": ("sao_thuy", 1024),
     "Sphere006_venus_0": ("sao_kim", 0),        # 0: chỉ lấy hình, ảnh lấy ở thư mục anh
-    "Sphere001_tierra_0": ("trai_dat", 2048),
+    "Sphere001_tierra_0": ("trai_dat", 1024),
     "Sphere002_luna_0": ("mat_trang", 512),
     "Sphere003_14 - Default_0": ("sao_hoa", 0),
     "Sphere012_jupiter_0": ("sao_moc", 1024),

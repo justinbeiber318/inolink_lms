@@ -71,6 +71,8 @@ Kết luận: **Đạt**, không có lỗi Chặn.
 - **[Góp ý]** `diem_danh_dau` bán kính 1,6 cm, ở góc toàn cảnh gần như không thấy, phải bấm nút Trái Đất để lại gần. Làm to hơn sẽ dễ thấy trên máy chiếu.
 - **Cần người phụ trách nội dung duyệt:** `vanh_dai_tieu_hanh_tinh` không có trong đặc tả; lời và số liệu trong `lop3_thong_tin.json`.
 
+**Đã sửa 30/12/2026 (L3-06, Người 2), chờ Huy xem lại:** hai lỗi Nên sửa. Mặt Trăng còn 12 vòng, ảnh Trái Đất còn 1024 × 512 px. Hai Góp ý giữ nguyên: `quay_quanh` vẫn 20 giây, `diem_danh_dau` vẫn cỡ cũ.
+
 Đã kiểm tra: `kiem_tra_glb.py` ĐẠT; đủ vật thể; đúng thứ tự 8 hành tinh; Trái Đất tự quay, các quỹ đạo và Mặt Trăng đều ngược chiều kim đồng hồ khi nhìn từ cực Bắc; trục Trái Đất giữ nguyên hướng; điểm đánh dấu đi từ ngày sang đêm rồi về ngày; các thiên thể không chạm nhau suốt 20 giây; khung cuối trùng khung đầu; phát lượt hai vẫn đúng; nhìn từ trên, dưới và nhiều phía không thủng; web có dòng "Kích thước và khoảng cách không theo tỉ lệ thật" và tên tác giả; console không có lỗi đỏ; `dung_lop3.py` chạy lại ra hoạt ảnh giống hệt; giấy phép model trên Sketchfab đúng là CC-BY.
 Chưa kiểm tra được: nhìn trên máy chiếu; chạy lại `lay_model.py` (cần file model gốc); đối chiếu từng số liệu với trang NASA.
 
@@ -95,6 +97,8 @@ Kết luận: **Cần sửa**. Không có lỗi Chặn, nhưng Huy đã tự xem
 - **[Góp ý]** Màu không bào trên web ngả xanh ngọc, trong Blender là xanh dương. Do túi trong suốt nằm trên nền xanh lá; tăng độ đục của `mau_khong_bao` thì hai bên gần nhau hơn.
 - **[Góp ý]** Khi tháo rời, `nhan` chạm nhẹ vào một lục lạp bên trái (khoảng 3 mm, khung 72 đến 150). Mắt thường khó thấy; cho `nhan` nhấc cao hơn hoặc lệch thêm chút là hết.
 - **Cần người phụ trách nội dung duyệt:** dải đỏ cam, túi cam, hạt vàng và hạt tím nhạt là bào quan ngoài đặc tả, bấm vào chỉ hiện tên `te_bao_chat`. Học sinh có thể hỏi đó là gì.
+
+**Đã sửa 30/12/2026 (L6-06, Người 2), chờ Huy xem lại hình:** cả hai lỗi Nên sửa và hai Góp ý. Màu trầm hơn, có đậm nhạt; tế bào chất bóng, hơi trong; màng mỏng, ôm sát thành; thành có thớ sợi, góc gọn hơn; không bào to hơn, dáng hạt đậu, xanh dương hơn, mép hết răng cưa; `nhan` không còn chạm lục lạp khi tháo rời. Các bào quan ngoài đặc tả vẫn chờ người phụ trách nội dung.
 
 Đã kiểm tra: `kiem_tra_glb.py` ĐẠT; đủ 6 thành phần, mỗi thành phần một vật thể; thứ tự lớp từ ngoài vào đúng (thành → màng → tế bào chất); `thao_roi` tách theo tầng rồi về đúng chỗ cũ, các lớp không xuyên nhau ngoài chỗ chạm nhẹ đã ghi; phát lượt hai vẫn đúng; nhìn trên, dưới, các phía không thủng; cao nhất khoảng 6 m, nằm trong khung 10 m; console không có lỗi đỏ; `dung_lop6.py` chạy lại ra hình giống hệt (chỉ khác thứ tự tam giác trong file); không dùng model tải về; không có đường dẫn máy cá nhân.
 Chưa kiểm tra được: nhìn trên máy chiếu.

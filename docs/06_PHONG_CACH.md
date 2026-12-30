@@ -75,10 +75,10 @@ Vật liệu có sẵn trong `blender/mau/mau.blend`. Chọn theo tên, không t
 | `mau_vien_kinh` | #CFEAF7 | 0.05 | Viền miệng cốc, chai, vệt bóng | độ đục 0.5 |
 | `mau_vo_te_bao` | #4C9A32 | 0.4 | Thành tế bào |  |
 | `mau_vo_te_bao_sang` | #7DB843 | 0.4 | Mép thành tế bào, đĩa trong lục lạp |  |
-| `mau_te_bao_chat` | #A8C56A | 0.28 | Tế bào chất |  |
+| `mau_te_bao_chat` | #BFDDA6 | 0.28 | Tế bào chất |  |
 | `mau_tim_nhat` | #C79BE6 | 0.35 | Mặt cắt nhân tế bào |  |
 | `mau_luoi_noi_chat` | #E8704F | 0.35 | Bào quan phụ trong tế bào chất |  |
-| `mau_khong_bao` | #6FBFF0 | 0.05 | Không bào | độ đục 0.62 |
+| `mau_khong_bao` | #6DB2F5 | 0.05 | Không bào | độ đục 0.62 |
 | `mau_den_xanh_duong` | #1F7BFF | 0.3 | Đèn ưu tiên của xe cứu hỏa, cứu thương | phát sáng 0.8 |
 
 ## Lưu ý

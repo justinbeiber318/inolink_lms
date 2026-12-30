@@ -4,6 +4,7 @@ blender blender/mau/mau.blend --background --python blender/lop-6/dung_lop6.py
 
 Theo anh-minh-hoa/lop-6: tế bào mở nắp, đủ 6 thành phần, mỗi thành phần một vật thể.
 Vài bào quan khác (màu cam, vàng) chỉ để tế bào chất sinh động, gộp luôn trong te_bao_chat.
+Màu tô theo từng đỉnh (đậm nhạt, loang nhẹ) trên nền màu của bảng màu chung, để không bị phẳng như đồ nhựa.
 """
 from math import atan2, cos, exp, pi, radians, sin, sqrt
 from pathlib import Path
@@ -18,10 +19,21 @@ CAO, MAT = 1.5, 1.18                    # mép thành tế bào, mặt tế bào
 KHUNG_DAU, HET = 1, 229
 
 # Vị trí các thành phần trong tế bào
-NHAN = (Vector((-0.85, 0.62, 1.2)), 0.86)
-KHONG_BAO = Vector((1.12, 0.42, 1.2))
-LUC_LAP = [(-1.95, -0.62, 75), (-1.02, -1.52, -28), (0.42, -1.72, 8), (1.72, -1.28, 42), (0.12, 1.98, 4)]
-LL = Vector((0.62, 0.37, 0.27))         # bán trục của một lục lạp
+NHAN = (Vector((-1.12, 0.62, 1.2)), 0.80)
+KHONG_BAO = Vector((0.72, 0.02, 1.2))
+KB_RONG = 0.88                          # nửa bề ngang không bào
+LUC_LAP = [(-2.08, -0.62, 80), (-1.38, -1.62, -38), (-0.12, -2.06, -4), (1.28, -1.88, 30), (2.2, -0.42, 86), (2.02, 1.12, -58), (0.16, 2.15, -4)]
+LL = Vector((0.50, 0.29, 0.24))         # bán trục của một lục lạp
+
+# Bề mặt từng chất: (hệ số tối, độ giảm rực, độ nhám, độ đục, độ loang). Màu gốc lấy từ bảng màu.
+CHAT = {
+    "vo_te_bao": (0.62, 0.22, 0.55, 1, 0.30), "vo_te_bao_sang": (0.60, 0.25, 0.45, 1, 0.14),
+    "te_bao_chat": (0.86, 0.05, 0.14, 1, 0.14), "hong": (0.90, 0.25, 0.12, 0.62, 0.08),
+    "tim": (0.72, 0.30, 0.32, 1, 0.25), "tim_nhat": (0.72, 0.18, 0.40, 1, 0.28),
+    "la_dam": (0.62, 0.05, 0.35, 1, 0.15), "xanh_la": (0.50, 0.25, 0.28, 1, 0.22), "luc_lap_dia": (0.62, 0.1, 0.35, 1, 0.12),
+    "luoi_noi_chat": (0.62, 0.22, 0.38, 1, 0.22), "cam": (0.60, 0.28, 0.35, 1, 0.20), "vang": (0.62, 0.25, 0.3, 1, 0.15),
+    "khong_bao": (0.92, 0.0, 0.03, 0.62, 0.04),
+}
 
 
 # ---------- Công cụ ----------
@@ -59,6 +71,40 @@ class Khoi:
                        for q, z in ((r, 0), (r, day - b), (r - b, day))], mau)
         self.mat(v[-1], mau)
 
+    def to_mau(self, me, goc):
+        """Mỗi chất một vật liệu lấy màu từ đỉnh: tối dần xuống dưới, loang nhẹ, giảm độ rực."""
+        nen = []
+        for m in self.mau:
+            toi, giam, nham, duc, loang = CHAT[m]
+            goc_mau = next(n for n in bpy.data.materials["mau_" + {"luc_lap_dia": "vo_te_bao_sang"}.get(m, m)].node_tree.nodes
+                           if n.type == "BSDF_PRINCIPLED").inputs["Base Color"].default_value
+            xam = sum(goc_mau[:3]) / 3
+            nen.append(([(c * (1 - giam) + xam * giam) * toi for c in goc_mau[:3]], loang))
+            vl = bpy.data.materials.get("te_bao_" + m)
+            if not vl:
+                vl = bpy.data.materials.new("te_bao_" + m)
+                vl.use_nodes = True
+                n = next(n for n in vl.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+                d = vl.node_tree.nodes.new("ShaderNodeVertexColor")
+                d.layer_name = "mau"
+                vl.node_tree.links.new(d.outputs["Color"], n.inputs["Base Color"])
+                n.inputs["Roughness"].default_value = nham
+                n.inputs["Alpha"].default_value = duc
+                if m == "te_bao_chat":
+                    # Trong như thạch. Dùng truyền sáng thay cho Alpha để web vẽ đúng thứ tự với màng ở phía sau.
+                    n.inputs["Transmission Weight"].default_value = 0.35
+                vl.use_backface_culling = True
+                if duc < 1:
+                    vl.surface_render_method = "BLENDED"
+            me.materials.append(vl)
+        lop = me.color_attributes.new("mau", "FLOAT_COLOR", "CORNER")
+        for f in me.polygons:
+            mau, loang = nen[f.material_index]
+            for i in f.loop_indices:
+                p = me.vertices[me.loops[i].vertex_index].co + goc
+                k = 1 + loang * (noise.noise(p * 2.1) * 0.9 + noise.noise(p * 7.5) * 0.6) - 0.22 * max(0.0, 1 - p.z / 1.1)
+                lop.data[i].color = (*(min(1.0, max(0.0, c * k)) for c in mau), 1)
+
     def xong(self, ten, goc=(0, 0, 0), sac=35):
         bmesh.ops.remove_doubles(self.bm, verts=self.bm.verts, dist=1e-5)
         bmesh.ops.recalc_face_normals(self.bm, faces=self.bm.faces)
@@ -70,8 +116,7 @@ class Khoi:
         self.bm.free()
         me.shade_smooth()
         me.set_sharp_from_angle(angle=radians(sac))
-        for m in self.mau:
-            me.materials.append(bpy.data.materials["mau_" + m])
+        self.to_mau(me, goc)
         o = bpy.data.objects.new(ten, me)
         o.location = goc
         bpy.context.scene.collection.objects.link(o)
@@ -99,35 +144,42 @@ def vien(lui, z, goc=0.0):
 
 
 def thanh_te_bao():
-    """Thành dày, có gân ở 6 góc (chỗ giáp tế bào bên cạnh) và các lỗ nhỏ."""
+    """Thành dày, mặt ngoài có thớ sợi gồ ghề nhẹ, gân nhỏ ở 6 góc (chỗ giáp tế bào bên cạnh) và các lỗ nhỏ."""
     k = Khoi("vo_te_bao", "vo_te_bao_sang", "la_dam")
-    g = 0.42
-    v = k.luoi([vien(-0.24, 0, g), vien(-0.28, 0.05, g), vien(-0.28, CAO - 0.06, g), vien(-0.23, CAO, g)])
-    w = k.luoi([vien(-0.23, CAO, g), vien(-0.05, CAO, g * 0.35), vien(0, CAO - 0.05)], 1)
-    u = k.luoi([vien(0, CAO - 0.05), vien(0, 0.14)], 1)
+    g, tang = 0.2, 18
+
+    def so(p, z):
+        """Thớ sợi: vân ngang dài, đan chéo nhẹ."""
+        t = atan2(p[1], p[0])
+        a = noise.noise(Vector((t * 5, z * 15, 1))) + 0.7 * noise.noise(Vector((t * 9 + z * 2.2, z * 24, 5)))
+        b = 1 + 0.0085 * a * min(1, z / 0.1, (CAO - z) / 0.1)
+        return (p[0] * b, p[1] * b, z)
+    ngoai = [[so(p, 0.05 + (CAO - 0.11) * j / tang) for p in vien(-0.25, 0, g)] for j in range(tang + 1)]
+    v = k.luoi([vien(-0.21, 0, g), *ngoai, vien(-0.21, CAO, g)])
+    k.luoi([vien(-0.21, CAO, g), vien(-0.12, CAO + 0.012, g * 0.6), vien(-0.04, CAO, g * 0.2), vien(0, CAO - 0.05)], 1)
+    u = k.luoi([vien(0, CAO - 0.05 - (CAO - 0.19) * j / 6) for j in range(7)], 1)
     k.mat(u[-1], 1)
     k.mat(v[0][::-1])
-    # Lỗ nhỏ trên thành: đĩa sẫm màu, viền nổi
+    # Lỗ nhỏ trên thành
     for canh in range(6):
-        for lech, z, r in ((-0.27, 0.95, 0.1), (0.05, 0.52, 0.13), (0.3, 1.02, 0.085), (-0.17, 0.36, 0.07)):
+        for lech, z, r in ((-0.27, 0.95, 0.055), (0.05, 0.52, 0.07), (0.3, 1.02, 0.05), (-0.17, 0.36, 0.045), (0.12, 1.16, 0.04), (-0.38, 0.55, 0.045)):
             t = canh * pi / 3 + pi / 6 + lech * (1 if canh % 2 else -1)
-            r0 = ban_kinh(t) + 0.28
+            r0 = ban_kinh(t) + 0.25
             d = 0.01
             phap = Vector((ban_kinh(t + d) * sin(t + d) - ban_kinh(t - d) * sin(t - d),
                            -(ban_kinh(t + d) * cos(t + d) - ban_kinh(t - d) * cos(t - d)), 0)).normalized()
             m = Matrix.Translation(Vector((r0 * cos(t), r0 * sin(t), z)) - phap * 0.03) @ phap.to_track_quat("Z", "Y").to_matrix().to_4x4()
-            k.dia(m, r * 1.3, 0.048, 0, 20)
-            k.dia(m, r, 0.054, 2, 20)
+            k.dia(m, r * 1.35, 0.052, 0, 18)
+            k.dia(m, r, 0.056, 2, 18)
     return k.xong("thanh_te_bao")
 
 
 def mang_te_bao():
-    """Lớp màng mỏng như cái khay, nằm sát trong thành, mép hơi cao hơn để nhìn thấy."""
+    """Lớp màng mỏng, trong, ôm sát mặt trong của thành, nhô lên một chút để nhìn thấy."""
     k = Khoi("hong")
-    k0, d = 0.02, 0.1
-    z = CAO + 0.05
-    v = k.luoi([vien(k0 + 0.05, 0.16), vien(k0, 0.21), vien(k0, z - 0.04), vien(k0 + 0.03, z), vien(k0 + d - 0.03, z),
-                vien(k0 + d, z - 0.04), vien(k0 + d, 0.3), vien(k0 + d + 0.06, 0.24)])
+    k0, d, z = 0.012, 0.042, CAO + 0.035
+    cao = [0.21 + (z - 0.24) * j / 6 for j in range(7)]
+    v = k.luoi([vien(k0 + 0.05, 0.16), *[vien(k0, h) for h in cao], vien(k0 + d / 2, z), *[vien(k0 + d, h) for h in cao[::-1]], vien(k0 + d + 0.05, 0.2)])
     k.mat(v[0][::-1])
     k.mat(v[-1])
     return k.xong("mang_te_bao", (0, 0, 0.16))
@@ -136,23 +188,22 @@ def mang_te_bao():
 def tim_khong_bao(n):
     """Đường tâm cong như hạt đậu, kèm bán kính từng chỗ."""
     for i in range(n + 1):
-        s = i / n * 2 - 1
+        s = sin(pi / 2 * (i / n * 2 - 1))              # dày hơn ở hai đầu cho tròn
         a = s * 1.12                                   # cong quanh tâm ở phía -X
-        p = KHONG_BAO + Vector((1.0 * (cos(a) - 1) + 0.16, 1.02 * sin(a) * 1.15, 0))
-        yield p, 0.75 * sqrt(max(0.0, 1 - abs(s) ** 2.6)) * (1 + 0.10 * s), a
+        p = KHONG_BAO + Vector((1.3 * (cos(a) - 1) + 0.3, 1.3 * sin(a) * 1.25, 0))
+        yield p, KB_RONG * sqrt(max(0.0, 1 - abs(s) ** 2.3)) * (1 - 0.06 * s), a
 
 
 def day_bao_quan(x, y):
     """Chỗ lõm trong tế bào chất để đặt nhân, không bào, lục lạp. Lõm nông hơn vật một chút để mép khít."""
-    def lom(q2, sau):
-        return MAT - sau * max(0.0, 1 - q2 / 0.82) ** 0.8
+    def lom(q2, sau, mep=0.94, mu=0.8):
+        return MAT - sau * max(0.0, 1 - q2 / mep) ** mu
 
     thap = MAT
     c, r = NHAN
-    thap = min(thap, lom(((x - c.x) ** 2 + (y - c.y) ** 2) / r ** 2, 0.72))
-    p, r, _ = min(KHONG_BAO_TIM, key=lambda t: (x - t[0].x) ** 2 + (y - t[0].y) ** 2)
-    if r > 0.1:
-        thap = min(thap, lom(((x - p.x) ** 2 + (y - p.y) ** 2) / r ** 2, 0.72 * r))
+    thap = min(thap, lom(((x - c.x) ** 2 + (y - c.y) ** 2) / r ** 2, 0.70, 0.84, 1.0))
+    # Mặt phẳng tới qua mép không bào để đường giáp không bị răng cưa
+    thap = min(thap, *(lom(((x - p.x) ** 2 + (y - p.y) ** 2) / r ** 2, 0.62 * r, 0.80, 1.0) for p, r, _ in KHONG_BAO_TIM if r > 0.1))
     for lx, ly, g in LUC_LAP:
         g = radians(g)
         dx, dy = x - lx, y - ly
@@ -164,32 +215,32 @@ def day_bao_quan(x, y):
 def te_bao_chat():
     """Khối thạch, mặt trên có sẵn chỗ lõm cho nhân, không bào và lục lạp. Kèm vài bào quan nhỏ."""
     k = Khoi("te_bao_chat", "luoi_noi_chat", "vang", "cam", "tim_nhat")
-    lui = 0.135
+    lui = 0.062
     ngoai = vien(lui, 0)
     vong = []
-    VONG = 58
+    VONG = 60
     for j in range(1, VONG + 1):
         q = j / VONG
         w = []
         for x, y, _ in ngoai:
             x, y = x * q, y * q
             z = day_bao_quan(x, y)
-            z += 0.035 * noise.noise(Vector((x * 1.1, y * 1.1, 3))) * (1 if z > MAT - 0.01 else 0)
+            z += 0.035 * noise.noise(Vector((x * 1.1, y * 1.1, 3))) * max(0.0, 1 - (MAT - z) / 0.12)
             z += 0.07 * max(0, (q - 0.93) / 0.07) ** 2     # hơi dâng ở mép như chất lỏng
             w.append((x, y, z))
         vong.append(w)
     v = k.luoi(vong)
     k.mat(v[0])
-    d = k.luoi([vong[-1], vien(lui, 0.32), vien(lui + 0.06, 0.26)])
+    d = k.luoi([vong[-1], *[vien(lui, h) for h in (1.1, 0.85, 0.6, 0.34)], vien(lui + 0.06, 0.26)])
     k.mat(d[-1][::-1])
 
     # Dải uốn lượn bên cạnh nhân
-    for i, r in enumerate((1.03, 1.19, 1.35)):
-        a0, a1 = radians(112 + 7 * i), radians(214 - 5 * i)
-        m, w = 44, []
+    for i, r in enumerate((0.94, 1.07, 1.20)):
+        a0, a1 = radians(60 + 4 * i), radians(136 - 5 * i)
+        m, w = 40, []
         for s in range(m + 1):
             a = a0 + (a1 - a0) * s / m
-            rr = r + 0.035 * sin(a * 16 + i)
+            rr = r + 0.03 * sin(a * 18 + i)
             day = 0.045 * sqrt(max(0.02, 1 - abs(2 * s / m - 1) ** 8))
             z1 = MAT + 0.30 - 0.05 * i
             w.append([NHAN[0].xy.to_3d() + Vector(((rr + e) * cos(a), (rr + e) * sin(a), z)) for e, z in
@@ -203,7 +254,7 @@ def te_bao_chat():
         dai = 0.42 - 0.05 * abs(i - 1)
         for s in range(m + 1):
             q = 2 * s / m - 1
-            p = Vector((-0.22 + dai * q, -0.62 - 0.115 * i + 0.16 * q * q, 0))
+            p = Vector((-1.0 + dai * q, -0.48 - 0.11 * i + 0.15 * q * q, 0))
             day = 0.036 + 0.022 * abs(q) ** 4
             if s in (0, m):
                 day *= 0.4
@@ -214,11 +265,11 @@ def te_bao_chat():
         k.mat(w[0], 3)
         k.mat(w[-1], 3)
     # Hạt nhỏ
-    for x, y, g in ((-1.42, 1.72, 30), (0.45, -1.05, -15), (2.32, -0.45, 80), (-2.25, 0.55, 95)):
-        k.cau((x, y, MAT + 0.02), (0.2, 0.105, 0.1), 2, 18, 10, radians(g))
-    for x, y, r in ((-0.55, -1.0, .05), (0.3, -0.68, .06), (-1.75, -1.35, .055), (1.25, 1.88, .06), (-0.75, 1.95, .05), (2.05, .95, .05),
-                    (-0.15, -2.2, .05), (1.1, -1.95, .055), (-2.4, 0.1, .045), (0.12, 1.42, .05), (-1.4, -0.95, .045), (2.25, -.75, .05)):
-        k.cau((x, y, MAT + 0.015), (r, r, r), 4, 12, 8)
+    for x, y, g in ((-1.95, 1.3, 60), (-0.42, -1.5, 20), (2.02, 0.32, 85), (-2.28, 0.28, 95), (1.95, -1.32, 60)):
+        k.cau((x, y, MAT + 0.01), (0.17, 0.085, 0.085), 2, 18, 10, radians(g))
+    for x, y, r in ((-0.62, -1.05, .04), (-0.3, -1.12, .05), (-1.75, -1.15, .045), (1.4, 1.75, .045), (-0.35, 1.45, .04), (-0.95, -1.35, .045),
+                    (-0.75, -1.9, .04), (0.6, -2.0, .045), (-1.6, -0.3, .04), (-0.25, 0.75, .035), (-1.5, 1.85, .045), (2.1, .62, .035)):
+        k.cau((x, y, MAT + 0.01), (r, r, r), 4, 12, 8)
     return k.xong("te_bao_chat", (0, 0, 0.26))
 
 
@@ -242,11 +293,13 @@ def nhan():
     # Hai mặt cắt đứng và một mặt cắt nằm: viền đậm rồi tới phần nhạt
     for a in (a0, a1):
         k.luoi([[diem(a, pi / 2 * j / V, q) for j in range(V + 1)] for q in (r, trong)], 0, kin_u=False)
-        k.mat([c] + [diem(a, pi / 2 * j / V, trong) for j in range(V + 1)], 1)
+        k.luoi([[diem(a, pi / 2 * j / V, trong * (1 - h / 14)) for j in range(V + 1)] for h in range(14)], 1, kin_u=False)
+        k.mat([c] + [diem(a, pi / 2 * j / V, trong / 14) for j in range(V + 1)], 1)
     cung = [a0 + (a1 - a0) * i / 24 for i in range(25)]
     k.luoi([[diem(a, 0, q) for a in cung] for q in (r, trong)], 0, kin_u=False)
-    k.mat([c] + [diem(a, 0, trong) for a in cung], 1)
-    k.cau(c + Vector((0.10 * cos((a0 + a1) / 2), 0.10 * sin((a0 + a1) / 2), 0.08)), (0.31, 0.31, 0.31), 2, 32, 20)
+    k.luoi([[diem(a, 0, trong * (1 - h / 14)) for a in cung] for h in range(14)], 1, kin_u=False)
+    k.mat([c] + [diem(a, 0, trong / 14) for a in cung], 1)
+    k.cau(c + Vector((0.10 * cos((a0 + a1) / 2), 0.10 * sin((a0 + a1) / 2), 0.08)), (0.27, 0.27, 0.27), 2, 32, 20)
     # Lỗ nhỏ trên vỏ
     vang = pi * (3 - sqrt(5))
     for i in range(46):
@@ -256,11 +309,13 @@ def nhan():
         if z > -0.12 and (lech < a1 - a0 + 0.2 or lech > 2 * pi - 0.2):
             continue
         h = Vector((sqrt(1 - z * z) * cos(a), sqrt(1 - z * z) * sin(a), z))
-        k.dia(Matrix.Translation(c + h * (r - 0.02)) @ h.to_track_quat("Z", "Y").to_matrix().to_4x4(), 0.05, 0.03, 1, 12)
+        k.dia(Matrix.Translation(c + h * (r - 0.02)) @ h.to_track_quat("Z", "Y").to_matrix().to_4x4(), 0.034, 0.026, 1, 10)
     return k.xong("nhan", c)
 
 
 KHONG_BAO_TIM = list(tim_khong_bao(240))        # dày để chỗ lõm không bị gợn
+# Gần hai đầu thì thu bán kính lại, để chỗ lõm không thò ra ngoài không bào
+KHONG_BAO_TIM = [(p, min(r, 0.85 * (p - KHONG_BAO_TIM[0][0]).length, 0.85 * (p - KHONG_BAO_TIM[-1][0]).length), a) for p, r, a in KHONG_BAO_TIM]
 
 
 def khong_bao():
@@ -276,8 +331,8 @@ def khong_bao():
 
 
 def luc_lap():
-    """Năm lục lạp mở nắp, bên trong là các chồng đĩa."""
-    k = Khoi("la_dam", "xanh_la", "vo_te_bao_sang")
+    """Các lục lạp mở nắp, bên trong là các chồng đĩa."""
+    k = Khoi("la_dam", "xanh_la", "luc_lap_dia")
     U, V = 40, 10
     for lx, ly, g in LUC_LAP:
         m = Matrix.Translation((lx, ly, 1.22)) @ Matrix.Rotation(radians(g), 4, "Z")
@@ -286,13 +341,13 @@ def luc_lap():
             return [m @ Vector((q * LL.x * cos(2 * pi * i / U) + h * cos(2 * pi * i / U),
                                 q * LL.y * sin(2 * pi * i / U) + h * sin(2 * pi * i / U), z)) for i in range(U)]
         ngoai = [vong(cos(b), LL.z * sin(b)) for b in (-pi / 2 * (1 - j / V) for j in range(1, V + 1))]
-        v = k.luoi(ngoai + [vong(1, 0.09), vong(1, 0.12, -0.02)], 1)
+        v = k.luoi(ngoai + [vong(1, 0.07), vong(1, 0.092, -0.014)], 1)
         k.mat(v[0][::-1], 1)
-        w = k.luoi([vong(1, 0.12, -0.02), vong(1, 0.12, -0.05), vong(1, 0.09, -0.07), vong(1, -0.03, -0.08)], 1)
+        w = k.luoi([vong(1, 0.092, -0.014), vong(1, 0.092, -0.034), vong(1, 0.07, -0.048), vong(1, -0.03, -0.055)], 1)
         k.mat(w[-1], 0)
-        for x, y, n in ((-0.36, 0.0, 3), (-0.15, 0.13, 4), (-0.13, -0.14, 3), (0.11, 0.12, 3), (0.12, -0.14, 4), (0.36, 0.01, 3)):
+        for x, y, n in ((-0.31, 0.0, 4), (-0.14, 0.105, 5), (-0.12, -0.11, 4), (0.08, 0.1, 4), (0.09, -0.115, 5), (0.27, 0.02, 4)):
             for i in range(n):
-                k.dia(m @ Matrix.Translation((x, y, -0.03 + 0.058 * i)), 0.098, 0.047, 2, 14)
+                k.dia(m @ Matrix.Translation((x, y, -0.03 + 0.04 * i)), 0.076, 0.032, 2, 10)
     return k.xong("luc_lap", (0, 0, 1.22))
 
 
@@ -331,10 +386,9 @@ def main():
     canh = bpy.context.scene
     if canh.objects:
         raise SystemExit("Hãy mở blender/mau/mau.blend (file trống) rồi chạy script này")
-    bpy.data.materials["mau_khong_bao"].use_backface_culling = True
     thanh_te_bao()
     mang, chat, n, kb, ll = mang_te_bao(), te_bao_chat(), nhan(), khong_bao(), luc_lap()
-    thao_roi([(kb, (0.9, 0.2, 4.0)), (n, (-0.8, 0.2, 4.0)), (ll, (0, 0, 3.8)), (chat, (0, 0, 2.5)), (mang, (0, 0, 1.4))])
+    thao_roi([(kb, (0.15, 0, 4.95)), (n, (-0.35, 0.1, 4.7)), (ll, (0, 0, 3.8)), (chat, (0, 0, 2.5)), (mang, (0, 0, 1.4))])
 
     canh.frame_end = HET
     canh.frame_set(KHUNG_DAU)

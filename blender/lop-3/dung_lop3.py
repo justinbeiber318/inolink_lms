@@ -32,7 +32,7 @@ HANH_TINH = {
     "sao_hai_vuong": (0.16, 4.81, -125, 1, 28.3),
 }
 BK_MAT_TROI = 0.66
-BK_MAT_TRANG, QD_MAT_TRANG, VONG_MAT_TRANG, GOC_MAT_TRANG = 0.055, 0.30, 18, 20
+BK_MAT_TRANG, QD_MAT_TRANG, VONG_MAT_TRANG, GOC_MAT_TRANG = 0.055, 0.30, 12, 20
 # Vành đai lặp lại 4 lần quanh vòng tròn, nên quay 4,5 vòng là hình trùng khít để lặp hoạt ảnh
 BK_VANH_DAI, RONG_VANH_DAI, SO_DA, LAP_DA, VONG_VANH_DAI = 2.68, 0.13, 40, 4, 4.5
 VI_DO, KINH_DO = 21.0, 105.8  # điểm đánh dấu đặt ở Việt Nam

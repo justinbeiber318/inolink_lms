@@ -51,10 +51,10 @@
   "vien_kinh":   {"hex": "CFEAF7", "nham": 0.05, "do_duc": 0.5},
   "vo_te_bao":   {"hex": "4C9A32", "nham": 0.4},
   "vo_te_bao_sang": {"hex": "7DB843", "nham": 0.4},
-  "te_bao_chat": {"hex": "A8C56A", "nham": 0.28},
+  "te_bao_chat": {"hex": "BFDDA6", "nham": 0.28},
   "tim_nhat":    {"hex": "C79BE6", "nham": 0.35},
   "luoi_noi_chat": {"hex": "E8704F", "nham": 0.35},
-  "khong_bao":   {"hex": "6FBFF0", "nham": 0.05, "do_duc": 0.62},
+  "khong_bao":   {"hex": "6DB2F5", "nham": 0.05, "do_duc": 0.62},
   "nhua_trong":  {"hex": "E4F3FA", "nham": 0.05, "do_duc": 0.14},
   "nuoc_trong":  {"hex": "1E90E8", "nham": 0.05, "do_duc": 0.65},
   "nuoc_duc":    {"hex": "6E4510", "nham": 0.3, "do_duc": 0.96}
