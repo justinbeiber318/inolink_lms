@@ -64,6 +64,7 @@ const BAI = [
   "Vườn rau IoT",
 ];
 // Bài nằm trong đây có thêm file models/lopN_thong_tin.json và nguồn sáng đặt tại một vật thể
+const VANH_DAI = "vanh_dai_tieu_hanh_tinh";
 const CO_THONG_TIN = { 3: { denTai: "mat_troi" } };
 // Bài có thẻ giới thiệu, nội dung ở models/lopN_gioi_thieu.json
 const CO_GIOI_THIEU = [5];
@@ -132,6 +133,7 @@ let gltf = null, mixer = null, luotNap = 0;
 let gioiThieu = null, thongTin = null, theo = null; // theo: vật mà camera đang bám
 const viTriCu = new THREE.Vector3(), viTriMoi = new THREE.Vector3();
 let bay = null; // đang bay: camera di từ chỗ cũ sang vật mới thay vì nhảy thẳng tới
+let vongSang = null; // dải sáng phủ lên vành đai tiểu hành tinh khi được chọn
 let canTranh = []; // [vật, bán kính] của các thiên thể, để camera không chui vào trong
 
 function goBai() {
@@ -141,6 +143,13 @@ function goBai() {
   nguon.textContent = "";
   thongTin = theo = null;
   dungBay();
+  if (vongSang) {
+    canh.remove(vongSang);
+    vongSang.geometry.dispose();
+    vongSang.material.map.dispose();
+    vongSang.material.dispose();
+    vongSang = null;
+  }
   if (!gltf) return;
   mixer.stopAllAction();
   mixer.uncacheRoot(gltf.scene);
@@ -218,6 +227,7 @@ async function napBai(so) {
     const vat = gltf.scene.getObjectByName(ten), co = new THREE.Box3().setFromObject(vat).getSize(new THREE.Vector3());
     canTranh.push([vat, Math.min(co.x, co.y, co.z) / 2]);
   }
+  taoVongSang();
   canTranh.sort((a, b) => a[1] - b[1]); // tránh vật to sau cùng, vì khe Trái Đất – Mặt Trăng rất hẹp
   themNut(nutVat, "Toàn cảnh", () => {
     bang.hidden = true;
@@ -273,7 +283,7 @@ function xemThongTin(ten) {
   huong.normalize();
   // Thử vài góc, lấy góc đầu tiên không bị thiên thể khác che (Mặt Trăng nằm sát Trái Đất)
   const goc = [1, -1, 1.8, -1.8, 2.6].map(g =>
-    huong.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), g).setY(0.35).setLength(r * 2.8));
+    huong.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), g).setY(ten === VANH_DAI ? 0.8 : 0.35).setLength(r * (ten === VANH_DAI ? 2 : 2.8)));
   huong.copy(goc.find(h => !new THREE.Raycaster(viTriCu, h.clone().normalize(), 0, h.length() * 1.2)
     .intersectObject(gltf.scene).some(c => tenVat(c.object) !== ten && thongTin.vat_the[tenVat(c.object)])) ?? goc[0]);
   const p = cam.position.clone(), n = xoay.target.clone();
@@ -311,6 +321,49 @@ function bamTheo() {
   viTriCu.copy(viTriMoi);
   tranhVat();
   xoay.update();
+}
+
+// Đá trong vành đai rất nhỏ nên khi chọn thì phủ thêm một dải sáng cho dễ thấy
+function taoVongSang() {
+  const vat = gltf.scene.getObjectByName(VANH_DAI);
+  if (!vat) return;
+  const vt = vat.geometry.attributes.position;
+  let trong = Infinity, ngoai = 0;
+  for (let i = 0; i < vt.count; i++) {
+    const r = Math.hypot(vt.getX(i), vt.getZ(i));
+    trong = Math.min(trong, r);
+    ngoai = Math.max(ngoai, r);
+  }
+  trong -= 0.08;
+  ngoai += 0.08;
+  const o = document.createElement("canvas");
+  o.width = o.height = 1024;
+  const c = o.getContext("2d"), m = c.createRadialGradient(512, 512, 512 * trong / ngoai, 512, 512, 512);
+  m.addColorStop(0, "#000");
+  m.addColorStop(0.5, "#fff");
+  m.addColorStop(1, "#000");
+  c.fillStyle = m;
+  c.fillRect(0, 0, 1024, 1024);
+  vongSang = new THREE.Mesh(new THREE.RingGeometry(trong, ngoai, 128).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({
+    color: 0xffc83d, map: new THREE.CanvasTexture(o), blending: THREE.AdditiveBlending,
+    transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide }));
+  vat.getWorldPosition(vongSang.position);
+  vongSang.updateMatrixWorld();
+  vongSang.visible = false;
+  canh.add(vongSang);
+  vat.material.emissive.set(0xffb020);
+  vat.material.emissiveIntensity = 0;
+}
+
+// Sáng dần lên rồi nhấp nháy nhẹ khi đang chọn vành đai, tắt dần khi chọn thứ khác
+let mucSang = 0;
+function sangVanhDai(giay, luc) {
+  if (!vongSang) return;
+  mucSang = THREE.MathUtils.damp(mucSang, theo?.name === VANH_DAI ? 1 : 0, 4, giay);
+  const nhip = mucSang * (0.75 + 0.25 * Math.sin(luc / 1000 * Math.PI * 1.4));
+  vongSang.visible = mucSang > 0.01;
+  vongSang.material.opacity = 0.55 * nhip;
+  gltf.scene.getObjectByName(VANH_DAI).material.emissiveIntensity = 1.6 * nhip;
 }
 
 // Lại gần một hành tinh thì đường quỹ đạo mờ đi, để không che hành tinh
@@ -383,6 +436,8 @@ ve.domElement.addEventListener("pointerup", e => {
     (e.clientX - o.left) / o.width * 2 - 1, 1 - (e.clientY - o.top) / o.height * 2), cam);
   // Liệt kê cả vật phía sau, vì có vật nằm trong vỏ trong suốt (chai nhựa, tế bào)
   const ten = [...new Set(tia.intersectObject(gltf.scene).map(h => tenVat(h.object)))];
+  // Bấm vào khoảng trống giữa các viên đá cũng tính là bấm vành đai
+  if (vongSang && !ten.some(t => t !== "quy_dao") && tia.intersectObject(vongSang).length) ten.unshift(VANH_DAI);
   const coTin = thongTin && ten.find(t => thongTin.vat_the[t]);
   if (coTin) xemThongTin(coTin);
   if (ten.length) baoTin("Vật thể: " + ten[0] + (ten.length > 1 ? "\nPhía sau: " + ten.slice(1).join(", ") : ""));
@@ -404,6 +459,7 @@ ve.setAnimationLoop(t => {
   if (bay) bayTiep(giay);
   else if (theo) bamTheo();
   moQuyDao();
+  sangVanhDai(giay, t);
   ve.render(canh, cam);
 });
 
