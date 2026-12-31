@@ -4,7 +4,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 
 ## Đang ở đâu
 - **Đợt hiện tại:** Đợt 1, bài mẫu lớp 1
-- **Việc tiếp theo:** Huy sửa lớp 7 (L7-06, làm trước vì chặn TK-01), lớp 4 (L4-06), lớp 9 (L9-06), Huy xem hình lớp 6 đã sửa không bào và ô khoét (L6-06), Huy duyệt bài mẫu lớp 1 (L1-07, Người 2 đã xem hình), duyệt CB-04, chốt CB-05
+- **Việc tiếp theo:** Huy sửa lớp 7 (L7-06, làm trước vì chặn TK-01), lớp 4 (L4-06), lớp 9 (L9-06), Huy xem hình lớp 6 đã sửa không bào và ô khoét (L6-06), Huy duyệt bài mẫu lớp 1 (L1-07, Người 2 đã xem hình), Huy chốt điểm 1–6 của CB-05, người phụ trách nội dung chốt điểm 7–10
 - **Cập nhật lần cuối:** 31/12/2026
 
 ## Mốc từng bài
@@ -39,11 +39,12 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 ## Đang vướng
 | Ngày | Mã việc | Vướng gì | Cần ai |
 |---|---|---|---|
-| 30/12/2026 | CB-05 | 10 điểm chưa khớp giữa đặc tả và mô hình, có sẵn đề xuất ở đầu `02_DAC_TA_9_BAI.md` | Điểm 1–6: Huy và Người 2. Điểm 7–10: người phụ trách nội dung |
+| 30/12/2026 | CB-05 | 10 điểm chưa khớp giữa đặc tả và mô hình, có sẵn đề xuất ở đầu `02_DAC_TA_9_BAI.md` | Điểm 1–6: Huy (Người 2 đã đồng ý). Điểm 7–10: người phụ trách nội dung |
 
 ## Quyết định đã chốt
 | Ngày | Quyết định |
 |---|---|
+| 31/12/2026 | Duyệt bảng màu và kiểu khối trong `06_PHONG_CACH.md` (CB-04) |
 | 30/12/2026 | Mô hình dựng bằng Blender |
 | 30/12/2026 | Dùng Blender 5.3 cho cả hai máy |
 | 30/12/2026 | Huy là Người 1 |
@@ -57,6 +58,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 Mỗi phiên thêm một dòng lên đầu.
 | Ngày | Người | Mã việc | Đã xong | Còn dở, lưu ý |
 |---|---|---|---|---|
+| 31/12/2026 | Người 2 | CB-04, CB-05 (một phần) | Người 2 duyệt CB-04 (Huy làm), Excel chuyển Xong. CB-05: Người 2 đồng ý điểm 1–6 theo đề xuất, Excel chuyển Chờ duyệt | Huy ghi ý kiến vào cột Chốt ở đầu `02_DAC_TA_9_BAI.md`. Huy đồng ý thì mới sửa đặc tả, Rules mục 2.6 và thêm `bep_dun` vào `danh_sach_vat_the.json`. Điểm 7–10 chờ người phụ trách nội dung |
 | 31/12/2026 | Người 2 | Chốt lớp 1, 2, 4, 7, 9 | Người 2 đã tự xem trên web thô và chốt: L1-03 đến L1-06, L2-01 đến L2-06, L4-01 đến L4-05, L7-01 đến L7-05, L9-01 đến L9-05 chuyển Xong trong Excel, tick Review đạt | Lỗi Nên sửa của lớp 4, 7, 9 vẫn chờ Huy sửa (L4-06, L7-06, L9-06). L1-07 để "Chờ duyệt": Người 2 đã xem hình, còn chờ Huy |
 | 30/12/2026 | Người 2 | CB-05 (một phần) | Đối chiếu đặc tả với 9 file GLB: đủ mọi vật thể và hoạt ảnh. Gom 10 điểm chưa khớp thành bảng "Cần chốt" ở đầu `02_DAC_TA_9_BAI.md`, kèm đề xuất. Sửa chữ "bài mẫu" từ lớp 4 sang lớp 1 | Hai người chốt điểm 1–6, người phụ trách nội dung chốt điểm 7–10, rồi mới sửa đặc tả và Rules |
 | 30/12/2026 | Người 2 | Web thô, lớp 2 | Đặt góc nhìn riêng cho lớp 2 để hai xe không che nhau. Đã xem cả 5 hoạt ảnh trên web thô, góc nhìn các lớp khác không đổi | Chỉ sửa `web-tho/index.html` (`GOC_NHIN`, thêm tham số `ngang`), mô hình không đổi. Cuối `cuu_thuong_chay` đầu thang cứu hỏa còn chắn một chút đầu xe cứu thương |
