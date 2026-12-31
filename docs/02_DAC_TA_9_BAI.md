@@ -12,12 +12,12 @@ Phần ghi **(mô phỏng)** dùng quy tắc đơn giản để minh họa; trê
 **Hai người cùng chốt**
 | # | Bài | Chưa khớp | Đề xuất | Chốt |
 |---|---|---|---|---|
-| 1 | 1, 2, 3, 7 | Hoạt ảnh dài hơn mức 3–10 giây: `qua_duong` 10,7; `cuu_hoa_chay` 11,8; `quay_quanh` 20; `chay_ne_vat_can` 12,6 | Giữ nguyên cả bốn, cắt ngắn thì mất diễn biến hoặc lặp bị giật | |
-| 2 | 1 | Đèn cho xe quay về phía người xem, người lái trong cảnh không nhìn thấy | Giữ nguyên để học sinh thấy đèn đổi màu | |
-| 3 | 4 | Có thêm bàn, giá đỡ, bếp đun, bạn nhỏ, chưa ghi trong Cảnh | Ghi thêm vào Cảnh. Bếp đun nhắc ý "phải đun sôi mới uống được" | |
-| 4 | 5 | Thao tác có "chọn số cánh sao" nhưng mô hình chỉ có sao 12 cánh | Giữ 12 cánh cho giai đoạn này. Khi làm web chính thức mới dựng thêm sao khác hoặc bỏ thao tác này | |
-| 5 | 1, 2, 4 | 27 vật phụ (cây, vỉa hè, cổng trường, người…) có trong GLB nhưng không có trong `danh_sach_vat_the.json` | Chỉ thêm `bep_dun` vào danh sách. Các vật khác coi là trang trí, web không được dựa vào tên của chúng | |
-| 6 | 3, 5, 6, 9 | Vật liệu ngoài Rules mục 2.6: bản đồ pháp tuyến (lớp 3, 5, 6), Transmission (lớp 6), Specular (lớp 9). Web thô đều hiện đúng | Thêm ba loại này vào Rules mục 2.6, web chính thức phải hỗ trợ | |
+| 1 | 1, 2, 3, 7 | Hoạt ảnh dài hơn mức 3–10 giây: `qua_duong` 10,7; `cuu_hoa_chay` 11,8; `quay_quanh` 20; `chay_ne_vat_can` 12,6 | Giữ nguyên cả bốn, cắt ngắn thì mất diễn biến hoặc lặp bị giật | Người 2 đồng ý (31/12/2026), chờ Huy |
+| 2 | 1 | Đèn cho xe quay về phía người xem, người lái trong cảnh không nhìn thấy | Giữ nguyên để học sinh thấy đèn đổi màu | Người 2 đồng ý (31/12/2026), chờ Huy |
+| 3 | 4 | Có thêm bàn, giá đỡ, bếp đun, bạn nhỏ, chưa ghi trong Cảnh | Ghi thêm vào Cảnh. Bếp đun nhắc ý "phải đun sôi mới uống được" | Người 2 đồng ý (31/12/2026), chờ Huy |
+| 4 | 5 | Thao tác có "chọn số cánh sao" nhưng mô hình chỉ có sao 12 cánh | Giữ 12 cánh cho giai đoạn này. Khi làm web chính thức mới dựng thêm sao khác hoặc bỏ thao tác này | Người 2 đồng ý (31/12/2026), chờ Huy |
+| 5 | 1, 2, 4 | 27 vật phụ (cây, vỉa hè, cổng trường, người…) có trong GLB nhưng không có trong `danh_sach_vat_the.json` | Chỉ thêm `bep_dun` vào danh sách. Các vật khác coi là trang trí, web không được dựa vào tên của chúng | Người 2 đồng ý (31/12/2026), chờ Huy |
+| 6 | 3, 5, 6, 9 | Vật liệu ngoài Rules mục 2.6: bản đồ pháp tuyến (lớp 3, 5, 6), Transmission (lớp 6), Specular (lớp 9). Web thô đều hiện đúng | Thêm ba loại này vào Rules mục 2.6, web chính thức phải hỗ trợ | Người 2 đồng ý (31/12/2026), chờ Huy |
 
 **Người phụ trách nội dung duyệt** (không có trong đặc tả)
 | # | Bài | Nội dung cần duyệt | Đề xuất | Chốt |
