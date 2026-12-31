@@ -4,22 +4,22 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 
 ## Đang ở đâu
 - **Đợt hiện tại:** Đợt 1, bài mẫu lớp 1
-- **Việc tiếp theo:** Người 2 tự xem hình lớp 1 rồi chốt (L1-06), cả hai duyệt bài mẫu (L1-07), duyệt CB-04, chốt CB-05, Người 2 xem lại kết quả review lớp 2 (L2-05) rồi chốt, Người 2 tự xem hình lớp 2 rồi chốt (L2-06), Người 2 xem lại kết quả review lớp 4 (L4-05), lớp 7 (L7-05), lớp 9 (L9-05) rồi chốt, Huy sửa lớp 4 (L4-06), lớp 7 (L7-06), lớp 9 (L9-06), Huy xem hình lớp 6 đã sửa không bào và ô khoét (L6-06)
-- **Cập nhật lần cuối:** 30/12/2026
+- **Việc tiếp theo:** Huy sửa lớp 7 (L7-06, làm trước vì chặn TK-01), lớp 4 (L4-06), lớp 9 (L9-06), Huy xem hình lớp 6 đã sửa không bào và ô khoét (L6-06), Huy duyệt bài mẫu lớp 1 (L1-07, Người 2 đã xem hình), duyệt CB-04, chốt CB-05
+- **Cập nhật lần cuối:** 31/12/2026
 
 ## Mốc từng bài
 Đánh `x` khi đạt, để trống khi chưa.
 
 | Đợt | Bài | Đặc tả chốt | Khối thô | Mô hình đẹp | Hoạt ảnh | Review đạt | Nội dung duyệt |
 |---|---|---|---|---|---|---|---|
-| 1 | Lớp 1 – Đường đến trường (bài mẫu) | | x | x | x | | |
+| 1 | Lớp 1 – Đường đến trường (bài mẫu) | | x | x | x | x | |
 | 2 | Lớp 3 – Hệ Mặt Trời | | x | x | x | x | |
 | 2 | Lớp 5 – Trống đồng | | x | x | x | x | |
 | 2 | Lớp 6 – Tế bào thực vật | | x | x | x | | |
-| 3 | Lớp 4 – Bình lọc nước | | x | x | x | | |
-| 3 | Lớp 2 – Xe cứu hỏa, cứu thương | | x | x | x | | |
-| 3 | Lớp 9 – Vườn rau IoT | | x | x | x | | |
-| 4 | Lớp 7 – Xe tránh vật cản | | x | x | x | | |
+| 3 | Lớp 4 – Bình lọc nước | | x | x | x | x | |
+| 3 | Lớp 2 – Xe cứu hỏa, cứu thương | | x | x | x | x | |
+| 3 | Lớp 9 – Vườn rau IoT | | x | x | x | x | |
+| 4 | Lớp 7 – Xe tránh vật cản | | x | x | x | x | |
 | 4 | Lớp 8 – Trebuchet | | x | x | x | x | |
 
 **Khi nào được đánh dấu**
@@ -57,6 +57,7 @@ Cập nhật khi một bài qua mốc hoặc khi kết thúc phiên làm. Trạn
 Mỗi phiên thêm một dòng lên đầu.
 | Ngày | Người | Mã việc | Đã xong | Còn dở, lưu ý |
 |---|---|---|---|---|
+| 31/12/2026 | Người 2 | Chốt lớp 1, 2, 4, 7, 9 | Người 2 đã tự xem trên web thô và chốt: L1-03 đến L1-06, L2-01 đến L2-06, L4-01 đến L4-05, L7-01 đến L7-05, L9-01 đến L9-05 chuyển Xong trong Excel, tick Review đạt | Lỗi Nên sửa của lớp 4, 7, 9 vẫn chờ Huy sửa (L4-06, L7-06, L9-06). L1-07 để "Chờ duyệt": Người 2 đã xem hình, còn chờ Huy |
 | 30/12/2026 | Người 2 | CB-05 (một phần) | Đối chiếu đặc tả với 9 file GLB: đủ mọi vật thể và hoạt ảnh. Gom 10 điểm chưa khớp thành bảng "Cần chốt" ở đầu `02_DAC_TA_9_BAI.md`, kèm đề xuất. Sửa chữ "bài mẫu" từ lớp 4 sang lớp 1 | Hai người chốt điểm 1–6, người phụ trách nội dung chốt điểm 7–10, rồi mới sửa đặc tả và Rules |
 | 30/12/2026 | Người 2 | Web thô, lớp 2 | Đặt góc nhìn riêng cho lớp 2 để hai xe không che nhau. Đã xem cả 5 hoạt ảnh trên web thô, góc nhìn các lớp khác không đổi | Chỉ sửa `web-tho/index.html` (`GOC_NHIN`, thêm tham số `ngang`), mô hình không đổi. Cuối `cuu_thuong_chay` đầu thang cứu hỏa còn chắn một chút đầu xe cứu thương |
 | 30/12/2026 | Người 2 | L2-06 (xem lại) | Xem lại giá đỡ thang lớp 2 Huy đã sửa: Đạt, thang và má đỡ xoay cùng nhau, không còn tuột chốt. Chi tiết trong `04_REVIEW_CODE.md` | Người 2 tự mở web thô xem lại rồi chốt. Bốn Góp ý của L2-05 vẫn còn |
