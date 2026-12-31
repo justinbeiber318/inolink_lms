@@ -56,11 +56,11 @@ Chưa kiểm tra được: ...
 | 30/12/2026 | L8-06 (xem lại) | Huy (Claude chạy hộ, Huy đã chốt) | Đạt | 0 |
 | 30/12/2026 | L3-06 (xem lại) | Huy (Claude chạy hộ, Huy đã chốt) | Đạt | 0 |
 | 30/12/2026 | L6-06 (xem lại) | Huy (Claude chạy hộ, chờ Huy tự xem hình) | Đạt | 0 |
-| 30/12/2026 | L4-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
-| 30/12/2026 | L7-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
-| 30/12/2026 | L9-05 | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
-| 30/12/2026 | L1-06 (xem lại) | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
-| 30/12/2026 | L2-06 (xem lại) | Người 2 (Claude chạy hộ, chờ Người 2 tự xem lại) | Đạt | 0 |
+| 30/12/2026 | L4-05 | Người 2 (Claude chạy hộ, Người 2 đã chốt) | Đạt | 0 |
+| 30/12/2026 | L7-05 | Người 2 (Claude chạy hộ, Người 2 đã chốt) | Đạt | 0 |
+| 30/12/2026 | L9-05 | Người 2 (Claude chạy hộ, Người 2 đã chốt) | Đạt | 0 |
+| 30/12/2026 | L1-06 (xem lại) | Người 2 (Claude chạy hộ, Người 2 đã chốt) | Đạt | 0 |
+| 30/12/2026 | L2-06 (xem lại) | Người 2 (Claude chạy hộ, Người 2 đã chốt) | Đạt | 0 |
 
 ### L1-05 – Lớp 1, 30/12/2026
 - **[Chặn]** `web-tho/models/lop1.glb`, `ban_nho` – bạn nhỏ trượt qua đường, chân tay không cử động, cũng không quay đầu nhìn hai bên. Kênh `weights` trong GLB chỉ có 2 khung, toàn số 0, dù `lop1.blend` có đủ keyframe. Do chế độ `NLA_TRACKS` trong `tools/xuat_glb.py` không xuất được shape key. Đã thử đổi thành `export_animation_mode="ACTIONS", export_merge_animation="NLA_TRACK"`: ra đủ 258 khung; lớp 1, 2, 3 vẫn đủ tên hoạt ảnh và báo ĐẠT.
